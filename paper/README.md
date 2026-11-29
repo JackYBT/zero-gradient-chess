@@ -29,7 +29,7 @@ FINAL_SINCE="2026-12-01 12:00:00" ./build.sh
 
 At launch, replace both files with the final versions (`results/leaderboard/progress.csv`, and the
 verdicts in `results/design-verdicts/`) and rebuild. Then check every number in the text against
-the new data: the best entries, the entry counts in the Figure 1 caption, and the Astra range in §5.
+the new data: the best entries, the entry counts in the Figure 1 caption, and the Astra range in §6.
 
 ## Placeholders to fill at launch
 
@@ -44,6 +44,16 @@ Each placeholder is a `\TBD{...}` in `paper.tex`. It renders as bold `[TBD: ...]
 | `\TBD{final head-to-head, if run}` | §6, raw play | Final entries vs their own model's raw play, or delete the sentence |
 | `\TBD{final cost}` | Table 4 | Final total spend including the held-out evaluation (provider-billed where available) |
 | `\TBD{repository URL}` | Availability | Public repository URL |
+| `\TBD{provenance headline: regeneration and fingerprint results}` | Abstract | One clause: regeneration matched for all final entries; exact-equal share vs public NNUE |
+| `\TBD{regeneration result per entry: tensors compared, hashes matched}` | §3(a) | From `provenance/REGENERATE.md` |
+| `\TBD{zero share per net}` | §3(b) | Fingerprint stats from `provenance/` |
+| `\TBD{round-value share per net}` | §3(b) | Fingerprint stats |
+| `\TBD{distinct-value count per net}` | §3(b) | Fingerprint stats |
+| `\TBD{KS, max correlation, exact-equal share}` | §3(b) | Comparison with the public Stockfish NNUE net |
+| `\TBD{fingerprint figure from provenance/fingerprint_hist.png}` | Figure 1 (framed box) | Copy the image to `figures/fingerprint_hist.png` (plus an `.svg` for the HTML) and replace the `\fbox{...}` with `\includegraphics[width=\columnwidth]{figures/fingerprint_hist}` |
+| `\TBD{isolation test summary}` | §3(c) | From `provenance/isolation/` |
+| `\TBD{commit counts and span per author}` | §3(d) | From `provenance/history/` |
+| `\TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}` | §12, disclosed nudge | Astra and Fable entries after the nudge and their parameter counts |
 | `\TBD{Lichess bot URL}` | Availability | Lichess bot profile URL |
 
 Before launch, also:
@@ -52,3 +62,5 @@ Before launch, also:
   entries beat the current bests.
 - Update Table 4 from the ledgers: the Fable authoring and Cloud CPU rows grow while authoring runs.
 - Rerun the leak scanner over `paper/`.
+- `paper.tex` line 181 (the "How it was run" paragraph) names Parfit on purpose. It must say "the vision
+  and workflow Parfit is building" and must never say or imply that Parfit ran this. The scanner exception covers only that line.

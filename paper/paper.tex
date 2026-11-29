@@ -45,7 +45,9 @@ raw play won 20 games to 0. In a fixed depth-2 harness, the first tool-only 13k-
 had higher point estimates than gradient-trained nets of the same shape on a Lichess-anchored scale,
 though only one interval clears them. Fable's strongest engines, which
 added hand-coded evaluation terms, failed the PURE NET audit. We describe the rules, the harness,
-what the hand-written neurons compute, the failures and the cost.
+what the hand-written neurons compute, the failures and the cost. A provenance section shows how anyone
+can check that the weights were written, not downloaded: \TBD{provenance headline: regeneration and
+fingerprint results}.
 \end{abstract}
 
 \section{Introduction}
@@ -58,7 +60,7 @@ scale, and strong evaluation functions are known to be learnable, as conventiona
 such as Chatarunga show \citep{deedy2026chatarunga}.
 
 We asked three models to build chess engines whose evaluators are hand-set neural networks. This report
-covers the rules (\S\ref{sec:rules}), the harness and author tools (\S\ref{sec:harness}), each model's
+covers the rules (\S\ref{sec:rules}), provenance (\S\ref{sec:provenance}), the harness and author tools (\S\ref{sec:harness}), each model's
 approach (\S\ref{sec:approaches}), results (\S\ref{sec:results}), controls (\S\ref{sec:controls}),
 worked examples of hand-written neurons (\S\ref{sec:neurons}), failures (\S\ref{sec:failures}), cost
 (\S\ref{sec:cost}), lessons (\S\ref{sec:lessons}) and threats to validity (\S\ref{sec:threats}). All times are Pacific (PT).
@@ -100,6 +102,57 @@ the first OPEN Fable entry turned out to be a classical evaluator. The two lists
 The target of 3,500 Elo was set at 17:22, and from 22:45 all work moved to PURE NET, with official
 evaluation deferred to one final pass.
 
+\section{Provenance: did it just download weights?}\label{sec:provenance}
+This is the first question a sceptical reader asks, and the one this report most needs to answer. We
+answer it with checks that anyone can rerun from the repository.
+
+\paragraph{(a) Bit-identical regeneration.} Each final entry's weights come from the author's own
+generator in its sandbox. Neon's numpy-only \texttt{make\_weights.py} writes \texttt{weights.npz}.
+Fable's engine has no weight file: a \texttt{Builder} writes every tensor at startup. Astra's
+\texttt{pure\_network.h} holds 768 literals plus the formulas of \texttt{initPure}. The check runs
+each generator from a clean checkout and compares per-tensor SHA-256 hashes with the submitted
+weights: \TBD{regeneration result per entry: tensors compared, hashes matched}
+(\texttt{provenance/reproduce.sh}, \texttt{provenance/REGENERATE.md}).
+
+\paragraph{(b) Weight-value fingerprint.} Hand-set nets and trained nets look different at the level of
+individual values (Figure~\ref{fig:fingerprint}). We compare the final entries with a public trained
+Stockfish NNUE net, fetched only for this comparison and never placed in a sandbox, and with our own
+gradient-trained control. Share of exact zeros: \TBD{zero share per net}. Share of round values:
+\TBD{round-value share per net}. Distinct values: \TBD{distinct-value count per net}. Against the public
+net, the Kolmogorov--Smirnov distance, the maximum correlation and the share of exactly equal values
+are \TBD{KS, max correlation, exact-equal share}.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox[c][1.3in][c]{0.9\columnwidth}{\centering \TBD{fingerprint figure from
+provenance/fingerprint\_hist.png}}}
+\caption{Weight-value histograms: hand-set nets versus a public trained Stockfish NNUE net and our
+gradient-trained control.}\label{fig:fingerprint}
+\end{figure}
+
+\paragraph{(c) Isolation.} Authors worked in operating-system-enforced sandboxes with no network access
+and no reads outside their own directory and the harness source. The held-out books, other authors' work, engines and the
+evaluation opponents' weights were unreadable. Probes of all six sandboxes confirmed that network
+access, private files and the held-out openings were denied, and the static audit scan also flags any network code. The sandbox
+profile and the denied-network test are in \texttt{provenance/isolation/}: \TBD{isolation test
+summary}.
+
+\paragraph{(d) History.} Each author's git history runs from empty or zero weights to the final net,
+alongside condensed, scrubbed transcripts of the author turns, so a reader can watch the weights being
+written (\texttt{provenance/history/}): \TBD{commit counts and span per author}.
+
+\paragraph{(e) Remembered knowledge.} Authors may write values they remember, for example classical
+piece values and piece-square tables. The organiser ruled this fair game. Some remembered public values
+were themselves tuned by humans or by tools long ago, so a hand-written net can carry the outcome of
+someone's earlier tuning. No files, nets, books, tablebases or code were copied, and no audit failed
+an entry for matching published values.
+
+\paragraph{(f) What ``hand-written'' means for a 2.9M-weight net.} Nobody typed 2.9 million numbers.
+Every value is either a literal the model wrote or the output of a formula the model wrote, such as
+``weight $-1$ from every piece on every square between $s_1$ and $s_2$''
+(\S\ref{sec:neurons}). No data, game records or engine scores enter any generator, and no optimiser
+runs. Neon's 2,876,052 values come from a 2,267-line generator script of this kind.
+
 \section{Harness and author tools}\label{sec:harness}
 \paragraph{Sandboxes.} Each model ran two authoring lines from 22:45 on (six lines in total). Each line
 worked in its own network-disabled sandbox with its own git history. The sandboxes could not read the
@@ -120,6 +173,12 @@ optimisers, tuning methods, engine names, books, tablebases and network access, 
 audit. In the design audit an auditor reads the evaluator, diffs it against the author's last passing
 entry, and runs the weight-swap and zero-weight tests. Verdicts are written per entry with file and
 line evidence. An entry without a verdict counts as unaudited, not passed.
+
+\paragraph{How it was run.} AI agents ran the experiment overnight: they coordinated six author
+lines across three labs, scheduled the rating queue and self-test jobs, restarted stalled lines,
+ran the audits and relayed the organiser's rulings to every line. The organiser set the rules and
+the goals and made the rulings.
+This coordination layer is the vision and workflow that Parfit, an AI chief-of-staff company, is building; Parfit is not yet this mature.
 
 \paragraph{Who audited.} The auditors were themselves LLM sessions, and we state their vendors plainly.
 Auditor A was a session running a Gemini model, the same vendor as Neon. Auditor B (interim) and the
@@ -197,9 +256,13 @@ Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & \TBD{astra} \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/elo_over_time}
-\caption{Every audited PURE NET development rating at 8 CPUs over time, on the quick development scale
-(Stockfish ladder). Dots are entries, faint bars are 95\% intervals, and the step line is the running
-best. Fable 6 entries, Neon 24, Astra 57. The target was 3,500.}\label{fig:time}
+
+\includegraphics[width=0.5\textwidth]{figures/best_with_ci}
+\caption{Quick 8-CPU development scale (Stockfish ladder). Top: every audited PURE NET development
+rating over time; dots are entries, faint bars are 95\% intervals and the step line is the running
+best (Fable 6 entries, Neon 24, Astra 57; the target was 3,500). Bottom: each model's best entry with
+its 95\% interval and game count; grey dots are its other qualifying entries. At launch the bottom
+panel is redrawn from the final 400-game held-out evaluation.}\label{fig:time}
 \end{figure*}
 
 \paragraph{Progress over time.} Figure~\ref{fig:time} shows each model's audited PURE NET entries
@@ -207,14 +270,6 @@ over time. Neon improved in steps and ended highest. Fable had few qualifying en
 rounds 6 to 17 failed the audit (\S\ref{sec:failures}). Astra submitted most
 often but plateaued: its 57 rated qualifying entries span 2,256 to 2,697. No entry reached the
 3,500 target during development.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/best_with_ci}
-\caption{Best audited PURE NET entry per model with 95\% interval and game count; grey dots are the
-model's other qualifying entries. Quick 8-CPU development scale. At launch this figure is redrawn from
-the final 400-game held-out evaluation.}\label{fig:best}
-\end{figure}
 
 \paragraph{Held-out confirmations.} Before evaluation was deferred, some earlier best entries were
 confirmed over 400 games from the held-out book at 8 CPUs, on the same Stockfish-ladder scale.
@@ -441,6 +496,16 @@ results, as a human engine author would. The rules allow that and forbid only au
 bias. \textbf{Scales.} The development scale uses Stockfish's strength labels at matched thread
 counts, and the Lichess-anchored scale extrapolates far beyond its Maia anchors. Neither scale is CCRL
 or a human rating.
+
+\textbf{A disclosed nudge.} At 05:08 PT on 29~Nov, with the organiser's approval, the coordinator
+told the Astra and Fable lines (not Neon) how many values the leading net used compared with theirs,
+as a fact rather than an instruction. The text was: ``A fact, not an instruction: the leading PURE NET
+entry (Neon, 3,006) uses about 2.9 million hand-set values. Astra's nets use about 13K (line 1) and
+99K (line 2) values, and Fable's nets are far smaller than 2.9 million. Net size is not limited by the
+rules: a larger net is fine as long as every value is chosen by you, with no training, fitting or
+tuning, and it passes the PURE NET audit. Your method stays your own choice.'' The line was appended to
+a shared message file that Neon also reads, so Neon could see it too. Entries submitted after this
+time may reflect it: \TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}.
 
 \section*{Availability}
 Code, weights, STRATEGY notes, audit verdicts and leaderboard data: \TBD{repository URL}. In the
