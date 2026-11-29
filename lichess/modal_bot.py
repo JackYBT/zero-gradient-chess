@@ -71,7 +71,8 @@ def build_engine() -> None:
 
 
 @app.function(image=bot_image, cpu=BOT_CPU, memory=BOT_MEMORY_MIB,
-              timeout=int(MAX_HOURS * 3600 + STOP_GRACE_SECONDS + BUILD_SECONDS), retries=0, max_containers=1)
+              timeout=int(MAX_HOURS * 3600 + STOP_GRACE_SECONDS + BUILD_SECONDS), retries=0, max_containers=1,
+              nonpreemptible=True)  # a preempted container drops live games on the clock
 def bot(hours: float) -> int:
     """Run lichess-bot for `hours`, then stop it gracefully. Returns lichess-bot's exit code."""
     if not os.environ.get("LICHESS_BOT_TOKEN"):
