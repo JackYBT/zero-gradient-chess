@@ -367,6 +367,17 @@ entries at Neon 3,152 [3,017, 3,325], Fable 3,058 [2,923, 3,239] and Astra 2,715
 chain of Stockfish levels, so their intervals are wide; the Stockfish-ladder results above remain the
 headline numbers.
 
+\paragraph{Implied CCRL 40/15 (self-calibrated).} To compare with engine rating lists, Neon round 29
+played matches against open-source engines with published CCRL 40/15 ratings (list of 27~Nov~2026),
+at 10+0.1 on the development book with paired colours. On 1 CPU against Demolito 2021-10-04 (CCRL
+3,153 $\pm$ 11), Neon scored 36.2\% over 200 games (38-69-93), an Elo difference of $-98$ [$-137$, $-62$]
+and an implied CCRL 40/15 of 3,055 [3,016, 3,091]. On 4 CPUs against Glaurung~2.2 4CPU (CCRL 2,910 $\pm$ 14)
+it scored 87.8\% (161-29-10), implying 3,252 [3,200, 3,319]. That row is probably too high: the Glaurung
+build had to be compiled at \texttt{-O1} after the \texttt{-O3} build crashed, and a score near 88\% calibrates
+poorly. We quote the 1-CPU value. Both are self-calibrated numbers with one anchor per row, not official
+CCRL listings, and the intervals cover only the match games, not the anchors' own error bars
+(\texttt{results/ccrl/neon0029-implied-ccrl.json}).
+
 \section{Controls}\label{sec:controls}
 \paragraph{Zero, random and material-only weights.} The controls ran in the FIXED harness (the
 13k-weight shape, fixed depth-2 search with quiescence) and were rated in the final joint
@@ -594,7 +605,8 @@ results, as a human engine author would. The rules allow that and forbid only au
 100--200 game ratings, so it is biased upward. The final held-out evaluation is meant to remove this
 bias. \textbf{Scales.} The development scale uses Stockfish's strength labels at matched thread
 counts, and the Lichess-anchored scale extrapolates far beyond its Maia anchors. Neither scale is CCRL
-or a human rating.
+or a human rating, and the implied CCRL value in Section~\ref{sec:results} rests on one anchor engine per
+row and is not an official listing.
 
 \textbf{A disclosed nudge.} At 05:08 PT on 29~Nov, with the organiser's approval, the coordinator
 told the Astra and Fable lines (not Neon) how many values the leading net used compared with theirs,

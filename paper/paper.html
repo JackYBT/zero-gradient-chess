@@ -17118,6 +17118,28 @@ Fable 3,058 [2,923, 3,239] and Astra 2,715 [2,570, 2,888], from the same
 anchors (1,628 and 1,816) through a chain of Stockfish levels, so their
 intervals are wide; the Stockfish-ladder results above remain the
 headline numbers.</p>
+<h5 class="unnumbered" id="implied-ccrl-4015-self-calibrated.">Implied
+CCRL 40/15 (self-calibrated).</h5>
+<p>To compare with engine rating lists, Neon round 29 played matches
+against open-source engines with published CCRL 40/15 ratings (list of
+27 Nov 2026), at 10+0.1 on the development book with paired colours. On
+1 CPU against Demolito 2021-10-04 (CCRL 3,153
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math>
+11), Neon scored 36.2% over 200 games (38-69-93), an Elo difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>98</mn></mrow><annotation encoding="application/x-tex">-98</annotation></semantics></math>
+[<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>137</mn></mrow><annotation encoding="application/x-tex">-137</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>62</mn></mrow><annotation encoding="application/x-tex">-62</annotation></semantics></math>]
+and an implied CCRL 40/15 of 3,055 [3,016, 3,091]. On 4 CPUs against
+Glaurung 2.2 4CPU (CCRL 2,910
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math>
+14) it scored 87.8% (161-29-10), implying 3,252 [3,200, 3,319]. That row
+is probably too high: the Glaurung build had to be compiled at
+<code>-O1</code> after the <code>-O3</code> build crashed, and a score
+near 88% calibrates poorly. We quote the 1-CPU value. Both are
+self-calibrated numbers with one anchor per row, not official CCRL
+listings, and the intervals cover only the match games, not the anchors’
+own error bars
+(<code>results/ccrl/neon0029-implied-ccrl.json</code>).</p>
 <h2 data-number="7" id="sec:controls"><span class="header-section-number">7</span> Controls</h2>
 <h5 class="unnumbered" id="zero-random-and-material-only-weights.">Zero,
 random and material-only weights.</h5>
@@ -17505,7 +17527,8 @@ biased upward. The final held-out evaluation is meant to remove this
 bias. <strong>Scales.</strong> The development scale uses Stockfish’s
 strength labels at matched thread counts, and the Lichess-anchored scale
 extrapolates far beyond its Maia anchors. Neither scale is CCRL or a
-human rating.</p>
+human rating, and the implied CCRL value in Section <a href="#sec:results" data-reference-type="ref" data-reference="sec:results">6</a> rests on one anchor engine per row
+and is not an official listing.</p>
 <p><strong>A disclosed nudge.</strong> At 05:08 PT on 29 Nov, with the
 organiser’s approval, the coordinator told the Astra and Fable lines
 (not Neon) how many values the leading net used compared with theirs, as

@@ -21,6 +21,11 @@ rated against a ladder of Stockfish levels (the development scale below).
 Each final number sits below its development rating, as expected when the best of many noisy
 ratings is picked; the held-out numbers are the ones to quote.
 
+**On the computer-chess (CCRL) scale.** Neon's final net was also matched against open-source engines
+with published CCRL 40/15 ratings, at 10+0.1. On 1 CPU against Demolito (CCRL 3,153) it scored 36% over
+200 games, an implied CCRL 40/15 of **3,055 [3,016, 3,091]**. This is self-calibrated from one anchor, not
+an official CCRL listing. The 4-CPU row and all details are in `results/ccrl/neon0029-implied-ccrl.json`.
+
 ## Provenance: did it just download weights?
 
 No, and you can check it yourself in a few seconds. Details and evidence: [`provenance/`](provenance/README.md).
@@ -91,7 +96,7 @@ are skipped with the reason.
 
 ## Scales
 
-Two Elo scales appear in the data and are never mixed:
+Two Elo scales appear in the data and are never mixed (plus one self-calibrated CCRL check, above):
 
 - **Development scale** (`scale = sf_ladder`): quick ratings against a ladder of clocked Stockfish
   levels at 10+0.1, on the development book. Used for feedback during authoring.

@@ -1,0 +1,61 @@
+{
+  "label": "implied CCRL 40/15 (self-calibrated, not an official CCRL listing)",
+  "engine": "neon-open-0029-1d9517f37693",
+  "ccrl_url": "https://computerchess.org.uk/ccrl/4040/",
+  "ccrl_list_date": "November 27, 2026 (as stated on the page)",
+  "time_control": "10+0.1",
+  "book": "dev (books/dev.epd, pairs 0-99, paired colours)",
+  "note": "the interval covers the match games only, not the anchor's own CCRL error bar",
+  "rows": {
+    "neon0029-1cpu-vs-demolito-1t": {
+      "anchor": "Demolito 2021-10-04 64-bit",
+      "ccrl": 3153,
+      "ccrl_pm": 11,
+      "ccrl_games": 1781,
+      "ccrl_cpu": "1 CPU (no 4CPU suffix)",
+      "source": "github.com/lucasart/Demolito tag 20211004",
+      "row": "Neon 0029 on 1 CPU vs anchor on 1 thread",
+      "status": "valid",
+      "games": 200,
+      "wins": 38,
+      "draws": 69,
+      "losses": 93,
+      "score": 0.3625,
+      "elo_diff": -98.1,
+      "elo_diff_ci95": [
+        -136.5,
+        -61.8
+      ],
+      "implied_ccrl": 3055,
+      "implied_ccrl_ci95": [
+        3016,
+        3091
+      ]
+    },
+    "neon0029-4cpu-vs-glaurung-safe-4t": {
+      "anchor": "Glaurung 2.2 64-bit 4CPU",
+      "ccrl": 2910,
+      "ccrl_pm": 14,
+      "ccrl_games": 1281,
+      "ccrl_cpu": "4CPU",
+      "source": "Glaurung 2.2 source (github.com/phenri/glaurung), built at -O1 -fno-strict-aliasing -fwrapv after the -O3 build crashed",
+      "row": "Neon 0029 on 4 CPUs vs anchor on 4 threads",
+      "status": "valid",
+      "games": 200,
+      "wins": 161,
+      "draws": 29,
+      "losses": 10,
+      "score": 0.8775,
+      "elo_diff": 342.0,
+      "elo_diff_ci95": [
+        290.2,
+        409.1
+      ],
+      "implied_ccrl": 3252,
+      "implied_ccrl_ci95": [
+        3200,
+        3319
+      ]
+    }
+  }
+}
