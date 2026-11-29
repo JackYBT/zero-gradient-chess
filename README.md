@@ -1,6 +1,8 @@
 # Hand-written neural chess
 
-Three frontier language models — **Fable**, **Neon** and **Astra** — each wrote a chess engine whose
+Three frontier language models — **Fable** (Anthropic, `claude-fable-5-2`), **Neon** (Google,
+`gemini-4-neon`) and **Astra** (OpenAI, `gpt-6-astra`, via Codex), all at high reasoning effort —
+each wrote a chess engine whose
 evaluation function is a neural network in which **every weight was chosen by the model, by hand**.
 Nothing was trained: no gradient descent, no fitting, no automated tuning of any weight or search
 parameter, no copied code, nets, books or tablebases, and no engine calls at play time.

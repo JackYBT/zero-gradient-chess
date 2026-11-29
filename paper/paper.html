@@ -95,8 +95,9 @@ evaluation function is a neural network in which every weight was chosen
 by the model itself: no training, no gradient descent, no fitting and no
 automated tuning of any weight or search parameter. The authors were
 Fable (Anthropic, <code>claude-fable-5-2</code>), Neon (Google,
-<code>gemini-4-neon</code>) and Astra (OpenAI, through Codex). Search
-code was unrestricted. Under the strictest rule set, PURE NET,
+<code>gemini-4-neon</code>) and Astra (OpenAI, <code>gpt-6-astra</code>,
+through Codex), all three at high reasoning effort. Search code was
+unrestricted. Under the strictest rule set, PURE NET,
 <code>evaluate()</code> may run only a neural forward pass over explicit
 weight tensors on raw piece-placement inputs, and an auditor checks that
 swapping the weights changes the evaluation. Over about 29 hours the
@@ -15436,6 +15437,19 @@ thread, low priority), <code>read_file</code>, <code>write_file</code>,
 <code>read_feedback</code> (the line’s own development ratings and
 lost-game PGNs), <code>submit_open</code> and
 <code>self_test</code>.</p>
+<h5 class="unnumbered" id="models-and-settings.">Models and
+settings.</h5>
+<p>Every authoring call used the vendor’s high reasoning-effort setting,
+the harness default for all three authors throughout the run. Fable
+(<code>claude-fable-5-2</code>, Anthropic) ran through the Claude Code
+CLI with effort <code>high</code> and, once its plan quota ran out,
+through the Anthropic API with the same model and effort
+<code>high</code>; its final entry, round 1005, was written on the API
+path. Neon (<code>gemini-4-neon</code>, Google) ran through Google’s
+command-line agent with <code>--effort high</code>, which its round logs
+record. Astra (<code>gpt-6-astra</code>, OpenAI) ran through the Codex
+app-server with reasoning effort <code>high</code>. Raw play (Section <a href="#sec:controls" data-reference-type="ref" data-reference="sec:controls">7</a>) used separate settings, given
+there.</p>
 <h5 class="unnumbered" id="the-results-only-self-test-tool.">The
 results-only self-test tool.</h5>
 <p><code>self_test</code> has three actions. <code>match</code> plays
@@ -15589,7 +15603,7 @@ evaluation.</caption>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T06:15:14.700852</dc:date>
+    <dc:date>2026-11-29T06:21:48.264518</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -16582,7 +16596,7 @@ L 477.960119 65.28802
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T06:15:15.048899</dc:date>
+    <dc:date>2026-11-29T06:21:48.501875</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>

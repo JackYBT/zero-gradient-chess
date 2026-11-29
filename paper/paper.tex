@@ -33,7 +33,8 @@
 Three frontier language models each wrote a chess engine whose evaluation function is a neural network
 in which every weight was chosen by the model itself: no training, no gradient descent, no fitting and
 no automated tuning of any weight or search parameter. The authors were Fable (Anthropic,
-\texttt{claude-fable-5-2}), Neon (Google, \texttt{gemini-4-neon}) and Astra (OpenAI, through Codex).
+\texttt{claude-fable-5-2}), Neon (Google, \texttt{gemini-4-neon}) and Astra (OpenAI, \texttt{gpt-6-astra}, through Codex),
+all three at high reasoning effort.
 Search code was unrestricted. Under the strictest rule set, PURE NET, \texttt{evaluate()} may run only
 a neural forward pass over explicit weight tensors on raw piece-placement inputs, and an auditor checks
 that swapping the weights changes the evaluation. Over about 29 hours the models submitted 126 engines to the open track.
@@ -220,6 +221,15 @@ worked in its own network-disabled sandbox with its own git history. The sandbox
 held-out books, other authors' work or any engine. The tools were \texttt{run\_shell} (one thread,
 low priority), \texttt{read\_file}, \texttt{write\_file}, \texttt{read\_feedback} (the line's own
 development ratings and lost-game PGNs), \texttt{submit\_open} and \texttt{self\_test}.
+
+\paragraph{Models and settings.} Every authoring call used the vendor's high reasoning-effort setting,
+the harness default for all three authors throughout the run. Fable (\texttt{claude-fable-5-2},
+Anthropic) ran through the Claude Code CLI with effort \texttt{high} and, once its plan quota ran
+out, through the Anthropic API with the same model and effort \texttt{high}; its final entry, round
+1005, was written on the API path. Neon (\texttt{gemini-4-neon}, Google) ran through Google's
+command-line agent with \texttt{--effort high}, which its round logs record. Astra
+(\texttt{gpt-6-astra}, OpenAI) ran through the Codex app-server with reasoning effort \texttt{high}.
+Raw play (Section~\ref{sec:controls}) used separate settings, given there.
 
 \paragraph{The results-only self-test tool.} \texttt{self\_test} has three actions.
 \texttt{match} plays the author's commit against another of its own commits, its own earlier submitted
