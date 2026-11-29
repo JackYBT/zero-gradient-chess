@@ -121,13 +121,13 @@
   "Fable": {
    "kind": "hand-set",
    "what": "the engine's declared parameters: builder-written first-layer entries (tied occupancy weights counted once per piece, as the engine counts them), five per-unit values, PSQ tables, phase, tempo and second-layer constants",
-   "values": 167281,
-   "zero_share": 0.12009732127378481,
-   "distinct_values": 267,
-   "top10_nonzero_share": 0.9633673254478874,
+   "values": 176305,
+   "zero_share": 0.09471087036669412,
+   "distinct_values": 289,
+   "top10_nonzero_share": 0.9356857781926858,
    "round_share_of_nonzero": 1.0,
    "integer_share_of_nonzero": 1.0,
-   "ks_vs_public_standardised_nonzero": 0.7193,
+   "ks_vs_public_standardised_nonzero": 0.6695,
    "exact_equal_nonround_vs_public_dequantised": {
     "not_multiple_of_1/8": {
      "values": 0,
@@ -144,24 +144,24 @@
    },
    "aligned_correlation_vs_public": {
     "ft_neurons_raw": {
-     "max_abs_r": 0.9638,
-     "vectors": 6874,
+     "max_abs_r": 0.9633,
+     "vectors": 6970,
      "permutation_null_max_abs_r": 0.752
     },
     "ft_neurons_plane_centred": {
      "max_abs_r": 0.8571,
-     "vectors": 6870,
+     "vectors": 6966,
      "permutation_null_max_abs_r": 0.8098
     },
     "psqt_raw": {
-     "max_abs_r": 0.9984,
-     "vectors": 6874,
-     "permutation_null_max_abs_r": 0.1337
+     "max_abs_r": 0.9986,
+     "vectors": 6970,
+     "permutation_null_max_abs_r": 0.1563
     },
     "psqt_plane_centred": {
      "max_abs_r": 0.7278,
-     "vectors": 6870,
-     "permutation_null_max_abs_r": 0.3058
+     "vectors": 6966,
+     "permutation_null_max_abs_r": 0.3208
     }
    }
   },
@@ -196,22 +196,22 @@
     "ft_neurons_raw": {
      "max_abs_r": 0.9624,
      "vectors": 16,
-     "permutation_null_max_abs_r": 0.2968
+     "permutation_null_max_abs_r": 0.3256
     },
     "ft_neurons_plane_centred": {
      "max_abs_r": 0.5864,
      "vectors": 13,
-     "permutation_null_max_abs_r": 0.3209
+     "permutation_null_max_abs_r": 0.3379
     },
     "psqt_raw": {
      "max_abs_r": 0.9978,
      "vectors": 16,
-     "permutation_null_max_abs_r": 0.085
+     "permutation_null_max_abs_r": 0.0393
     },
     "psqt_plane_centred": {
      "max_abs_r": 0.5818,
      "vectors": 13,
-     "permutation_null_max_abs_r": 0.165
+     "permutation_null_max_abs_r": 0.1368
     }
    }
   },
@@ -243,22 +243,22 @@
     "ft_neurons_raw": {
      "max_abs_r": 0.9571,
      "vectors": 17,
-     "permutation_null_max_abs_r": 0.189
+     "permutation_null_max_abs_r": 0.2346
     },
     "ft_neurons_plane_centred": {
      "max_abs_r": 0.444,
      "vectors": 17,
-     "permutation_null_max_abs_r": 0.1946
+     "permutation_null_max_abs_r": 0.1586
     },
     "psqt_raw": {
      "max_abs_r": 0.9936,
      "vectors": 17,
-     "permutation_null_max_abs_r": 0.087
+     "permutation_null_max_abs_r": 0.0881
     },
     "psqt_plane_centred": {
      "max_abs_r": 0.5884,
      "vectors": 17,
-     "permutation_null_max_abs_r": 0.1393
+     "permutation_null_max_abs_r": 0.1472
     }
    }
   },
@@ -277,44 +277,44 @@
    "ft_neurons_raw": {
     "max_abs_r": 0.9608,
     "vectors": 1,
-    "permutation_null_max_abs_r": 0.1472
+    "permutation_null_max_abs_r": 0.1333
    },
    "ft_neurons_plane_centred": {
     "max_abs_r": 0.0,
     "vectors": 0,
-    "permutation_null_max_abs_r": 0.136
+    "permutation_null_max_abs_r": 0.1382
    },
    "psqt_raw": {
     "max_abs_r": 0.9975,
     "vectors": 1,
-    "permutation_null_max_abs_r": 0.0694
+    "permutation_null_max_abs_r": 0.0353
    },
    "psqt_plane_centred": {
     "max_abs_r": 0.0,
     "vectors": 0,
-    "permutation_null_max_abs_r": 0.0919
+    "permutation_null_max_abs_r": 0.0928
    }
   },
   "1000 Gaussian random 768-vectors (seed 0)": {
    "ft_neurons_raw": {
     "max_abs_r": 0.2106,
     "vectors": 1000,
-    "permutation_null_max_abs_r": 0.215
+    "permutation_null_max_abs_r": 0.2297
    },
    "ft_neurons_plane_centred": {
     "max_abs_r": 0.2131,
     "vectors": 1000,
-    "permutation_null_max_abs_r": 0.1969
+    "permutation_null_max_abs_r": 0.2143
    },
    "psqt_raw": {
     "max_abs_r": 0.1089,
     "vectors": 1000,
-    "permutation_null_max_abs_r": 0.1244
+    "permutation_null_max_abs_r": 0.1299
    },
    "psqt_plane_centred": {
     "max_abs_r": 0.1754,
     "vectors": 1000,
-    "permutation_null_max_abs_r": 0.1858
+    "permutation_null_max_abs_r": 0.1852
    }
   }
  }

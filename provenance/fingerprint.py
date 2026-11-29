@@ -378,7 +378,7 @@ def main() -> int:
 
     loaders = [("Neon", "Neon (neon-open-0029)", "hand-set", neon),
                ("Astra", "Astra engine net (astra-open-0025)", "hand-set (formula + literals)", astra_engine),
-               ("Fable", "Fable (fable-open-1005)", "hand-set", fable),
+               ("Fable", "Fable (fable-open-1006)", "hand-set", fable),
                ("Astra seed file", "Astra weights.npz (not read by the engine)", "hand-set (literal edits)", astra_seed),
                ("Control", "Control net, 768-16-8-1", "gradient-trained (Adam, Stockfish labels)", control)]
     rng = np.random.default_rng(NULL_SEED)

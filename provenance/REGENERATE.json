@@ -282,19 +282,19 @@
     },
     {
      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
-     "from_dumped_tensors": -24,
-     "author_build_sh": -24,
-     "author_build_sh_scratch": -24,
-     "O0": -24,
-     "O0_scratch": -24
+     "from_dumped_tensors": -27,
+     "author_build_sh": -27,
+     "author_build_sh_scratch": -27,
+     "O0": -27,
+     "O0_scratch": -27
     },
     {
      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
-     "from_dumped_tensors": 71,
-     "author_build_sh": 71,
-     "author_build_sh_scratch": 71,
-     "O0": 71,
-     "O0_scratch": 71
+     "from_dumped_tensors": 79,
+     "author_build_sh": 79,
+     "author_build_sh_scratch": 79,
+     "O0": 79,
+     "O0_scratch": 79
     },
     {
      "fen": "8/5pk1/6p1/8/3K4/6P1/5P2/8 w - - 0 40",
@@ -306,251 +306,251 @@
     },
     {
      "fen": "8/8/8/3k4/8/8/8/R3K3 w - - 0 1",
-     "from_dumped_tensors": 562,
-     "author_build_sh": 562,
-     "author_build_sh_scratch": 562,
-     "O0": 562,
-     "O0_scratch": 562
+     "from_dumped_tensors": 687,
+     "author_build_sh": 687,
+     "author_build_sh_scratch": 687,
+     "O0": 687,
+     "O0_scratch": 687
     },
     {
      "fen": "4k3/8/8/8/8/8/8/3QK3 b - - 0 1",
-     "from_dumped_tensors": -1035,
-     "author_build_sh": -1035,
-     "author_build_sh_scratch": -1035,
-     "O0": -1035,
-     "O0_scratch": -1035
+     "from_dumped_tensors": -1294,
+     "author_build_sh": -1294,
+     "author_build_sh_scratch": -1294,
+     "O0": -1294,
+     "O0_scratch": -1294
     },
     {
      "fen": "r2q1rk1/ppp2ppp/2npbn2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 5 8",
-     "from_dumped_tensors": 378,
-     "author_build_sh": 378,
-     "author_build_sh_scratch": 378,
-     "O0": 378,
-     "O0_scratch": 378
+     "from_dumped_tensors": 446,
+     "author_build_sh": 446,
+     "author_build_sh_scratch": 446,
+     "O0": 446,
+     "O0_scratch": 446
     },
     {
      "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-     "from_dumped_tensors": 619,
-     "author_build_sh": 619,
-     "author_build_sh_scratch": 619,
-     "O0": 619,
-     "O0_scratch": 619
+     "from_dumped_tensors": 744,
+     "author_build_sh": 744,
+     "author_build_sh_scratch": 744,
+     "O0": 744,
+     "O0_scratch": 744
     },
     {
      "fen": "rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 1",
-     "from_dumped_tensors": 78,
-     "author_build_sh": 78,
-     "author_build_sh_scratch": 78,
-     "O0": 78,
-     "O0_scratch": 78
+     "from_dumped_tensors": 77,
+     "author_build_sh": 77,
+     "author_build_sh_scratch": 77,
+     "O0": 77,
+     "O0_scratch": 77
     },
     {
      "fen": "r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": -322,
-     "author_build_sh": -322,
-     "author_build_sh_scratch": -322,
-     "O0": -322,
-     "O0_scratch": -322
+     "from_dumped_tensors": -387,
+     "author_build_sh": -387,
+     "author_build_sh_scratch": -387,
+     "O0": -387,
+     "O0_scratch": -387
     },
     {
      "fen": "r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 1",
-     "from_dumped_tensors": 48,
-     "author_build_sh": 48,
-     "author_build_sh_scratch": 48,
-     "O0": 48,
-     "O0_scratch": 48
+     "from_dumped_tensors": 40,
+     "author_build_sh": 40,
+     "author_build_sh_scratch": 40,
+     "O0": 40,
+     "O0_scratch": 40
     },
     {
      "fen": "r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 1",
-     "from_dumped_tensors": 53,
-     "author_build_sh": 53,
-     "author_build_sh_scratch": 53,
-     "O0": 53,
-     "O0_scratch": 53
+     "from_dumped_tensors": 58,
+     "author_build_sh": 58,
+     "author_build_sh_scratch": 58,
+     "O0": 58,
+     "O0_scratch": 58
     },
     {
      "fen": "r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": -98,
-     "author_build_sh": -98,
-     "author_build_sh_scratch": -98,
-     "O0": -98,
-     "O0_scratch": -98
+     "from_dumped_tensors": -100,
+     "author_build_sh": -100,
+     "author_build_sh_scratch": -100,
+     "O0": -100,
+     "O0_scratch": -100
     },
     {
      "fen": "r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 1",
-     "from_dumped_tensors": -7,
-     "author_build_sh": -7,
-     "author_build_sh_scratch": -7,
-     "O0": -7,
-     "O0_scratch": -7
+     "from_dumped_tensors": -9,
+     "author_build_sh": -9,
+     "author_build_sh_scratch": -9,
+     "O0": -9,
+     "O0_scratch": -9
     },
     {
      "fen": "rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": -40,
-     "author_build_sh": -40,
-     "author_build_sh_scratch": -40,
-     "O0": -40,
-     "O0_scratch": -40
+     "from_dumped_tensors": -33,
+     "author_build_sh": -33,
+     "author_build_sh_scratch": -33,
+     "O0": -33,
+     "O0_scratch": -33
     },
     {
      "fen": "rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 0 1",
-     "from_dumped_tensors": -69,
-     "author_build_sh": -69,
-     "author_build_sh_scratch": -69,
-     "O0": -69,
-     "O0_scratch": -69
+     "from_dumped_tensors": -65,
+     "author_build_sh": -65,
+     "author_build_sh_scratch": -65,
+     "O0": -65,
+     "O0_scratch": -65
     },
     {
      "fen": "r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 1",
-     "from_dumped_tensors": -64,
-     "author_build_sh": -64,
-     "author_build_sh_scratch": -64,
-     "O0": -64,
-     "O0_scratch": -64
+     "from_dumped_tensors": -47,
+     "author_build_sh": -47,
+     "author_build_sh_scratch": -47,
+     "O0": -47,
+     "O0_scratch": -47
     },
     {
      "fen": "rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": 93,
-     "author_build_sh": 93,
-     "author_build_sh_scratch": 93,
-     "O0": 93,
-     "O0_scratch": 93
+     "from_dumped_tensors": 95,
+     "author_build_sh": 95,
+     "author_build_sh_scratch": 95,
+     "O0": 95,
+     "O0_scratch": 95
     },
     {
      "fen": "r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 0 1",
-     "from_dumped_tensors": 50,
-     "author_build_sh": 50,
-     "author_build_sh_scratch": 50,
-     "O0": 50,
-     "O0_scratch": 50
+     "from_dumped_tensors": 52,
+     "author_build_sh": 52,
+     "author_build_sh_scratch": 52,
+     "O0": 52,
+     "O0_scratch": 52
     },
     {
      "fen": "r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 0 1",
-     "from_dumped_tensors": 38,
-     "author_build_sh": 38,
-     "author_build_sh_scratch": 38,
-     "O0": 38,
-     "O0_scratch": 38
+     "from_dumped_tensors": 39,
+     "author_build_sh": 39,
+     "author_build_sh_scratch": 39,
+     "O0": 39,
+     "O0_scratch": 39
     },
     {
      "fen": "r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 0 1",
-     "from_dumped_tensors": 7,
-     "author_build_sh": 7,
-     "author_build_sh_scratch": 7,
-     "O0": 7,
-     "O0_scratch": 7
+     "from_dumped_tensors": 13,
+     "author_build_sh": 13,
+     "author_build_sh_scratch": 13,
+     "O0": 13,
+     "O0_scratch": 13
     },
     {
      "fen": "rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 0 1",
-     "from_dumped_tensors": -50,
-     "author_build_sh": -50,
-     "author_build_sh_scratch": -50,
-     "O0": -50,
-     "O0_scratch": -50
+     "from_dumped_tensors": -61,
+     "author_build_sh": -61,
+     "author_build_sh_scratch": -61,
+     "O0": -61,
+     "O0_scratch": -61
     },
     {
      "fen": "r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 1",
-     "from_dumped_tensors": -388,
-     "author_build_sh": -388,
-     "author_build_sh_scratch": -388,
-     "O0": -388,
-     "O0_scratch": -388
+     "from_dumped_tensors": -468,
+     "author_build_sh": -468,
+     "author_build_sh_scratch": -468,
+     "O0": -468,
+     "O0_scratch": -468
     },
     {
      "fen": "r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 0 1",
-     "from_dumped_tensors": 138,
-     "author_build_sh": 138,
-     "author_build_sh_scratch": 138,
-     "O0": 138,
-     "O0_scratch": 138
+     "from_dumped_tensors": 140,
+     "author_build_sh": 140,
+     "author_build_sh_scratch": 140,
+     "O0": 140,
+     "O0_scratch": 140
     },
     {
      "fen": "r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": 36,
-     "author_build_sh": 36,
-     "author_build_sh_scratch": 36,
-     "O0": 36,
-     "O0_scratch": 36
+     "from_dumped_tensors": 37,
+     "author_build_sh": 37,
+     "author_build_sh_scratch": 37,
+     "O0": 37,
+     "O0_scratch": 37
     },
     {
      "fen": "r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 1",
-     "from_dumped_tensors": -289,
-     "author_build_sh": -289,
-     "author_build_sh_scratch": -289,
-     "O0": -289,
-     "O0_scratch": -289
+     "from_dumped_tensors": -417,
+     "author_build_sh": -417,
+     "author_build_sh_scratch": -417,
+     "O0": -417,
+     "O0_scratch": -417
     },
     {
      "fen": "rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": -84,
-     "author_build_sh": -84,
-     "author_build_sh_scratch": -84,
-     "O0": -84,
-     "O0_scratch": -84
+     "from_dumped_tensors": -78,
+     "author_build_sh": -78,
+     "author_build_sh_scratch": -78,
+     "O0": -78,
+     "O0_scratch": -78
     },
     {
      "fen": "r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 0 1",
-     "from_dumped_tensors": 14,
-     "author_build_sh": 14,
-     "author_build_sh_scratch": 14,
-     "O0": 14,
-     "O0_scratch": 14
+     "from_dumped_tensors": 16,
+     "author_build_sh": 16,
+     "author_build_sh_scratch": 16,
+     "O0": 16,
+     "O0_scratch": 16
     },
     {
      "fen": "rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 1",
-     "from_dumped_tensors": -29,
-     "author_build_sh": -29,
-     "author_build_sh_scratch": -29,
-     "O0": -29,
-     "O0_scratch": -29
+     "from_dumped_tensors": -23,
+     "author_build_sh": -23,
+     "author_build_sh_scratch": -23,
+     "O0": -23,
+     "O0_scratch": -23
     },
     {
      "fen": "r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": -357,
-     "author_build_sh": -357,
-     "author_build_sh_scratch": -357,
-     "O0": -357,
-     "O0_scratch": -357
+     "from_dumped_tensors": -436,
+     "author_build_sh": -436,
+     "author_build_sh_scratch": -436,
+     "O0": -436,
+     "O0_scratch": -436
     },
     {
      "fen": "r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 0 1",
-     "from_dumped_tensors": -116,
-     "author_build_sh": -116,
-     "author_build_sh_scratch": -116,
-     "O0": -116,
-     "O0_scratch": -116
+     "from_dumped_tensors": -120,
+     "author_build_sh": -120,
+     "author_build_sh_scratch": -120,
+     "O0": -120,
+     "O0_scratch": -120
     },
     {
      "fen": "r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 0 1",
-     "from_dumped_tensors": -8,
-     "author_build_sh": -8,
-     "author_build_sh_scratch": -8,
-     "O0": -8,
-     "O0_scratch": -8
+     "from_dumped_tensors": -6,
+     "author_build_sh": -6,
+     "author_build_sh_scratch": -6,
+     "O0": -6,
+     "O0_scratch": -6
     },
     {
      "fen": "r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 1",
-     "from_dumped_tensors": 0,
-     "author_build_sh": 0,
-     "author_build_sh_scratch": 0,
-     "O0": 0,
-     "O0_scratch": 0
+     "from_dumped_tensors": 2,
+     "author_build_sh": 2,
+     "author_build_sh_scratch": 2,
+     "O0": 2,
+     "O0_scratch": 2
     },
     {
      "fen": "r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 1",
-     "from_dumped_tensors": 5,
-     "author_build_sh": 5,
-     "author_build_sh_scratch": 5,
-     "O0": 5,
-     "O0_scratch": 5
+     "from_dumped_tensors": 3,
+     "author_build_sh": 3,
+     "author_build_sh_scratch": 3,
+     "O0": 3,
+     "O0_scratch": 3
     },
     {
      "fen": "r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": 12,
-     "author_build_sh": 12,
-     "author_build_sh_scratch": 12,
-     "O0": 12,
-     "O0_scratch": 12
+     "from_dumped_tensors": -6,
+     "author_build_sh": -6,
+     "author_build_sh_scratch": -6,
+     "O0": -6,
+     "O0_scratch": -6
     },
     {
      "fen": "r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 1",
@@ -562,38 +562,54 @@
     },
     {
      "fen": "r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 0 1",
-     "from_dumped_tensors": -10,
-     "author_build_sh": -10,
-     "author_build_sh_scratch": -10,
-     "O0": -10,
-     "O0_scratch": -10
+     "from_dumped_tensors": -8,
+     "author_build_sh": -8,
+     "author_build_sh_scratch": -8,
+     "O0": -8,
+     "O0_scratch": -8
     },
     {
      "fen": "rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 0 1",
-     "from_dumped_tensors": -12,
-     "author_build_sh": -12,
-     "author_build_sh_scratch": -12,
-     "O0": -12,
-     "O0_scratch": -12
+     "from_dumped_tensors": -11,
+     "author_build_sh": -11,
+     "author_build_sh_scratch": -11,
+     "O0": -11,
+     "O0_scratch": -11
     },
     {
      "fen": "r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 0 1",
-     "from_dumped_tensors": 63,
-     "author_build_sh": 63,
-     "author_build_sh_scratch": 63,
-     "O0": 63,
-     "O0_scratch": 63
+     "from_dumped_tensors": 64,
+     "author_build_sh": 64,
+     "author_build_sh_scratch": 64,
+     "O0": 64,
+     "O0_scratch": 64
     },
     {
      "fen": "rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 0 1",
-     "from_dumped_tensors": 103,
-     "author_build_sh": 103,
-     "author_build_sh_scratch": 103,
-     "O0": 103,
-     "O0_scratch": 103
+     "from_dumped_tensors": 93,
+     "author_build_sh": 93,
+     "author_build_sh_scratch": 93,
+     "O0": 93,
+     "O0_scratch": 93
     },
     {
      "fen": "r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 1",
+     "from_dumped_tensors": -54,
+     "author_build_sh": -54,
+     "author_build_sh_scratch": -54,
+     "O0": -54,
+     "O0_scratch": -54
+    },
+    {
+     "fen": "r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 0 1",
+     "from_dumped_tensors": 40,
+     "author_build_sh": 40,
+     "author_build_sh_scratch": 40,
+     "O0": 40,
+     "O0_scratch": 40
+    },
+    {
+     "fen": "r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 0 1",
      "from_dumped_tensors": -66,
      "author_build_sh": -66,
      "author_build_sh_scratch": -66,
@@ -601,95 +617,95 @@
      "O0_scratch": -66
     },
     {
-     "fen": "r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": 42,
-     "author_build_sh": 42,
-     "author_build_sh_scratch": 42,
-     "O0": 42,
-     "O0_scratch": 42
-    },
-    {
-     "fen": "r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 0 1",
-     "from_dumped_tensors": -69,
-     "author_build_sh": -69,
-     "author_build_sh_scratch": -69,
-     "O0": -69,
-     "O0_scratch": -69
-    },
-    {
      "fen": "r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 1",
-     "from_dumped_tensors": -236,
-     "author_build_sh": -236,
-     "author_build_sh_scratch": -236,
-     "O0": -236,
-     "O0_scratch": -236
+     "from_dumped_tensors": -325,
+     "author_build_sh": -325,
+     "author_build_sh_scratch": -325,
+     "O0": -325,
+     "O0_scratch": -325
     },
     {
      "fen": "rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": -330,
-     "author_build_sh": -330,
-     "author_build_sh_scratch": -330,
-     "O0": -330,
-     "O0_scratch": -330
+     "from_dumped_tensors": -409,
+     "author_build_sh": -409,
+     "author_build_sh_scratch": -409,
+     "O0": -409,
+     "O0_scratch": -409
     },
     {
      "fen": "r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 0 1",
-     "from_dumped_tensors": 80,
-     "author_build_sh": 80,
-     "author_build_sh_scratch": 80,
-     "O0": 80,
-     "O0_scratch": 80
+     "from_dumped_tensors": 82,
+     "author_build_sh": 82,
+     "author_build_sh_scratch": 82,
+     "O0": 82,
+     "O0_scratch": 82
     },
     {
      "fen": "r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 1",
-     "from_dumped_tensors": -214,
-     "author_build_sh": -214,
-     "author_build_sh_scratch": -214,
-     "O0": -214,
-     "O0_scratch": -214
+     "from_dumped_tensors": -255,
+     "author_build_sh": -255,
+     "author_build_sh_scratch": -255,
+     "O0": -255,
+     "O0_scratch": -255
     },
     {
      "fen": "rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 0 1",
-     "from_dumped_tensors": 58,
-     "author_build_sh": 58,
-     "author_build_sh_scratch": 58,
-     "O0": 58,
-     "O0_scratch": 58
+     "from_dumped_tensors": 60,
+     "author_build_sh": 60,
+     "author_build_sh_scratch": 60,
+     "O0": 60,
+     "O0_scratch": 60
     },
     {
      "fen": "r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 0 1",
-     "from_dumped_tensors": 37,
-     "author_build_sh": 37,
-     "author_build_sh_scratch": 37,
-     "O0": 37,
-     "O0_scratch": 37
+     "from_dumped_tensors": 40,
+     "author_build_sh": 40,
+     "author_build_sh_scratch": 40,
+     "O0": 40,
+     "O0_scratch": 40
     },
     {
      "fen": "r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 1",
-     "from_dumped_tensors": 22,
-     "author_build_sh": 22,
-     "author_build_sh_scratch": 22,
-     "O0": 22,
-     "O0_scratch": 22
+     "from_dumped_tensors": 24,
+     "author_build_sh": 24,
+     "author_build_sh_scratch": 24,
+     "O0": 24,
+     "O0_scratch": 24
     },
     {
      "fen": "r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 1",
-     "from_dumped_tensors": -51,
-     "author_build_sh": -51,
-     "author_build_sh_scratch": -51,
-     "O0": -51,
-     "O0_scratch": -51
+     "from_dumped_tensors": -40,
+     "author_build_sh": -40,
+     "author_build_sh_scratch": -40,
+     "O0": -40,
+     "O0_scratch": -40
     },
     {
      "fen": "r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 0 1",
-     "from_dumped_tensors": 193,
-     "author_build_sh": 193,
-     "author_build_sh_scratch": 193,
-     "O0": 193,
-     "O0_scratch": 193
+     "from_dumped_tensors": 196,
+     "author_build_sh": 196,
+     "author_build_sh_scratch": 196,
+     "O0": 196,
+     "O0_scratch": 196
     },
     {
      "fen": "r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 0 1",
+     "from_dumped_tensors": 44,
+     "author_build_sh": 44,
+     "author_build_sh_scratch": 44,
+     "O0": 44,
+     "O0_scratch": 44
+    },
+    {
+     "fen": "rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 0 1",
+     "from_dumped_tensors": 90,
+     "author_build_sh": 90,
+     "author_build_sh_scratch": 90,
+     "O0": 90,
+     "O0_scratch": 90
+    },
+    {
+     "fen": "r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
      "from_dumped_tensors": 39,
      "author_build_sh": 39,
      "author_build_sh_scratch": 39,
@@ -697,44 +713,28 @@
      "O0_scratch": 39
     },
     {
-     "fen": "rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": 76,
-     "author_build_sh": 76,
-     "author_build_sh_scratch": 76,
-     "O0": 76,
-     "O0_scratch": 76
-    },
-    {
-     "fen": "r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
-     "from_dumped_tensors": 37,
-     "author_build_sh": 37,
-     "author_build_sh_scratch": 37,
-     "O0": 37,
-     "O0_scratch": 37
-    },
-    {
      "fen": "r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 0 1",
-     "from_dumped_tensors": -82,
-     "author_build_sh": -82,
-     "author_build_sh_scratch": -82,
-     "O0": -82,
-     "O0_scratch": -82
+     "from_dumped_tensors": -91,
+     "author_build_sh": -91,
+     "author_build_sh_scratch": -91,
+     "O0": -91,
+     "O0_scratch": -91
     },
     {
      "fen": "rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 1",
-     "from_dumped_tensors": -71,
-     "author_build_sh": -71,
-     "author_build_sh_scratch": -71,
-     "O0": -71,
-     "O0_scratch": -71
+     "from_dumped_tensors": -64,
+     "author_build_sh": -64,
+     "author_build_sh_scratch": -64,
+     "O0": -64,
+     "O0_scratch": -64
     },
     {
      "fen": "rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 0 1",
-     "from_dumped_tensors": 30,
-     "author_build_sh": 30,
-     "author_build_sh_scratch": 30,
-     "O0": 30,
-     "O0_scratch": 30
+     "from_dumped_tensors": 29,
+     "author_build_sh": 29,
+     "author_build_sh_scratch": 29,
+     "O0": 29,
+     "O0_scratch": 29
     }
    ],
    "verdict": "PASS"
@@ -745,10 +745,10 @@
      "name": "W1",
      "dtype": "<i4",
      "shape": [
-      10032,
+      10128,
       768
      ],
-     "sha256": "1a3953890aeef4d9f8d1ce9e9c6c9905bc22fe0736195f162440acfe97e05730",
+     "sha256": "ac47f16627dd4961eecabe24d8d023ffcd94e91203bac1372efaa8bce100a8e1",
      "match": true
     },
     {
@@ -775,16 +775,16 @@
      "shape": [
       4
      ],
-     "sha256": "b54f1500a2ed89f34300e195ec6a2099d40d9b7ec1e020186301e2587f9f9837",
+     "sha256": "6dbdbb2251e94adf27d772421da42c832375e471f50282ea2bda5daedf4d505b",
      "match": true
     },
     {
      "name": "nBias",
      "dtype": "<i2",
      "shape": [
-      10032
+      10128
      ],
-     "sha256": "5bef9493db352136007d27b79fe7525b2b8153c8e475170eabc1d44bdf1ec8e4",
+     "sha256": "364aae218ba4235e3407b5b52f8ccaaa09b56faaab4a025c1426efe1a05b9203",
      "match": true
     },
     {
@@ -794,16 +794,16 @@
       7280,
       3
      ],
-     "sha256": "2025636e03927b1ad851de0e5dce58eae0a96c3d978affd68a92565fe2df2544",
+     "sha256": "6edd58477359eb5849b07e9778816722c126689da03887a89d73c06d4c5a4607",
      "match": true
     },
     {
      "name": "outEg",
      "dtype": "<i2",
      "shape": [
-      10032
+      10128
      ],
-     "sha256": "163b578227f405b25dbcf4bb73b4793fdedf60de139384e9f2c7bb1fdea9f16a",
+     "sha256": "7e44c056113329f5ca2c9fbe64d344291dea31c4fc0e73d659f0892825c1dc5f",
      "match": true
     },
     {
@@ -811,18 +811,18 @@
      "dtype": "<i2",
      "shape": [
       2,
-      10032
+      10128
      ],
-     "sha256": "d539406745afe15441f2c642c5e09c55740e14f5f32783e5060d7474d322243f",
+     "sha256": "4b6319f5ca9bd4f9ab1ff65ae8775181ce3d1d03c6a3a475148ff3976c789ee0",
      "match": true
     },
     {
      "name": "outMg",
      "dtype": "<i2",
      "shape": [
-      10032
+      10128
      ],
-     "sha256": "925d797ba5e8a3db3a413caa825a8e7bf4f80f036164ac8e29c5e92f30b52ec3",
+     "sha256": "f4e773018520bb0be86da99ba5555699e2ef100088afbf034a1e38c1273baa2b",
      "match": true
     },
     {
@@ -841,7 +841,7 @@
       12,
       64
      ],
-     "sha256": "761d696ae9f0e844bd771d3c127d64124e8b6fb1c1dc18a23a6a6b71ba7917b3",
+     "sha256": "5ba78018aeb18075741d1926671046cfcdd2de2e9daf907225d836386caa8fe6",
      "match": true
     },
     {
@@ -851,17 +851,17 @@
       12,
       64
      ],
-     "sha256": "eda52a16fdb9d8aaf31dcb6417f9730baa855b2d8c7b77d22957925c9e897657",
+     "sha256": "38e01dec93a532e160a3d33168f9ba7496629d3df62636f6b43e93976856adb6",
      "match": true
     },
     {
      "name": "spec_entries",
      "dtype": "<i4",
      "shape": [
-      44000,
+      52544,
       4
      ],
-     "sha256": "6e73dd4c3d8d1f3ee4d2e0cee866be277dc327b379ed0139638236be45934a1b",
+     "sha256": "6e7dcd5b017808d7c3188e2b3dfe296fb9cb6992fd81e9433242cd8e982b3cfa",
      "match": true
     },
     {
@@ -877,7 +877,7 @@
    "tensor_count": 14,
    "mismatched": [],
    "all_tensors_identical": true,
-   "values": 7954131,
+   "values": 8062515,
    "label": "fable-net",
    "kind": "two independent builds of the author's start-up code",
    "builds": [
@@ -885,9 +885,9 @@
     "c++ -O0"
    ],
    "counts": {
-    "hidden_slots": 10032,
-    "units": 6872,
-    "author_parameter_count": 167281,
+    "hidden_slots": 10128,
+    "units": 6968,
+    "author_parameter_count": 176305,
     "act_one": 8
    },
    "matches_recorded_hashes": true,

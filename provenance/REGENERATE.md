@@ -30,7 +30,7 @@ Recorded run: Python 3.12.13, numpy 2.5.5, Apple clang 21.0.0, arm64.
 | Neon | the author's engine, built from source and reading the *regenerated* file, against the generator's own reference forward pass `eval_fen_ref` | **identical evals on 58 of 58 positions** |
 | Astra `astra-open-0025` | the network the engine builds at start-up (`pure_network.h`, `initPure()`), dumped by two builds (`-O3`, `-O0`) | **7 of 7 tensors identical between builds (13,217 values)**, and equal to the hashes recorded here |
 | Astra | the shipped `weights.npz`, rebuilt by replaying the model's 5 literal edit calls onto the all-zero network | **8 of 8 tensors identical. File sha256 identical, and so are all 6 recorded checkpoint hashes (zero network plus each edit).** |
-| Fable `fable-open-1005` | the tensors `engine.cpp` writes at start-up (`build_units()`, `init_net()`), dumped by two builds (`-O3`, `-O0`) | **14 of 14 tensors identical between builds.** Our recount gives 167,281 parameters, the same as the engine's own count; there are 6,872 units in 10,032 slots |
+| Fable `fable-open-1006` | the tensors `engine.cpp` writes at start-up (`build_units()`, `init_net()`), dumped by two builds (`-O3`, `-O0`) | **14 of 14 tensors identical between builds**, and equal to the hashes recorded here. Our recount gives 176,305 parameters, the same as the engine's own count; there are 6,968 units in 10,128 slots |
 | Fable | the unmodified engine built by the author's `build.sh`, plus a separate `-O0` build, against a forward pass written in Python from the dumped tensors alone | **identical evals on 58 of 58 positions, for both builds, for both the incremental and the from-scratch eval** |
 
 The 58 positions are 8 fixed FENs and the first 50 positions of the public development book
@@ -81,7 +81,7 @@ There is no weight file. `engine.cpp` writes every tensor at start-up in `build_
 `main` with a preprocessor macro, calls the same start-up functions (`init_tables`,
 `init_zobrist`, `init_net`) and copies the arrays out. It dumps the per-unit bias, the
 middlegame, endgame and king-group output weights, the effective first-layer matrix
-(10,032 x 768, as the forward pass applies it), the builder's raw entries, the PSQ tables
+(10,128 x 768, as the forward pass applies it), the builder's raw entries, the PSQ tables
 and the small second-layer and gate constants. A forward pass written in Python from those
 arrays alone reproduces the engine's `eval` output exactly. So the dump is the complete set
 of values the evaluation uses.

@@ -41,7 +41,7 @@ trained with the https://github.com/official-stockfish/nnue-pytorch trainer."
 |---|---|
 | Neon `neon-open-0029` | `make_weights.py` rebuilds all 41 tensors (2,876,052 values) bit-identically. File sha256 is identical too (`894e6697…cdf1ea`). The engine, reading the regenerated file, gives the same eval as the generator's reference forward pass on 58/58 positions. |
 | Astra `astra-open-0025` | The engine's net (`pure_network.h`, built by `initPure()` at start-up, 13,217 values) is identical across `-O3` and `-O0` builds. The engine does not read the shipped `weights.npz`. That file is the model's earlier fixed-architecture net, and replaying its 5 recorded literal edit calls from zero rebuilds it bit-identically (sha256 `bf1f0dde…3667c9b`). |
-| Fable `fable-open-1005` | No weight file. The start-up tensors are identical across `-O3` and `-O0` builds, and our recount gives 167,281 parameters, matching the engine's own count. Both builds of the unmodified engine match a forward pass over the dumped tensors on 58/58 positions. |
+| Fable `fable-open-1006` | No weight file. The start-up tensors are identical across `-O3` and `-O0` builds, and our recount gives 176,305 parameters, matching the engine's own count. Both builds of the unmodified engine match a forward pass over the dumped tensors on 58/58 positions. |
 
 File-level sha256 matches with Python 3.12. With Python 3.9 every tensor still matches, but
 the zip headers differ, so the file hash does not (details in `REGENERATE.md`).
@@ -54,7 +54,7 @@ the zip headers differ, so the file hash does not (details in `REGENERATE.md`).
 |---|---:|---:|---:|---:|---:|---:|
 | Neon (hand-set) | 2,825,241 | 98.4% | 507 | 84.0% | 99.3% | 0.46 |
 | Astra engine net (hand-set; formula + literals) | 13,217 | 1.0% | 2,234 | 1.9% | 6.5% | 0.11 |
-| Fable (hand-set; integer) | 167,281 | 12.0% | 267 | 96.3% | 100% (integer storage) | 0.72 |
+| Fable (hand-set; integer) | 176,305 | 9.5% | 289 | 93.6% | 100% (integer storage) | 0.67 |
 | Astra `weights.npz` (hand-set by literal edits; not read by the engine) | 13,217 | 87.6% | 125 | 52.0% | 77.5% | 0.31 |
 | Control net (gradient-trained, same 768-16-8-1 shape as Astra's) | 13,217 | 0.0% | 13,184 | 0.3% | 0.2% | 0.78 |
 | Stockfish 17.1 small net (gradient-trained, public) | 3,088,648 | 4.4% | 52,349 | 20.3% | 100% (integer storage) | – |
@@ -85,7 +85,7 @@ What the values are:
 
 Reading the table honestly:
 - **Neon and Fable** look nothing like a trained net. Their few hundred distinct values are
-  concentrated on a handful of numbers (84% and 96% of nonzero values are one of ten
+  concentrated on a handful of numbers (84% and 94% of nonzero values are one of ten
   values), Neon is 98% exactly zero, and almost every value is round.
 - **The trained nets** (control and Stockfish) have tens of thousands of distinct values and
   no dominant ones.
@@ -119,14 +119,14 @@ those values.
 |---|---|---|---|---|
 | Neon (2,873) | 0.965 (null 0.831) | 0.850 (null 0.850) | 0.998 (null 0.122) | 0.730 (null 0.351) |
 | Astra engine net (17) | 0.963 (null 0.220) | 0.369 (null 0.192) | 0.998 (null 0.121) | 0.632 (null 0.142) |
-| Fable (6,874) | 0.964 (null 0.752) | 0.857 (null 0.810) | 0.998 (null 0.134) | 0.728 (null 0.306) |
-| Astra `weights.npz` (16) | 0.962 (null 0.297) | 0.586 (null 0.321) | 0.998 (null 0.085) | 0.582 (null 0.165) |
-| Control net (17) | 0.957 (null 0.189) | 0.444 (null 0.195) | 0.994 (null 0.087) | 0.588 (null 0.139) |
+| Fable (6,970) | 0.963 (null 0.752) | 0.857 (null 0.810) | 0.999 (null 0.156) | 0.728 (null 0.321) |
+| Astra `weights.npz` (16) | 0.962 (null 0.326) | 0.586 (null 0.338) | 0.998 (null 0.039) | 0.582 (null 0.137) |
+| Control net (17) | 0.957 (null 0.235) | 0.444 (null 0.159) | 0.994 (null 0.088) | 0.588 (null 0.147) |
 | Textbook piece values 1, 3, 3, 5, 9 (1) | 0.961 | – | 0.998 | – |
 | 1,000 Gaussian random vectors | 0.211 | 0.213 | 0.109 | 0.175 |
 
 - **The raw maxima near 1 are just piece values.** A single vector that says "pawn 1,
-  knight 3, bishop 3, rook 5, queen 9, opponent negative" reaches the same 0.96 and 0.998.
+  knight 3, bishop 3, rook 5, queen 9, opponent negative" reaches the same 0.96 and 0.998 (the nets reach 0.96 and 0.994 to 0.999).
   Any chess evaluator that counts material correlates this strongly with Stockfish's
   material-like neurons.
 - **Plane-centred** subtracts each 64-square plane's mean. This removes piece values and
@@ -149,7 +149,7 @@ weights. They include array sizes, loop bounds and square indices, not only weig
 |---|---|---:|---:|---|---|---|
 | Neon | `make_weights.py` (Python) | 2,876,052 (44,384 nonzero weights + 50,811 index entries) | 2,797 in the construction code (helpers and `build_*`, lines 1-1992); 176 more in the reference evaluator and sanity tests | none | none | none |
 | Astra | `pure_network.h`: `psqt` array + `initPure()` | 13,217 | 769 on the `psqt` line (768 values + size); 113 in the rest of the header | none | none | none |
-| Fable | `engine.cpp` "NETWORK" section: `build_units()`, `init_net()` | 167,281 parameters (6,872 units) | 1,130 in lines 166-657 | none | none | none |
+| Fable | `engine.cpp` "NETWORK" section: `build_units()`, `init_net()` | 176,305 parameters (6,968 units) | 1,153 in lines 166-668 | none | none | none |
 
 Where the values come from, in more detail:
 
@@ -172,7 +172,7 @@ Where the values come from, in more detail:
 - **Fable.** Typed tables give piece values, piece-square tables (9 tables of 64), and
   passed-pawn, shelter and king-attack constants. `build_units()` then creates each hidden
   unit with explicit board geometry, such as "a rook on s sees t when every square between
-  is empty". It writes weights of ±8, ±4, 3, 6 and so on into the first layer. 44,000
+  is empty". It writes weights of ±8, 7, 6, −2 and so on into the first layer. 52,544
   piece-specific entries and 7,280 occupancy entries come out of those loops.
 
 What a grep of the generating code finds:

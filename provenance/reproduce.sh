@@ -17,7 +17,7 @@ OUT="$HERE/build"
 EXPECTED="$HERE/REGENERATE.json"
 NEON="$ROOT/authors/neon/neon-open-0029-1d9517f37693"
 ASTRA="$ROOT/authors/astra/astra-open-0025-a92ac82553b4"
-FABLE="$ROOT/authors/fable/fable-open-1005-aa27b841a3d7"
+FABLE="$ROOT/authors/fable/fable-open-1006-736d69c3f0a6"
 DEV_BOOK="$ROOT/harness/books/dev.epd"
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/provenance.XXXXXX")
