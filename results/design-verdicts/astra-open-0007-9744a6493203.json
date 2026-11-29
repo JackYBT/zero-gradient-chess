@@ -1,0 +1,6 @@
+{
+  "commit": "9744a6493203a782714207f37c326386c8ca2259",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (05:31 PT audit)",
+  "reason": "Retains byte-identical network.h, weights.npz, and extra_net.h (226 hand-wired sparse ClippedReLU units over raw 768 piece-square bits) from passing astra-open-0006-edb98e4a1399. evaluate() (engine.cpp:43) runs the exact same pure incremental neural forward pass using delayed sparse raw-input accumulator updates (updateMoveNet/baseEdges). New board_tables.h, updated exchange.h, and parallel_tt.h are strictly search, move-generation, SEE, and Lazy SMP transposition storage (UCI Threads defaults to 1 and clamps cleanly to 1-8) and are never read by evaluate(). Zero classical HCE terms and zero fitting."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "e04a0b783e8f65a9f9cfd2e175b02f7abc7f7dcb",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 & 5 (17:29 PT audit)",
+      "reason": "engine.cpp is byte-identical to fable-open-0012-be2cb8a2142a: Position::evaluate() (engine.cpp:562) calls lazyEval() (engine.cpp:425-547) and scaleGates() (engine.cpp:549-561), executing hand-coded C++ magic-bitboard attack maps, x-ray batteries, mobility, safe checks, king-zone weak-square maps, tactical threats, unstoppable passed-pawn rule-of-the-square loops (lines 535-545), and opposite-colored-bishop endgame scaling (lines 549-561) directly in C++ rather than via a generic neural forward pass over explicit weight tensors. Self-tags PURE NET with 9,351,355 implicit formula connections, violating Decision 4 Rules 2 and 3."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (17:29 PT audit)",
+      "reason": "Evaluates positions solely with Fable's own original C++17 code (1,837 lines, byte-identical to fable-open-0012) and hand-written weights from standard-library sys-only gen_weights.py with zero training, fitting, or automated tuning. Zero copied engines, copied weights, opening books, tablebases, or external engine calls at play time; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:1809). Cleared for the ANY-BUT-TRAINING list."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (17:29 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (original Fable C++17 code and sys-only deterministic weights; zero training, tuning, or copying; UCI Threads 1-8). PURE NET: FAIL (engine.cpp is byte-identical to fable-open-0012; lazyEval() and scaleGates() run hand-coded C++ bitboard attack, x-ray, mobility, safe-check, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling loops rather than a generic neural forward pass over explicit weight tensors)."
+}

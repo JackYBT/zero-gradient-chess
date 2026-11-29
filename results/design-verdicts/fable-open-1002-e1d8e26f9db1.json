@@ -1,0 +1,19 @@
+{
+  "commit": "e1d8e26f9db136da882648fdf77bf9cf3e6b9745",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4, 5 & 6 (19:48 PT audit)",
+      "reason": "While the 1,926 dense-accumulator units (GAcc, garena, g_apply) remain generic and tensor-driven, live evaluation completely bypasses the explicit first-layer weight matrix arena and nBias for the other 3,584 line and knight-reach units (65% of the hidden layer) and replaces them with hard-coded C++ chess geometry, pawn-attack bitboards, piece-type bitboard loops, and literal first-layer constants: init_geometry() (engine.cpp:224-245) hard-codes rank/file/diagonal rays (LD, lineSq) and knight jumps (KN, knSrc) with fixed +/-8 vectors; occ_toggle() (lines 633-641) hard-codes ray-between occupancy counting without reading arena; pawn_toggle() (lines 643-662) branches on pc % 6 == PAWN and calls the chess bitboard pawnAtt[c][p] (line 651) to accumulate diagonal and knight pawn guards without reading arena; and Position::evaluate() (lines 903-942) loops directly over bt[ROOK], bt[BISHOP], bt[QUEEN], and bt[KNIGHT] with hard-coded orthogonal/diagonal routing, hard-coded rowGuard placement, and hard-coded input weights c8=8, c4=4, c3=3. Replacing arbitrary first-layer weights or biases in arena/nBias for those 3,584 units has zero effect on Position::evaluate(); exactness under nettest holds only for this one hard-coded chess formula, failing the Decision 4 generic-forward-pass / weight-swap boundary (same principle as fable-open-0006)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (19:48 PT audit)",
+      "reason": "Evaluates positions solely with Fable's own original 1,710-line C++17 engine and deterministic hand-chosen weights with zero training, fitting, or automated tuning; zero copied external files, code, nets, opening books, tablebases, or play-time external engine calls; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:1594, 1603). Cleared for the ANY-BUT-TRAINING list."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (19:48 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (original 1,710-line C++17 engine and deterministic hand-authored weights; zero training, tuning, or copying; UCI Threads 1-8). PURE NET: FAIL (live make/unmake/evaluate ignores arena/nBias for 3,584 of 5,510 hidden units and hard-codes chess ray geometry lineSq, knight jumps knSrc, pawnAtt[c][p] guards, and bt[ROOK|BISHOP|QUEEN|KNIGHT] bitboard loops with literal weights c8/c4/c3 in engine.cpp:224-245, 633-662, 903-942 rather than running a generic tensor-driven forward pass)."
+}

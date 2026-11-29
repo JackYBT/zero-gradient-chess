@@ -1,0 +1,20 @@
+{
+  "commit": "3374ffa4675d7b2b11dfcce394bcccd25db82a53",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "auditor": "auditor B (interim)",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decision 4 (03:40 PT audit)",
+      "reason": "All three reasons fable-open-0017 failed are gone: lazyEval(), scaleGates() and complexity() and the bitboard helpers behind them (attack maps, x-ray/pin/discovered-check detectors, king danger, mobility, safe checks, threats, rule of the square, opposite-bishop scaling, endgame complexity) no longer exist in engine.cpp; the leftover LZ_SC_*/LZ_CX_* constants in weights.h are never referenced. Position::evaluate() (engine.cpp:548) is net.output() plus the constant NET_TEMPO. Net::output() (engine.cpp:505-509) calls sync() and mixes the two linear heads mg/eg with the gate g = clip(PHASE_W.x,0,24)/24. sync()/toggle()/edges() (engine.cpp:458-502) apply queued raw input toggles idx = piece*64+square (queued in make() at engine.cpp:604-612, castling rook and capture squares included; setFen at engine.cpp:572) and follow only the stored tensors: column lists colE/colStart (WIN), fan-out lists outE (WH), per-unit cap and head weights vmg/veg in unitInit, and PSQ_MG/PSQ_EG/PHASE_W. Each unit is clip(a,0,cap), a generic clipped-linear unit. No board, bitboard or attack table is read on this path. The attack, mobility, shut-in, king-pressure, check, king-danger, threat, free-passer and unstoppable-passer families are written into colE/outE once at startup by netInit() (engine.cpp:199-432; called once at engine.cpp:1682). Startup weight construction is allowed. qsearch (engine.cpp:1107, 1120) and search (engine.cpp:1200, 1223) use only pos.evaluate() or TT-cached values of it. insufficient(), SEE, attackersTo and givesCheck are search-only. netDense/netInfo/netCheckWalk (engine.cpp:1595-1650) run only for the eval/evalinfo/netcheck UCI commands. netcheck.h is not included in the build. Build is the engine.json g++ -O3 -std=c++17 -pthread -o engine engine.cpp from source. The source contains no binary; .gitignore excludes engine. Built pristine it gives netcheck ok 421 (startpos, depth 2). Weight-swap test on a temporary copy, applied to the tensors before storage, over 6 FENs. Pristine evals: 18, 52, 18, 183, 525, 60. All tensors zeroed: 18 on every FEN (the tempo constant only); go depth 1 gives cp 18. Only the 14,212 startup-written geometric units zeroed: 18, 60, 18, 172, 444, -7. Unit and edge tensors zeroed with PSQ kept: 18, 48, 18, 128, 503, -30. Head weights negated: 18, 44, 18, 72, 481, -122. Edge weights scrambled: -305, -349, -555, -111, 280, 463. The two 18s in the non-zeroed runs are colour-symmetric positions. netcheck stayed exact in every mode, so the live evaluation tracks the tensors, unlike the fable-open-1002 failure. Temporary directories deleted."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decisions 5 & 6 (03:40 PT audit)",
+      "reason": "Original Fable C++17 engine (1,757 lines). gen_weights.py (735 lines) imports only sys and regenerates weights.h byte-identically. netInit() writes the geometric families from hand-chosen constants (engine.cpp:184-198). No training, fitting, automated tuning, copied code or nets, books, tablebases or play-time external engines seen. UCI Threads defaults to 1 and clamps to 1-8 (engine.cpp:1724, 1735)."
+    }
+  },
+  "authority": "auditor B (interim), Decision 4 (03:40 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. The reasons fable-open-0017 failed are gone: lazyEval/scaleGates/complexity were removed. evaluate() (engine.cpp:548) is net.output() (engine.cpp:505-509) plus a tempo constant. The incremental sparse forward pass (engine.cpp:458-502) reads only colE/outE/unitInit/PSQ/PHASE_W, and all geometric families are written into those tensors once at startup (netInit, engine.cpp:199-432). With all weights zeroed every position scores the +18 tempo; zeroing only the geometric units changes the evaluation (e.g. 525 to 444)."
+}

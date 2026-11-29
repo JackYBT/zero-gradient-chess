@@ -1,0 +1,19 @@
+{
+  "commit": "237decd722c2ef7b71d59da170bcf5ed5db34ffe",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:19 PT audit)",
+      "reason": "Pure handwritten 4-hidden-layer dense feedforward neural network (PureNet-v1: 774->1792->64->32->8->1, ClippedReLU Layer 1 + SCReLU Layers 2-4, 1,505,905 explicit parameters) over strictly raw 774 binary board inputs (12x64 piece-square occupancies + 4 castling rights + 2 side-to-move bits). All weight tensors (W1..W5, b1..b5) are loaded directly from weights.bin (3,246,052 bytes, exact header+tensor size match) generated deterministically by make_weights.py (struct, math, numpy only; zero data loading, training, fitting, or automated tuning). Position::eval() (src/position.hpp:410-420) performs lazy SIMD accumulator updates via NN::update_delta() and calls NN::evaluate() (src/nn.hpp:269-469), which executes strictly generic dense neural matrix-vector products and SCReLU activations with zero classical evaluation features and zero eval correction tables. Original C++20 PVS + Lazy SMP search; UCI Threads defaults to 1 and honors 1-8 cleanly (src/main.cpp:129, src/search.hpp:214); zero copied external files, code, nets, books, tablebases, or play-time engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:19 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++20 engine and deterministic numpy-generated weights.bin with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:19 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNet-v1 (774->1792->64->32->8->1 dense MLP, 1,505,905 explicit params in 3,246,052-byte weights.bin) runs strictly generic dense neural layers over raw 774 board inputs in NN::evaluate() with zero classical features, zero eval correction tables, zero training/tuning/copying, and clean UCI Threads support."
+}

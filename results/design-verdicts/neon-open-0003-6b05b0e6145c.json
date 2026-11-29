@@ -1,0 +1,19 @@
+{
+  "commit": "6b05b0e6145cb13383d083e7b44db439e0fdb0d4",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 (04:05 PT audit)",
+      "reason": "Computes 104 hand-coded classical C++ bitboard HCE features inside evaluate() (engine.cpp:889-1318) rather than raw board inputs."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (05:36 PT audit)",
+      "reason": "Zero training, fitting, or auto-tuning: make_weights.py (770 lines, numpy only) constructs all 18 numeric tensors (9,505 float32 params) deterministically by hand, matching uncompressed weights.npz (42,736 bytes, all 19 .npy entries); search-time pawn_corr resets to zero each game. Zero copied code, external weights/tables, opening books, tablebases, or external engine calls; PSQTs are clean file-symmetric handwritten round integers."
+    }
+  },
+  "authority": "auditor A Decision 5 (05:36 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (zero training/fitting/auto-tuning in deterministic numpy-only make_weights.py and zero copied code or weights). PURE NET: FAIL (104 dynamic C++ bitboard features in evaluate())."
+}

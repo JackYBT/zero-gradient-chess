@@ -1,0 +1,43 @@
+{
+  "config": {
+    "weights_path": "",
+    "arm": "B",
+    "opponent": "sf:2100",
+    "openings": "books/dev.epd",
+    "pairs": 10,
+    "out_dir": "<session>/open-work/astra-open-0025-a92ac82553b4/games-1t/vs-sf-2100",
+    "workers": 1,
+    "depth": 2,
+    "opponent_nodes": 10000,
+    "max_plies": 400,
+    "first_pair": 110,
+    "event": "hwchess-adaptive",
+    "player": "open:<session>/open-work/astra-open-0025-a92ac82553b4/src",
+    "clock_seconds": 10.0,
+    "increment_seconds": 0.1,
+    "threads": 1,
+    "backend": "modal"
+  },
+  "summary": {
+    "wins": 14,
+    "draws": 2,
+    "losses": 4,
+    "score": 0.75,
+    "pairs": 10,
+    "elo_diff": 190.848501887865,
+    "elo_ci95": [
+      73.27344966213613,
+      374.2722876818686
+    ],
+    "anchor_elo": 2100.0,
+    "player_id": "open:astra-open-0025-a92ac82553b4:src@10+0.1",
+    "opponent_id": "sf:2100@10+0.1",
+    "opponent_failures": 0,
+    "games_per_hour_per_worker": 779.4,
+    "wall_seconds": 92.4,
+    "pgn_path": "<session>/open-work/astra-open-0025-a92ac82553b4/games-1t/vs-sf-2100/games.pgn",
+    "games_path": "<session>/open-work/astra-open-0025-a92ac82553b4/games-1t/vs-sf-2100/games.jsonl",
+    "player_failures": 0,
+    "player_depth": 11.25
+  }
+}

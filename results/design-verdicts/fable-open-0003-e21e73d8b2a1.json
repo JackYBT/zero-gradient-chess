@@ -1,0 +1,6 @@
+{
+  "commit": "e21e73d8b2a184c82bb1b4fd88b88a9074dcb0e3",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (03:58 PT audit)",
+  "reason": "Byte-identical engine.cpp, weights.h, weights.npz, and gen_weights.py to passing fable-open-0002-43243b07aee7 (only engine.json depth description changed); zero HCE terms and zero fitting."
+}

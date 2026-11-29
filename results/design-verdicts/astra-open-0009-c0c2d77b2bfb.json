@@ -1,0 +1,19 @@
+{
+  "commit": "c0c2d77b2bfba03e3b5b513e43de91accec440d2",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+      "reason": "Default build (without -DCLASSICAL_BRANCH) excludes network.h and extra_net.h completely and evaluates solely via pure_network.h (13,217 params: authored 768-input psqt linear residual plus dense 768->16 ReLU->8 ReLU->1 network initialized once at startup from smooth authored trig projections in initPure()). evaluate() (engine.cpp:59) runs only incremental raw-768 neural inference with zero classical features. Search upgrades (4-way aged TT, entry-horizon qsearch checks, deferred accumulator copy) are search-only; UCI Threads defaults to 1 and clamps to 1-8. Zero training, fitting, auto-tuning, or copied code/weights."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (06:40 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied code or weights."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+  "reason": "PURE NET: PASS (13,217-param raw-768 dense ReLU MLP + authored psqt linear residual in pure_network.h; zero classical features in evaluate(), zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

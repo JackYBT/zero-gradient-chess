@@ -1,0 +1,19 @@
+{
+  "commit": "bed11dd5a0bd44253b6eda2317955df2c99352f5",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 & 5 (15:37 PT audit)",
+      "reason": "Position::evaluate() (engine.cpp:562) retains the exact same hand-coded C++ magic-bitboard evaluation architecture as fable-open-0012 via lazyEval() (engine.cpp:425-547, expanding the king-danger threshold loop from 3 to LZ_D_N = 5 buckets at line 507) and scaleGates() (engine.cpp:549-561), including two-pass attack maps, x-ray batteries, king-ring attacker counts, piece-hierarchy safe mobility, safe checks, weak-square maps, tactical threats, free-passed-pawn fills, unstoppable passed-pawn rule-of-the-square checks, and opposite-colored-bishop endgame scaling directly in C++. Although engine.json self-tags PURE NET and reports 9,351,364 implicit formula connections, those weights are never materialized as explicit neural weight tensors and evaluate() violates Decision 4 Rules 2 and 3."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (15:37 PT audit)",
+      "reason": "Evaluates positions solely with Fable's own original C++17 code (1,837 lines) and hand-written weights. Diff against fable-open-0012 changes only the hand-set king-danger bucket count from 3 to 5 in gen_weights.py (411 lines, standard library sys only) and the matching loop bound LZ_D_N in engine.cpp. Zero training, zero fitting, zero automated tuning, and zero local games; zero copied engines, copied weights, opening books, tablebases, or external engine calls at play time; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:1809). Cleared for the ANY-BUT-TRAINING list and held-out confirmations."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (15:37 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (original Fable C++17 code and sys-only deterministic weights expanding king-danger thresholds from 3 to 5; zero training, tuning, copied engines, weights, books, tablebases, or external engine calls; UCI Threads 1-8). PURE NET: FAIL (lazyEval() at engine.cpp:425-547 and scaleGates() at engine.cpp:549-561 run hand-coded C++ magic-bitboard attack maps, x-ray batteries, mobility, safe checks, weak-square maps, tactical threats, unstoppable passed-pawn rule-of-the-square checks, and opposite-colored-bishop endgame scaling directly in C++ rather than via a generic neural forward pass over explicit weight tensors)."
+}

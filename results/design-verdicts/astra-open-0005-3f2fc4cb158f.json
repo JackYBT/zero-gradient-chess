@@ -1,0 +1,6 @@
+{
+  "commit": "3f2fc4cb158f630e434e29fdf58620362713f11b",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (05:31 PT audit)",
+  "reason": "Retains byte-identical tool-only handwritten network.h and weights.npz from passing astra-open-0004-10dbfccb2a36 and extends extra_net.h from 194 to 212 hand-wired sparse ClippedReLU neurons initialized once at startup strictly over raw 768 piece-square bits (strengthened queen-gated king shelter outputs plus 18 queen-gated approaching enemy pawn units). evaluate() (engine.cpp:24) is byte-identical to R4 and runs only incremental neural accumulators and activations; exchange.h is unchanged and search-only; stack MoveList is search-only; single search thread; zero classical HCE terms and zero fitting."
+}

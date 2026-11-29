@@ -1,0 +1,19 @@
+{
+  "commit": "0bfb2ca16f9415ace610ee615dc5087e5f906e2f",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (17:32 PT audit)",
+      "reason": "Pure handwritten uniform neural network (PureNetV15, 5,349,110 explicit tensor parameters loaded from compressed weights.npz) over strictly raw 768 piece-square, HalfKAv2_hm king-perspective, and 6 raw FEN state inputs. Board::evaluate() (engine.cpp:2540-2547) runs only ensure_acc_synced() and generic chess-agnostic NET.forward() (lines 1171+) with exact incremental Layer-2 pre-activation accumulators (H2=160 GLU units) built strictly from loaded weight tensors, zero classical C++ evaluation loops, and zero eval correction tables. numpy-only make_weights.py writes weights.npz deterministically with zero training, fitting, or automated tuning; zero copied code, weights, books, tablebases, or external calls; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:5099)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (17:32 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original code and numpy-only deterministic handwritten weights with zero training, fitting, automated tuning, copied engines/weights, books, tablebases, or external calls."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (17:32 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNetV15 (5,349,110 explicit tensor params in weights.npz) runs a generic chess-agnostic incremental neural forward pass on raw board and FEN state inputs; zero classical features, zero training/tuning, zero copying, UCI Threads 1-8."
+}

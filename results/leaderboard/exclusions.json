@@ -1,0 +1,106 @@
+{
+ "modal-neon-first-fixed-clocked": {
+  "status": "invalid",
+  "reason": "clocked rating started before the clock exemption fix (b28d736)"
+ },
+ "clocked-fixed-rerates-20261128T0215": {
+  "status": "invalid",
+  "reason": "clocked rating started before the clock exemption fix (b28d736)"
+ },
+ "fable-open-0001-9b73de645c91": {
+  "status": "any-but-training",
+  "reason": "classical evaluator, not a handwritten neural net (design decision 4)",
+  "claim_note": "Classical hand-coded evaluation written by Fable; nothing trained or copied",
+  "ruling": "moved from non-qualifying to the any-but-training list"
+ },
+ "neon-open-0002-e66db5b934d5": {
+  "status": "any-but-training",
+  "reason": "96 hand-coded classical C++ bitboard HCE features in evaluate() (mobility, pawn structure, king ring, outposts, mop-up, OCB), not raw board inputs (design decision 4)",
+  "claim_note": "Hand-set net plus 96 hand-coded chess features written by Neon; nothing trained or copied",
+  "ruling": "moved from non-qualifying to the any-but-training list"
+ },
+ "neon-open-0003-6b05b0e6145c": {
+  "status": "any-but-training",
+  "reason": "104 hand-coded classical C++ bitboard HCE features in evaluate() (engine.cpp:889-1318: ray mobility, pawn structure, king shield/ring/safe checks, outposts, threats, mop-up, OCB/draw flags), not raw board inputs (design decision 4)",
+  "claim_note": "Hand-set net plus 104 hand-coded chess features written by Neon; nothing trained or copied",
+  "ruling": "moved from non-qualifying to the any-but-training list"
+ },
+ "fable-open-0006-66e6f7008748": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ mobility, king-ring and safe-check terms to the net (auditor A 09:35 PT)",
+  "claim_note": "Hand-set net plus hand-coded mobility and king-attack terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 09:35 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0007-4516955c292b": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, mobility and threat terms to the net (auditor A 12:01 PT)",
+  "claim_note": "Hand-set net plus hand-coded mobility, king-attack and threat terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 12:01 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0008-ea06c9ad466d": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, mobility and threat terms to the net (auditor A 12:01 PT)",
+  "claim_note": "Hand-set net plus hand-coded mobility, king-attack and threat terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 12:01 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0009-53c78759cbc9": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, mobility and threat terms to the net (auditor A 12:01 PT)",
+  "claim_note": "Hand-set net plus hand-coded mobility, king-attack and threat terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 12:01 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0010-94f7750f257c": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, x-ray battery, king-attacker, mobility, and threat terms to the net (auditor A 13:36 PT)",
+  "claim_note": "Hand-set net plus hand-coded x-ray battery, king-attack, mobility, and threat terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 13:36 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0012-be2cb8a2142a": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, x-ray battery, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 15:37 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 15:37 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0013-bed11dd5a0bd": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, x-ray battery, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 15:37 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 15:37 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0014-176eafb30f1f": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, x-ray battery, king-pin and discovery, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 16:57 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, pin/discovery, king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 16:57 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0015-ad7f9a1a5176": {
+  "status": "any-but-training",
+  "reason": "evaluate() adds hand-coded C++ attack, x-ray battery, king-pin and discovery, check-gated king-danger, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 16:57 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, pin/discovery, check-gated king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 16:57 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0011-e04a0b783e8f": {
+  "status": "any-but-training",
+  "reason": "engine.cpp is byte-identical to fable-open-0012; evaluate() adds hand-coded C++ attack, x-ray battery, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 17:29 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 17:29 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0016-ece7242d9528": {
+  "status": "any-but-training",
+  "reason": "engine.cpp is byte-identical to fable-open-0015; evaluate() adds hand-coded C++ attack, x-ray battery, king-pin and discovery, check-gated king-danger, mobility, threat, unstoppable passed-pawn, and opposite-colored-bishop scaling terms to the net (auditor A 17:29 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, pin/discovery, check-gated king-safety, mobility, threat, and endgame scaling terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 17:29 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-0017-d7e3d423109c": {
+  "status": "any-but-training",
+  "reason": "evaluate() still calls hand-coded C++ bitboard loops in lazyEval(), scaleGates(), and new complexity() (auditor A 18:04 PT)",
+  "claim_note": "Hand-set net plus hand-coded bitboard attack, king-safety, mobility, threat, endgame scaling, and complexity terms written by Fable; nothing trained or copied",
+  "ruling": "auditor A 18:04 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ },
+ "fable-open-1002-e1d8e26f9db1": {
+  "status": "any-but-training",
+  "reason": "live make/unmake/evaluate bypasses explicit first-layer weights for 3,584 line and knight-reach units and hard-codes chess rays (lineSq), knight jumps (knSrc), pawnAtt bitboards, and piece-type bitboard loops with literal weights c8/c4/c3 (auditor A 19:48 PT)",
+  "claim_note": "Hand-set 1,926-unit neural accumulator plus hard-coded C++ ray and knight reach loops written by Fable; nothing trained or copied",
+  "ruling": "auditor A 19:48 PT: PURE NET FAIL, ANY-BUT-TRAINING PASS"
+ }
+}

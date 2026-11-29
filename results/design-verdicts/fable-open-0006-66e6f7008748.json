@@ -1,0 +1,19 @@
+{
+  "commit": "66e6f700874885b6e65823494c8bfd15e7716292",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 & 5 (09:34 PT audit)",
+      "reason": "lazyEval() (engine.cpp:359-401, called by Position::evaluate() at line 402) embeds hard-coded C++ bitboard chess-rule loops inside evaluate(): sliding ray traversal with blocker early-exit (if (occAll & r[i].between) { i = r[i].next; continue; }), pawn-safe mobility counts (hM += !(own & tb) && !(ep & pawnAtt[c][t])), king-ring and king-flank attack maps (ringBB[o][k], flankBB[o][k]), and safe-check path detection (chkU, !(occAll & e->path)). Although netFull() proves mathematical isomorphism to an unmaterialized 4.5M-connection 3-layer ClippedReLU circuit, the 4.5M weights are never stored as explicit neural weight tensors and evaluate() does not run a chess-agnostic neural forward pass (violating Decision 4 Rules 2-3). Allowing implicit ReLU-circuit reinterpretations of C++ ray-traced mobility/king-ring/safe-check HCE would erase the boundary between PURE NET and ANY-BUT-TRAINING."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (09:34 PT audit)",
+      "reason": "Zero training, fitting, or automated tuning: gen_weights.py (305 lines, stdlib sys only) and lazyInit() build all weights and masks deterministically from hand-authored rules with zero data loading, local games, or tuning loops. Zero copied engine code, copied weights, opening books, tablebases, or external engine calls; UCI Threads defaults to 1 and clamps cleanly to 1-8. Cleared for the ANY-BUT-TRAINING list and held-out confirmations."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (09:34 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (zero training/fitting/auto-tuning and zero copied engines, weights, books, or tablebases; UCI Threads 1-8). PURE NET: FAIL (lazyEval() in engine.cpp:359-401 executes hard-coded C++ ray-traced mobility, pawn-attack filtering, king-ring/flank maps, and safe-check loops rather than a generic neural forward pass over explicit weight tensors)."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "c0c42b657d7f7d734f797eb5842bc9354836bd6f",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (08:57 PT audit)",
+      "reason": "Retains byte-identical gen_weights.py (280 lines, stdlib sys only) and weights.h (38,747 hand-set parameters, 1,242 sparse clipped-linear hidden units, 32,230 connections) from passing fable-open-0004-7c4ef86fa094. Position::evaluate() (engine.cpp:245) runs only the integer-exact incremental gated neural forward pass strictly over raw 768 binary piece-square indicators (Net::value() mixing MG/EG linear heads via clip(phase, 0, 24)/24 plus constant scalar tempo +10), with zero classical evaluation features and zero search eval correction tables. Search rewrite (self-generated magic bitboards, Lazy SMP with UCI Threads defaulting to 1 and clamped to 1-8, lock-free shared TT, PVS, singular extensions, ProbCut, NMP verification, SEE, continuation/capture history, staged move picker) is search-only and original. Zero training, fitting, auto-tuning, copied engines, copied weights, books, or tablebases."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (08:57 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied engines, weights, books, tablebases, or external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (08:57 PT audit)",
+  "reason": "PURE NET: PASS (byte-identical 38,747-param raw-768 gated neural network weights.h/gen_weights.py from fable-open-0004 paired with original bitboard Lazy SMP search; UCI Threads 1-8; zero classical features, zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

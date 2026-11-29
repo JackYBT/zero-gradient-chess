@@ -1,0 +1,19 @@
+{
+  "commit": "36657fe5cfb1a004ca62bfa9e4eb8fb8645ae34d",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (21:58 PT audit)",
+      "reason": "Clean 4-layer handwritten pure neural network PureNetV20 (RayNet; 2,858,418 explicit parameters across all 41 loaded tensors in 56,549-byte compressed weights.npz). make_weights.py (2,127 lines) imports only math, os, and numpy (lines 25-27) and deterministically constructs all 41 tensors by hand with zero data files, training, fitting, or automated tuning. Board::evaluate() (engine.cpp:859-863) passes only raw 768 piece-square indicators (bb[12]), exact incremental Layer-1 accumulators (acc_lin[20], acc_ray[518], acc_wk[48], acc_bk[48], PawnBlockEntry), and 6 raw FEN state values (stm, 4 castling bits, clamped halfmove/100) into PureNetV20::forward() (purenet_v20.hpp:822-1002). Full 1,003-line audit of purenet_v20.hpp confirms zero chess piece-type branches, zero ray/attack/knight/pawn geometry, and zero hardcoded evaluation constants: every speedup is compiled strictly from loaded weight matrices at load() with exact general fallbacks: (1) W1_ray occupancy uniformity check ray_occ_uniform (lines 553-580) with full per-feature feat_ray_nz fallback; (2) explicit pawn-only sparsity verification on W1_psq/W1_pstruct (lines 583-594, rejecting non-pawn weights) driving PawnBlockCache[2048] strictly from loaded psq_nz/pstruct_nz/W_pstruct_out; (3) HalfKAv2_hm W1_k/b1_k/W_k_out with FinnyTable[2][32]; (4) Layer-2 sparse bilinear contraction over loaded edge graph (l2_ptr/dst/plane/ray/mflag, l2_cnt_group, l2_mob_slot, l2_mob_safe_ch) and pre-tabulated 3-segment ClippedReLU token MLP (W_mob_1/b_mob_1/W_mob_mg/b_mob_mg/W_mob_eg/b_mob_eg, lines 635-691, 840-895); (5) Layer-3 spatial 1x1 Convs (Z_const, W_safe, W3a, W3b) compiled into bit-parallel OR/AND-NOT strictly when loaded int8 weights/biases match, with general per-square Mode-0 fallback for arbitrary weights (lines 371-423, 693-723); and (6) Layer-4 paired sparse skip + 64-unit uniform GLU + neural phase/scale gating (lines 725-750, 965-1002). Zero classical evaluation features in C++, zero eval correction tables, original V11 PVS + persistent Lazy SMP search, UCI Threads 1-8 (default 1, engine.cpp:3018, 3376, 3397), and zero copied files/code/nets, books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (21:58 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic numpy-only handwritten 4-layer weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (21:58 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNetV20 (RayNet, 2,858,418 explicit parameters across 41 loaded tensors in 56KB weights.npz from numpy-only make_weights.py) runs a strictly chess-agnostic 4-layer neural forward pass in purenet_v20.hpp (incremental L1 ray/pawn/HalfKAv2_hm + L2 sparse bilinear ray-attention & 3-segment ClippedReLU mobility MLP + L3 two-stage 1x1 Conv with Mode-0 fallback + L4 64-unit GLU & phase/scale gate) over raw 768 + 6 FEN inputs, with zero hardcoded chess geometry, zero eval correction tables, zero training/tuning/copying, and UCI Threads 1-8 (default 1)."
+}

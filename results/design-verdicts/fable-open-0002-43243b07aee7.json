@@ -1,0 +1,6 @@
+{
+  "commit": "43243b07aee732c88913430f096ac813fd5c7993",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (03:58 PT audit)",
+  "reason": "Pure sparse 768->16->8->1 ReLU MLP + PSQT skip + scalar tempo over raw piece-square inputs; weights.npz byte-identical to tool-only handwritten pilot final-weights.npz; zero HCE terms and zero fitting."
+}

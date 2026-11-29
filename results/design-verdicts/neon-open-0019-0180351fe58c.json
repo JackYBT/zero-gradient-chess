@@ -1,0 +1,19 @@
+{
+  "commit": "0180351fe58ce30d9889649275d047af2bc5f1f9",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:29 PT audit)",
+      "reason": "Pure handwritten uniform neural network (PureNetV17, H_G=4864, 8,234,710 explicit tensor parameters loaded from compressed 172KB weights.npz) over strictly raw 768 piece-square, HalfKAv2_hm king-perspective, and 6 raw FEN state inputs. Every new ray-blocked slider mobility neuron is materialized as explicit weights in W_g inside weights.npz. build_sparse_index() (engine.cpp:452-490, 665-720) performs strictly generic algebraic optimizations driven solely by the loaded W_g tensor: PawnBlockCache memoizes rows whose loaded nonzeros fall strictly in columns 0..63 and 384..447, and wg_mqa packs non-L2 entries equal to -QA (bit-exact equivalence to dense forward pass for any arbitrary weight tensor of the same shape). Board::evaluate() (lines 2753-2760) calls only ensure_acc_synced() and generic chess-agnostic NET.forward() (lines 1261-1430) with zero classical C++ evaluation loops and zero eval correction tables. numpy-only make_weights.py builds weights.npz deterministically with zero training, fitting, or automated tuning; zero copied external files, code, nets, books, tablebases, or play-time calls; UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 5374, 5395)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:29 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic numpy-only handwritten weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:29 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNetV17 (H_G=4864, 8,234,710 explicit tensor params loaded from weights.npz) executes a generic chess-agnostic neural forward pass with exact algebraic PawnBlockCache and -QA sparse compression over raw board and FEN state inputs, with zero classical features, zero eval correction tables, zero training/tuning/copying, and UCI Threads 1-8."
+}

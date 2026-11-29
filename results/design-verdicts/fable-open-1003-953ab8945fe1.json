@@ -1,0 +1,19 @@
+{
+  "commit": "953ab8945fe15f43247d25e2ec8a2330aa3f05f7",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (23:05 PT audit)",
+      "reason": "Completely fixes the fable-open-1002-e1d8e26f9db1 PURE NET audit finding (verified across all 1,588 lines of extracted bundle open-work/fable-open-1003-953ab8945fe1/src/engine.cpp, build.sh, engine.json, and STRATEGY.md). All chess-specific forward-pass code from 1002 (init_geometry, lineSq, knSrc, occ_toggle, pawn_toggle, rowOcc/rowOwn/rowGuard/rowKn, bt[ROOK|BISHOP|QUEEN|KNIGHT] bitboard loops, and literal c8/c4/c3 weights in evaluate()) has been deleted. Every single one of the 5,510 hidden clipped-linear units (114,039 explicit parameters) is materialized at startup by deterministic build_units()/init_net() (lines 334-550) into one unified block-sparse 8-wide SIMD CSC weight store (w1Blk/w1W indexed by specOff/specLen[12][64] and square-tied occOff/occLen[64], plus nBias, outMg, outEg, psqMg, psqEg, phaseW, and scalar TEMPO=12) strictly over raw 768 binary piece-square inputs. Live make()/unmake()/set_fen() (lines 573-742) call only generic chess-agnostic block-sparse SIMD column delta updates col_fwd()/col_z() over w1B/w1V/outMg/outEg (and direct linear/phase deltas over psqMg/psqEg/phaseW), while evaluate() (lines 821-826) reads solely the incrementally maintained sums (psqM, smg, psqE, seg, phase, stm, TEMPO) and matches the plain from-scratch forward pass evaluate_scratch() (lines 828-846). Passes the weight-swap test cleanly: modifying any entry in w1W, nBias, outMg, outEg, psqMg, psqEg, or phaseW faithfully changes evaluate(). Zero classical evaluation features, zero eval correction tables, original PVS Lazy SMP search with search-only see_ge() and rule-terminal is_draw(), UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 1418, 1474, 1483), and zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (23:05 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original self-contained C++17 engine with deterministic hand-authored weights and zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (23:05 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Completely resolves the fable-open-1002 audit finding by deleting all chess-specific forward-pass geometry/bitboard loops and running one unified, strictly chess-agnostic 8-wide SIMD block-sparse incremental neural forward pass (col_fwd/col_z/evaluate) over explicit startup weight arrays (w1Blk/w1W, nBias, outMg, outEg, psqMg, psqEg, phaseW) for all 5,510 hidden units (114,039 params) on raw 768 piece-square inputs, matching evaluate_scratch(), with UCI Threads 1-8 (default 1) and zero training, tuning, or copying."
+}

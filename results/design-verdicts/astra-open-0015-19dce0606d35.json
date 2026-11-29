@@ -1,0 +1,19 @@
+{
+  "commit": "19dce0606d352c9b6652cb7edc2930ccddda718d",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (17:34 PT audit)",
+      "reason": "Default PURE NET build (without -DCLASSICAL_BRANCH) compiles out network.h, extra_net.h, and classical_eval.h completely and evaluates strictly via unchanged pure_network.h (13,217 hand-set parameters: psqt[768] residual plus 768->16 ReLU->8 ReLU->1 strictly over raw 768 piece-square occupancies). evaluate() (engine.cpp:75-86) runs only the pure neural forward pass with zero classical features; zero training, fitting, or automated tuning; zero copied code, weights, books, tablebases, or external calls; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:350)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (17:34 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 code and hand-set weights with zero training, fitting, automated tuning, copied engines/weights, books, tablebases, or external calls."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (17:34 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Unchanged 13,217-parameter pure_network.h over raw 768 piece-square inputs (CLASSICAL_BRANCH compiled out), search-only upgrades, zero classical features in evaluate(), zero training/tuning/copying, UCI Threads 1-8."
+}

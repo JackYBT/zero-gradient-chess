@@ -1,0 +1,6 @@
+{
+  "commit": "edb98e4a1399a2203056689a9479c2947d244e46",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (05:31 PT audit)",
+  "reason": "Retains byte-identical tool-only handwritten network.h and weights.npz from passing astra-open-0004-10dbfccb2a36 and updates extra_net.h to 226 hand-wired sparse ClippedReLU neurons initialized once at startup strictly over raw 768 piece-square bits (R4 194 units plus 32 rook/pawn file-interaction units with static weights, zero runtime file-occupancy checks). evaluate() (engine.cpp:24) is byte-identical to R4/R5 and executes pure incremental neural forward passes only; search changes (progressive aspiration, soft time extension, delta-prune check exemption) and exchange.h are search-only; single search thread; zero classical HCE terms and zero fitting."
+}

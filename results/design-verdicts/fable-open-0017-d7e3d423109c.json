@@ -1,0 +1,19 @@
+{
+  "commit": "d7e3d423109c3e499f5c325d593fc1726bb163a7",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4, 5 & 6 (18:04 PT audit)",
+      "reason": "Position::evaluate() (engine.cpp:606) still calls lazyEval() (engine.cpp:436-584) and scaleGates() (engine.cpp:586-598) and adds a third hand-coded C++ bitboard helper complexity() (engine.cpp:599-605: pawn bitboard west/east flank test and pure pawn-ending occupancy check). Together these functions execute hard-coded C++ magic-bitboard attack maps, x-ray batteries, king-pin and discovered-check detectors, check-gated king danger, safe mobility, safe checks, tactical threats, unstoppable passed-pawn rule-of-the-square loops, opposite-colored-bishop scaling, and endgame complexity directly in C++ rather than via a generic chess-agnostic neural forward pass over explicit weight tensors. Despite self-tagging PURE NET and reporting 10,079,479 implicit formula connections, evaluate() violates Decision 4 Rules 2 and 3."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:04 PT audit)",
+      "reason": "Evaluates positions solely with Fable's own original C++17 code (1,940 lines) and hand-written weights from standard-library sys-only gen_weights.py (585 lines, adding space, backward-pawn, minor-behind-pawn, bishop-outpost, and endgame-complexity terms). Zero training, fitting, or automated tuning; zero copied external files, code, nets, opening books, tablebases, or play-time external engine calls; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:1890). Cleared for the ANY-BUT-TRAINING list."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:04 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (original Fable C++17 code and sys-only deterministic weights; zero training, tuning, or copying; UCI Threads 1-8). PURE NET: FAIL (evaluate() at engine.cpp:606 still calls hand-coded C++ bitboard loops in lazyEval(), scaleGates(), and new complexity() rather than a generic neural forward pass over explicit weight tensors)."
+}

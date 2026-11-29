@@ -1,0 +1,6 @@
+{
+  "commit": "862a78e77f4690d66d8483fbede47dca3e4f5dfb",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (03:58 PT audit)",
+  "reason": "Pure incremental 768->16->8->1 ReLU MLP + PSQT skip over raw piece-square inputs; weights.npz byte-identical to tool-only handwritten pilot final-weights.npz; zero HCE terms and zero fitting."
+}

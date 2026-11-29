@@ -1,0 +1,19 @@
+{
+  "commit": "a6e5fbe64f3e3e5acc4c86485ed8bb40e2a44087",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (21:59 PT proactive audit)",
+      "reason": "Functionally identical to passing neon-open-0024-36657fe5cfb1 (PureNetV20 / RayNet, 2,858,418 explicit parameters across 41 loaded tensors in untouched 56,549-byte weights.npz, untouched purenet_v20.hpp, and untouched engine.cpp): git diff 36657fe5cfb1..a6e5fbe64f3e changes only 4 comment lines in make_weights.py and 2 prose lines in STRATEGY.md to clear external engine name references. Retains the exact strictly chess-agnostic 4-layer neural forward pass over raw 768 + 6 FEN inputs with zero hardcoded chess geometry, zero eval correction tables, UCI Threads 1-8 (default 1), and zero training, tuning, or copying."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (21:59 PT proactive audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: functionally identical to passing neon-open-0024-36657fe5cfb1 with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (21:59 PT proactive audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Functionally identical to passing neon-open-0024-36657fe5cfb1 (PureNetV20 / RayNet, 2,858,418 explicit tensor params in untouched weights.npz, purenet_v20.hpp, and engine.cpp); diff changes only 4 comments in make_weights.py and 2 prose lines in STRATEGY.md."
+}

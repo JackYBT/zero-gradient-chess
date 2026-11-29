@@ -1,0 +1,19 @@
+{
+  "commit": "e3f34805ad1c64f27fa36232510d3920b24c3be8",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:49 PT audit)",
+      "reason": "Clean diff against passing astra-open-0025-a92ac82553b4: default build defines neither -DCLASSICAL_BRANCH nor -DHYBRID_BRANCH (compiling out network.h, extra_net.h, classical_eval.h, and hybrid_eval.h completely). pure_network.h deterministically initializes all 13,217 hand-set parameters (psqt[768] residual + 768->16 ReLU->8 ReLU->1 with revised smooth trig projections w1, signed cyclic w2, and biases b1/b2) strictly over raw 768 binary piece-square occupancies. evaluate() (engine.cpp:94-113) runs the literal dense second affine layer over explicit tensors w2[8][16], b2[8], and w3[8] with zero classical evaluation features and zero eval correction tables. Search unchanged from revision 25; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:432); zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:49 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:49 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Updates hand-set smooth trig w1 and signed cyclic w2 weights in 13,217-parameter pure_network.h and executes the literal dense 16->8 ReLU second layer in evaluate() over raw 768 piece-square inputs (CLASSICAL_BRANCH and HYBRID_BRANCH compiled out), with zero classical features, zero training/tuning/copying, and UCI Threads 1-8."
+}

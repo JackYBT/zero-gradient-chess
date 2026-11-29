@@ -1,0 +1,19 @@
+{
+  "commit": "d9828f1bb9bbedd4cfcad4cf62c74659dc0b971b",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (23:00 PT audit)",
+      "reason": "Pure C++ header/namespace build fix functionally identical to passing neon-open-0024-36657fe5cfb1 and neon-open-0025-a6e5fbe64f3e (PureNetV20 / RayNet, 2,858,418 explicit parameters across 41 loaded tensors in untouched 56,549-byte weights.npz; verified across both open/neon commit d9828f1bb9bb and extracted bundle open-work/neon-open-0026-d9828f1bb9bb/src): git diff a6e5fbe64f3e..d9828f1bb9bb touches only 2 files (+11/-4 lines), adding #include <cctype> and #include <utility> and moving #include \"purenet_v20.hpp\" above namespace chess in engine.cpp (plus updating a 3-line comment above static PureNetV20 NET;), and wrapping struct PureNetV20 in namespace chess { ... } after its standard headers in purenet_v20.hpp to fix GCC 14 compilation. make_weights.py, weights.npz, run.sh, STRATEGY.md, and all neural forward-pass and search logic are byte-identical to passing neon-open-0025. Retains the exact strictly chess-agnostic 4-layer neural forward pass over raw 768 + 6 FEN inputs with zero hardcoded chess geometry, zero eval correction tables, UCI Threads 1-8 (default 1), and zero training, tuning, or copying."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (23:00 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: functionally identical to passing neon-open-0024-36657fe5cfb1 and neon-open-0025-a6e5fbe64f3e with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (23:00 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Pure GCC 14 header/namespace build fix functionally identical to passing neon-open-0024 and neon-open-0025 (PureNetV20 / RayNet, 2,858,418 explicit tensor params in untouched weights.npz and make_weights.py); diff only adds <cctype>/<utility>, moves #include \"purenet_v20.hpp\" outside namespace chess in engine.cpp, and wraps PureNetV20 in namespace chess in purenet_v20.hpp."
+}

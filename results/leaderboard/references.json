@@ -1,0 +1,65 @@
+{
+  "Material only, with search": {
+    "elo": 1119.8,
+    "low": 1004.7,
+    "high": 1220.0,
+    "games": 50,
+    "player_id": "net:917fe5234a3f:B:d2"
+  },
+  "Random weights, with search": {
+    "elo": 181.0,
+    "low": -100.6,
+    "high": 118.8,
+    "games": 90,
+    "player_id": "net:4a92ab36028d:B:d2"
+  },
+  "Zero weights, with search": {
+    "elo": 359.8,
+    "low": 75.9,
+    "high": 300.1,
+    "games": 90,
+    "player_id": "net:f5674dd5db0a:B:d2"
+  },
+  "Trained ceiling 13k, with search": {
+    "elo": 1361.5,
+    "low": 1303.4,
+    "high": 1421.1,
+    "games": 100,
+    "player_id": "net:9233bb3dae6b:B:d2"
+  },
+  "Trained ceiling 100k, with search": {
+    "elo": 1299.4,
+    "low": 1240.1,
+    "high": 1353.9,
+    "games": 100,
+    "player_id": "net:4944862f30b3:B:d2"
+  },
+  "Material only, no search": {
+    "elo": 198.5,
+    "low": -83.9,
+    "high": 139.6,
+    "games": 90,
+    "player_id": "net:917fe5234a3f:A"
+  },
+  "Random weights, no search": {
+    "elo": -19.8,
+    "low": -310.9,
+    "high": -80.5,
+    "games": 90,
+    "player_id": "net:4a92ab36028d:A"
+  },
+  "Zero weights, no search": {
+    "elo": -87.5,
+    "low": -376.2,
+    "high": -143.8,
+    "games": 90,
+    "player_id": "net:f5674dd5db0a:A"
+  },
+  "Trained ceiling 13k, no search": {
+    "elo": 478.0,
+    "low": 185.7,
+    "high": 458.0,
+    "games": 60,
+    "player_id": "net:9233bb3dae6b:A"
+  }
+}

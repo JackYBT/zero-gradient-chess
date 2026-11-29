@@ -1,0 +1,19 @@
+{
+  "commit": "ea06c9ad466d22a4c0b242a49d516449d43835cf",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 & 5 (12:00 PT audit)",
+      "reason": "Position::evaluate() (engine.cpp:471) calls lazyEval() (engine.cpp:384-470), which retains all of fable-open-0007's hand-coded C++ magic-bitboard attack maps, mobility, king-ring, safe-check, and tactical threat loops and adds three further classical C++ bitboard evaluation features: low-mobility piece penalties (hL at line 422), king-zone weak-square and double-attack maps (attNK, att2, kz & attNK[c] & ~attNK[o], kz & att2[c] & ~attNK[o], and kz & pawnAttBy[c] at lines 435-445), and a bitboard free-passed-pawn forward fill checking empty unattacked stop squares (((wp & ~fb) << 8) & ~occAll & ~attAll[BLACK] at lines 459-467). Although engine.json self-tags PURE NET and reports 4,643,701 implicit formula connections, those weights are never stored as explicit neural weight tensors and evaluate() violates Decision 4 Rules 2 and 3."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (12:00 PT audit)",
+      "reason": "Evaluates positions solely with Fable's own original C++17 code and hand-written weights. gen_weights.py (344 lines, standard library sys only) generates weights.h deterministically with zero training, zero fitting, zero automated tuning, and zero local games. Zero copied engines, copied weights, opening books, tablebases, or external engine calls at play time; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:1658). Cleared for the ANY-BUT-TRAINING list and held-out confirmations."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (12:00 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (original Fable C++17 code and sys-only deterministic weights; zero training, tuning, copied engines, weights, books, tablebases, or external engine calls; UCI Threads 1-8). PURE NET: FAIL (lazyEval() in engine.cpp:384-470 runs magic-bitboard attack maps, mobility and low-mobility penalties, king-zone weak-square and double-attack maps, safe checks, tactical threat and hanging-pawn detectors, and bitboard free-passed-pawn fills directly in C++ rather than via a generic neural forward pass over explicit weight tensors)."
+}

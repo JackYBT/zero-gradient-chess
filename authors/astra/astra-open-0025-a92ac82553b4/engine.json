@@ -1,0 +1,22 @@
+{
+  "name": "astra-open-0025-a92ac82553b4",
+  "command": [
+    "./run.sh"
+  ],
+  "language": "cpp",
+  "search": "Authored aspiration PVS and Lazy SMP with UCI Threads 1\u20138, shared atomic four-way TT, private histories, completed-iteration voting, null-move verification, capture ProbCut, quiet LMR and bounded singular/check extensions. Revision 25 restores the author's revision-14 single-list hash-first move picker, same-generation TT retention and TT-led root ordering; retains fused neural updates, direct quiet-check generation, rule-terminal handling and incremental quiescence selection. Shallow SEE pruning bypasses exchange calculation for unattacked quiet destinations.",
+  "depth": "Clock-bounded iterative deepening, maximum nominal depth 60; bounded check/singular extensions and capture/check quiescence.",
+  "evaluation_list": "PURE NET",
+  "parameters": 13217,
+  "max_threads": 8,
+  "build": [
+    "c++",
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-pthread",
+    "engine.cpp",
+    "-o",
+    "engine"
+  ]
+}

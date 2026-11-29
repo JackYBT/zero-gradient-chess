@@ -1,0 +1,43 @@
+{
+  "config": {
+    "weights_path": "",
+    "arm": "B",
+    "opponent": "sf:3000",
+    "openings": "books/dev.epd",
+    "pairs": 20,
+    "out_dir": "<session>/open-work/neon-open-0029-1d9517f37693/games-8t/vs-sf-3000",
+    "workers": 1,
+    "depth": 2,
+    "opponent_nodes": 10000,
+    "max_plies": 400,
+    "first_pair": 50,
+    "event": "hwchess-adaptive",
+    "player": "open:<session>/open-work/neon-open-0029-1d9517f37693/src",
+    "clock_seconds": 10.0,
+    "increment_seconds": 0.1,
+    "threads": 8,
+    "backend": "modal"
+  },
+  "summary": {
+    "wins": 10,
+    "draws": 18,
+    "losses": 12,
+    "score": 0.475,
+    "pairs": 20,
+    "elo_diff": -17.386277512436106,
+    "elo_ci95": [
+      -97.57907059052897,
+      60.96643272019108
+    ],
+    "anchor_elo": 3000.0,
+    "player_id": "open:neon-open-0029-1d9517f37693:src@10+0.1x8t",
+    "opponent_id": "sf:3000@10+0.1x8t",
+    "opponent_failures": 0,
+    "games_per_hour_per_worker": 1318.4,
+    "wall_seconds": 109.2,
+    "pgn_path": "<session>/open-work/neon-open-0029-1d9517f37693/games-8t/vs-sf-3000/games.pgn",
+    "games_path": "<session>/open-work/neon-open-0029-1d9517f37693/games-8t/vs-sf-3000/games.jsonl",
+    "player_failures": 0,
+    "player_depth": 16.0
+  }
+}

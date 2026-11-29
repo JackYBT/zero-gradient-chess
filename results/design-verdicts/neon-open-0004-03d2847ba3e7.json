@@ -1,0 +1,6 @@
+{
+  "commit": "03d2847ba3e711c83e196a4ed58b9a15a070a292",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (05:29 PT audit)",
+  "reason": "Pure 2,380,045-parameter handwritten neural network (HandwrittenNetV4) over raw 768 piece-square inputs, HalfKAv2_hm 32x768 king-perspective inputs, and 6 raw FEN state values (stm, 4 castling rights, clamped halfmove/100). Board::evaluate() (engine.cpp:1137-1139) runs only NET.forward() over incremental CSC sparse Layer-1 accumulators with ClippedReLU, Layer-2 SCReLU/ClippedReLU, dual MG/EG heads, neural GLU mop-up gate, neural phase mix, and neural draw-scaling gate. Zero classical C++ HCE feature extractors remain in evaluate(). make_weights.py (1,880 lines, numpy-only) constructs all 21 numeric tensors deterministically by hand with zero training, data loading, or optimizers; weights.npz (4,796,532 bytes, uncompressed ZIP) matches all 22 expected .npy entries and exact byte size. Search-only pawn_corr starts at zero per game and is allowed under Decision 4 search rules; Threads option honors 1-8 cap."
+}

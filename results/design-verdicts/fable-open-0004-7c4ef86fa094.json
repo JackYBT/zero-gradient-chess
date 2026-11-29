@@ -1,0 +1,19 @@
+{
+  "commit": "7c4ef86fa094f816085762c1103fa33e7cab1627",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (06:38 PT audit)",
+      "reason": "Pure 38,747-parameter handwritten gated neural network over strictly raw 768 binary piece-square indicators (1,242 sparse clipped-linear hidden units h_j = clip(b_j + W_j @ x, 0, cap_j) with W[j][i] = Wsq[j][i] + Wtype[j][piece(i)], two linear MG/EG heads with direct PSQ_MG/PSQ_EG skip weights, neural phase gate g = clip(PHASE_W @ x, 0, 24)/24, and constant scalar tempo +10). evaluate() (engine.cpp:104-108) runs only the incremental integer-exact neural forward pass with zero classical C++ feature extraction. gen_weights.py (280 lines, stdlib sys only) builds weights.h (NU=1242, 32,230 sparse connections, 38,747 parameters) deterministically by hand with zero training, fitting, data loading, or auto-tuning. Search-only SEE, continuation history, counter-moves, and insufficient-material terminal rule are allowed; single-threaded (Threads max 1); zero copied code or weights."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (06:38 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied code, external tables, books, tablebases, or external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (06:38 PT audit)",
+  "reason": "PURE NET: PASS (38,747-param raw-768 gated neural network with 1,242 hand-wired sparse clipped-linear units in weights.h/gen_weights.py; zero classical features in evaluate(), zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

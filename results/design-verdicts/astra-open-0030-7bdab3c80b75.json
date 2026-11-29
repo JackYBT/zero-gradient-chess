@@ -1,0 +1,19 @@
+{
+  "commit": "7bdab3c80b75d36a625dcbca16da0d934899c1eb",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (20:52 PT audit)",
+      "reason": "Clean search-only diff against passing astra-open-0029-a2b8d3c1a8e9: pure_network.h (13,217 hand-set fixed-point parameters strictly over raw 768 binary piece-square occupancies), updateMoveNet() (engine.cpp:68-90), evaluate() (engine.cpp:97-110), move_picker.h, parallel_tt.h, board_tables.h, fast_sliders.h, history.h, and run.sh are byte-identical to revision 29, and engine.cpp:1-3 preserves the compile-time PURE NET-only guard rejecting CLASSICAL_BRANCH and HYBRID_BRANCH (neither defined in engine.json). Changes are strictly search-only: early-terminating boolean minimax exchangeAtLeast() with legal recapture pin checks in exchange.h:51-94 (never read by evaluate()), seven lines of quiescence-verified shallow razoring (depth<=2) in search_body.inc:27-33, version bump to AstraOpen30 in engine.cpp:429, and stdlib-only source-edit helper revision30.py. Zero classical evaluation features, zero eval correction tables, UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:429), and zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (20:52 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen fixed-point weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (20:52 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Search-only diff against passing astra-open-0029 keeping byte-identical 13,217-parameter raw-768 fixed-point pure_network.h, compile-time PURE NET-only guard, and evaluate() with zero classical features or correction tables, adding early-terminating legal SEE threshold minimax in exchange.h and quiescence-verified shallow razoring in search_body.inc, with UCI Threads 1-8 (default 1) and zero training, tuning, or copying."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "ff408729ee108e00bf34d3161f3e4b9c35e467af",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (19:21 PT audit)",
+      "reason": "Clean diff against passing astra-open-0026-e3f34805ad1c: engine.cpp:1-3 adds a compile-time guard rejecting CLASSICAL_BRANCH and HYBRID_BRANCH builds, guaranteeing only pure_network.h is compiled. pure_network.h deterministically initializes all 13,217 hand-set fixed-point parameters (psqt[768] integer residual with hand-revised relative ranks 5-7 pawn values + int16_t w1[16][768] in 1/256 units from revision-14 smooth trig projections + b1[16], w2[8][16], b2[8], w3[8] in 1/4 units, b3[1]) strictly over raw 768 binary piece-square occupancies. updateMoveNet() (engine.cpp:68-90) updates the integer raw-input affine accumulators (acc[16], linear), and evaluate() (engine.cpp:97-110) runs strictly the exact fixed-point neural forward pass (ReLU -> sparse unit-weight w2 ReLU -> w3 + residual, symmetric sign before /1024) with zero classical evaluation features and zero eval correction tables. Search-only updates skip unused evaluate(p) on checked nodes, tighten thin-ending null-move verification (nonpawns > 1), and add search-only exchangeAtLeast() in exchange.h:51-62; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:429); zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (19:21 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen fixed-point weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (19:21 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Adds a compile-time PURE NET build guard in engine.cpp:1-3, quantizes the 13,217-parameter raw-768 pure_network.h into exact fixed-point integer accumulators with hand-revised pawn psqt values and revision-14 smooth trig projections, runs strictly the exact fixed-point neural forward pass in evaluate() (engine.cpp:97-110) with zero classical features or correction tables, adds search-only SEE/null-move/in-check optimizations, and keeps UCI Threads 1-8 (default 1) with zero training, tuning, or copying."
+}

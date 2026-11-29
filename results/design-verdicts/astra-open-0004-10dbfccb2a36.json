@@ -1,0 +1,6 @@
+{
+  "commit": "10dbfccb2a36915a42a62044d00e1109037c1321",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (04:10 PT audit)",
+  "reason": "Retains byte-identical tool-only handwritten network.h (13,217 params) and expands extra_net.h to 194 hand-wired sparse clipped-ReLU neurons initialized once at startup strictly over the raw 768 piece-square inputs (130 from R3 plus 64 king-region pressure units gated by raw king squares with zero rays or occupancy tests); evaluate() runs pure incremental neural forward passes only, exchange.h is search-only, and zero fitting or classical HCE appears."
+}

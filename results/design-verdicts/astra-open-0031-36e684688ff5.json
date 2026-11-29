@@ -1,0 +1,19 @@
+{
+  "commit": "36e684688ff5ffeb4efaf27754e1118f11a02b6e",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (22:54 PT audit)",
+      "reason": "Clean search-only diff against passing astra-open-0030-7bdab3c80b75 (verified on both open/astra commit 36e684688ff5 and extracted bundle open-work/astra-open-0031-36e684688ff5/src): pure_network.h (13,217 hand-set fixed-point parameters strictly over raw 768 binary piece-square occupancies), updateMoveNet() (engine.cpp:68-90), evaluate() (engine.cpp:97-110), exchange.h, move_picker.h, parallel_tt.h, board_tables.h, fast_sliders.h, history.h, and run.sh are byte-identical to revision 30, and engine.cpp:1-3 preserves the compile-time PURE NET-only guard rejecting CLASSICAL_BRANCH and HYBRID_BRANCH (neither defined in engine.json). Changes are strictly search-only: reduced-depth late-quiet LMP, futility, and adverse-history pruning plus conservative late-capture LMR (gated on captureHistory < 0 or !exchangeAtLeast(p,m,0) with full-depth retry on alpha improvement) in search_body.inc:84-90,119,127-132; root fail-low soft-budget adjustment within the unchanged hard deadline in engine.cpp:353,367,384-393; version bump to AstraOpen31 in engine.cpp:432; and 45-line stdlib-only source-edit helper revision31.py. Zero classical evaluation features, zero eval correction tables, UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:432), and zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (22:54 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen fixed-point weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (22:54 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Search-only diff against passing astra-open-0030 keeping byte-identical 13,217-parameter raw-768 fixed-point pure_network.h, compile-time PURE NET-only guard, and evaluate() with zero classical features or correction tables, adding reduced-depth late-quiet futility/history pruning and selective late-capture LMR in search_body.inc plus root fail-low soft-time scaling in engine.cpp, with UCI Threads 1-8 (default 1) and zero training, tuning, or copying."
+}

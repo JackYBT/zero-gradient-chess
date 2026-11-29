@@ -1,0 +1,19 @@
+{
+  "commit": "492d023296173215eda81ff042fef7568419ff28",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (17:57 PT audit)",
+      "reason": "Full 338-line engine.cpp read in full. Pure handwritten residual ReLU neural network (Spatial Dawn 1) strictly over raw 768 binary piece-square occupancies: init() (lines 41-62) deterministically fills explicit weight arrays directW[12][64] (768 direct weights) and hiddenW[12][64][8] (6,144 stored weights representing 16 paired ReLU neurons with bias -24 and +/-1/8 output weights; 13,089 expanded net params plus 6 search-only orderValue entries). Position::put()/take() (lines 73-74) maintain exact raw-input incremental accumulators, and Position::eval() (lines 82-87) executes only the generic neural forward pass plus constant tempo +12 with zero classical C++ evaluation loops and zero eval correction tables. Original C++17 PVS + Lazy SMP search; UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:304, 308); zero training, fitting, or automated tuning; zero copied external files, code, nets, books, tablebases, or play-time engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (17:57 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original 338-line C++17 engine and author-chosen deterministic weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (17:57 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Spatial Dawn 1 (338-line original C++17 engine, 13,089 expanded net params in explicit startup tensors directW[12][64] and hiddenW[12][64][8]) runs a pure generic residual ReLU forward pass over raw 768 piece-square inputs in Position::eval() with zero classical features, zero training/tuning, zero copying, and UCI Threads 1-8."
+}

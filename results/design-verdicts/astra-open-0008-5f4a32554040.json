@@ -1,0 +1,19 @@
+{
+  "commit": "5f4a32554040bcf48b392c0e7d86df54bc2cbac0",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (05:43 PT audit)",
+      "reason": "Retains byte-identical tool-only handwritten network.h, weights.npz, board_tables.h, exchange.h, and evaluate() (engine.cpp:43) from passing astra-open-0007-9744a6493203. Expands extra_net.h to 562 startup-initialized sparse ClippedReLU units strictly over raw 768 piece-square bits (+192 low-material pawn/king conjunctions gated by static major-piece weights, +96 connected-pawn support units, +48 blocked-advanced-pawn units; stronger king-shelter and king-region outputs). All geometry stays inside startup initExtra(); evaluate() executes pure incremental neural forward passes only. New history.h and search_body.inc (singular extensions, verified NMP, continuation history, logarithmic LMR) are strictly search-only; UCI Threads defaults to 1 and clamps to 1-8. Zero classical HCE terms, zero training/fitting/auto-tuning, and zero copied code or weights."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (05:43 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied code or weights."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (05:43 PT audit)",
+  "reason": "PURE NET: PASS (446,519-param raw-768 incremental neural net with 562 hand-wired startup ClippedReLU extra units; zero classical features in evaluate(), zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

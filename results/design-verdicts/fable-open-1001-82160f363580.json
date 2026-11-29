@@ -1,0 +1,19 @@
+{
+  "commit": "82160f3635807e7fb721ea9e6b7fa6c3cb3d2b4b",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:19 PT audit)",
+      "reason": "From-scratch pure handwritten sparse gated neural network over strictly raw 768 binary piece-square inputs (114,039 parameters, 5,510 clipped-linear hidden units). init_net()/build_units() (engine.cpp:288-484) deterministically populate explicit startup weight arrays (arena sparse input edges specOff/specLen and occOff/occLen, nBias, outMg, outEg, psqMg, psqEg, phaseW) with zero training, fitting, or automated tuning. Position::put()/rem()/net_occ() maintain exact incremental first-layer sums, and Position::evaluate() (lines 719-731) runs solely a generic chess-agnostic neural forward pass (ClippedReLU over acc[0..NHpad-1], dual linear MG/EG heads with direct psq skip, clamped phase gate, and constant TEMPO) verified against evaluate_scratch() (lines 733-749), with zero classical C++ bitboard evaluation helpers (no lazyEval, scaleGates, or complexity) and zero eval correction tables. Original C++17 PVS + Lazy SMP search; UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 1377, 1386); zero copied files, code, nets, books, tablebases, or play-time engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:19 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original 1,478-line C++17 engine and hand-authored deterministic weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:19 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. From-scratch 5,510-unit sparse gated neural net (114,039 explicit startup tensor params) running only a generic ClippedReLU neural forward pass over raw 768 piece-square inputs in Position::evaluate() (engine.cpp:719-731), with zero classical bitboard helpers, zero training/tuning/copying, and UCI Threads 1-8."
+}

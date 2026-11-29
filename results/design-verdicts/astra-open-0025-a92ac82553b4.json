@@ -1,0 +1,19 @@
+{
+  "commit": "a92ac82553b4485fb494a787b60800547f2a1f2f",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:21 PT audit)",
+      "reason": "Search-only diff against passing astra-open-0024-136d03c365ec: pure_network.h (13,217 hand-set parameters over raw 768 piece-square inputs), run.sh, and evaluate() (engine.cpp:94-108) are completely unchanged, and the default build defines neither -DCLASSICAL_BRANCH nor -DHYBRID_BRANCH (compiling out network.h, extra_net.h, classical_eval.h, and hybrid_eval.h completely). Only TT retention, helper aspiration width, move_picker.h, and search_body.inc SEE skip changed; zero classical features in evaluate(), zero eval correction tables, zero training/fitting/automated tuning, zero copied files/code/nets/books/tablebases or play-time engine calls, and UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:427)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:21 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and hand-set weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:21 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Search-only diff against passing astra-open-0024 retaining byte-identical 13,217-parameter pure_network.h and evaluate() over raw 768 piece-square inputs (CLASSICAL_BRANCH and HYBRID_BRANCH compiled out), zero classical features, zero training/tuning/copying, and UCI Threads 1-8."
+}

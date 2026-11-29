@@ -1,0 +1,19 @@
+{
+  "commit": "d432c6224bc7e0d7050d3ec8faa1631fad504720",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:37 PT audit)",
+      "reason": "Functionally identical to passing neon-open-0019-0180351fe58c (PureNetV17, H_G=4864, 8,234,710 explicit tensor parameters): weights.npz (172KB compressed) is untouched, and engine.cpp diff changes only a comment and local constant identifiers (STAGGER_MOD/STAGGER_OFF) in Lazy SMP depth staggering (lines 4854-4864). Retains exact generic chess-agnostic NET.forward() over raw 768 piece-square, HalfKAv2_hm king-perspective, and 6 raw FEN state inputs with algebraic PawnBlockCache and -QA sparse compression driven strictly by loaded W_g, zero classical C++ evaluation loops, zero eval correction tables, zero training/fitting/tuning, zero copied files/code/nets/books/tablebases or play-time calls, and UCI Threads 1-8 default 1 (lines 5374, 5395)."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:37 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic numpy-only handwritten weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:37 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Comment and identifier cleanup over functionally identical passing neon-open-0019 (PureNetV17, 8,234,710 explicit tensor params in unchanged weights.npz, generic neural forward pass over raw board and FEN state inputs, zero classical features, UCI Threads 1-8)."
+}

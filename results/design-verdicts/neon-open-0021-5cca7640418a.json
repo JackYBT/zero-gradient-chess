@@ -1,0 +1,19 @@
+{
+  "commit": "5cca7640418a374c0a189d32494737b142665519",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (19:37 PT audit)",
+      "reason": "Clean PureNetV18 (5,208,278 explicit parameters in 127,183-byte weights.npz; H_G=1920, H_K=128x2, H2=128): make_weights.py imports numpy only (line 37) and deterministically builds all 25 explicit tensors with zero data loading, training, fitting, or automated tuning (removing V17's ray-blocked slider rows and adding W_k units 126-127). All C++ accelerators in build_sparse_index() (engine.cpp:430-617) are strictly generic algebraic optimizations driven solely by the loaded tensors: PawnBlockCache memoizes W_g rows whose nonzeros lie strictly in columns 0..63 and 384..447 with w_gate==0; W_g_dyn packs remaining active W_g rows into contiguous dense SIMD arrays for lazy stack-indexed accumulator updates and FinnyTable king-bucket diff refreshes; and Layer-2 phase partitioning (lines 536-604) groups rows solely by loaded nonzero output/scale weights (w_h2_0, w_h2_1, w_scale) and detects algebraic SCReLU/ReLU special cases from loaded W2a/W2b/b2a/b2b, preserving exact equivalence to dense NET.forward(). Board::evaluate() (lines 2034-2039) calls only ensure_acc_synced(), get_pawn_block(), and generic NET.forward() (lines 1235-1390) over raw 768 piece-square, HalfKAv2_hm king-perspective, and 6 raw FEN state values, with zero classical C++ evaluation features and zero eval correction tables. UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 4581-4584, 4604); zero copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (19:37 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic numpy-only handwritten weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (19:37 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNetV18 (5,208,278 explicit tensor params in numpy-only weights.npz) runs strictly generic chess-agnostic NET.forward() over raw 768, HalfKAv2_hm, and 6 raw FEN inputs using algebraically exact dense-SIMD lazy accumulators, FinnyTable refreshes, PawnBlockCache, and tensor-driven Layer-2 sparse/phase scheduling, with zero classical features, zero eval correction tables, zero training/tuning/copying, and UCI Threads 1-8 (default 1)."
+}

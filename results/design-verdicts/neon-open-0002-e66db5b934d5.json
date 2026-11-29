@@ -1,0 +1,19 @@
+{
+  "commit": "e66db5b934d55345d4d260b2ff42efbc4fcfc1f8",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 (04:05 PT audit)",
+      "reason": "Computes 96 hand-coded dynamic bitboard chess features inside evaluate() instead of pure neural computation over raw board inputs."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (05:36 PT audit)",
+      "reason": "Zero training, fitting, or auto-tuning: make_weights.py (769 lines, numpy only) constructs all 18 numeric tensors (18,933 float32 params) deterministically by hand, matching uncompressed weights.npz (80,448 bytes, all 19 .npy entries). Zero copied code, external weights/tables, opening books, tablebases, or external engine calls; PSQTs are clean file-symmetric handwritten round integers."
+    }
+  },
+  "authority": "auditor A Decision 5 (05:36 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (zero training/fitting/auto-tuning in deterministic numpy-only make_weights.py and zero copied code or weights). PURE NET: FAIL (96 dynamic C++ bitboard features in evaluate())."
+}

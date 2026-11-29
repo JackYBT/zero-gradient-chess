@@ -1,0 +1,19 @@
+{
+  "commit": "0ba4635c0b48eaf8b091337c3c042ef432c32001",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (20:53 PT proactive audit)",
+      "reason": "Functionally identical to passing neon-open-0022-f14f4bd6d36f (PureNetV19, 5,208,278 explicit parameters in byte-identical 127,188-byte weights.npz and untouched numpy-only make_weights.py): git diff f14f4bd6d36f..0ba4635c0b48 changes only a single C++ comment on engine.cpp:4493 plus metadata/doc wording in STRATEGY.md and engine.json to remove external engine name references. Retains identical strictly tensor-driven compact CSC sparse accumulators, zero-multiply sum-stack undo, PawnBlockCache[2048], fixed-point QW2=4096 acc_z2, phase-sliced SIMD GLU, generic Board::evaluate()/NET.forward() over raw 768 + HalfKAv2_hm + 6 raw FEN inputs with exact [0,1] scale clamp, zero classical eval features or eval correction tables, UCI Threads 1-8 (default 1), and zero training, tuning, or copying."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (20:53 PT proactive audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: functionally identical to passing neon-open-0022-f14f4bd6d36f with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (20:53 PT proactive audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Functionally identical to passing neon-open-0022-f14f4bd6d36f (PureNetV19, 5,208,278 explicit tensor params in untouched weights.npz and make_weights.py); diff changes only one C++ comment on engine.cpp:4493 and doc/metadata wording in STRATEGY.md and engine.json."
+}

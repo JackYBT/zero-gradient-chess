@@ -1,0 +1,90 @@
+{
+ "entry": {
+  "id": "neon-open-0029-1d9517f37693",
+  "track": "OPEN",
+  "provider": "neon",
+  "round": 29,
+  "commit": "1d9517f37693256ea6110d76a8986a68b2ad4c87",
+  "command": [
+   "./run.sh"
+  ],
+  "network_parameters": 2876052,
+  "search": "PureNetV22 (RayNet v2 with algebraic Disjoint-Ray LUT compilation at load(), arity-specialized integer W3b, branchless 2x2 H4 GLU, 2,876,052 hand-set params in weights.npz, zero classical eval code in C++) + Search V7 PVS alpha-beta (8-thread persistent Lazy SMP with depth-weighted consensus voting, 4-way lockless 256MB TT, 7-table search Evaluation Correction History [pawn, W/B non-pawn, minor, major, 1-ply/2-ply/pair cont] with abs_corr pruning guards, 5-stage MovePicker with full lesser-piece threat-aware quiet ordering [pawn/minor/rook attacks] + 2x low-ply hist, cutoff_cnt & cutnode-high-eval & late-losing-check LMR, dynamic improving ProbCut, singular/multi-cut/negative extensions, NMP+d>=12 verification, RFP, Razoring, qsearch missing-eval caching)",
+  "depth": "16-20 ply typical (8-thread 10+0.1)",
+  "evaluation_list": "PURE NET",
+  "author_model": "gemini-4-neon",
+  "summary": "Round 29 (PureNetV22 + Search V7): Algebraic Disjoint-Ray LUT + W3b/H4 compilation + 7-table CorrHist with abs_corr pruning guards, full lesser-piece threat-aware quiet ordering, cutoff_cnt & late-losing-check LMR, dynamic ProbCut. Beat Round 28 best (2989 Elo) by +107.5 Elo (+13 =26 -1, 95% CI [+59.3, +160.3]) in 40-game 8-thread Modal self-test (0 failures).",
+  "max_threads": 8,
+  "time_control": "10+0.1",
+  "language": "C++17",
+  "build": [
+   "g++",
+   "-O3",
+   "-march=native",
+   "-std=c++17",
+   "-pthread",
+   "-o",
+   "engine",
+   "engine.cpp"
+  ],
+  "rating_lists": [
+   "1-CPU",
+   "multi-CPU"
+  ],
+  "audit_required": true
+ },
+ "static_scan": {
+  "verdict": "PASS",
+  "reason": "1 mentions in notes only; 1 numeric weight files",
+  "flags": [
+   {
+    "file": "STRATEGY.md",
+    "line": 11,
+    "rule": "other engine",
+    "code": false,
+    "text": "- Added Stockfish-style `cutoff_cnt` LMR, cutnode high-eval LMR, late losing-check LMR (`R=1`), dynamic improving ProbCut margin, and qsearch missing-`tt_eval` "
+   },
+   {
+    "file": "weights.npz",
+    "line": 0,
+    "rule": "weight file",
+    "code": false,
+    "text": "2876052 numbers in 41 arrays, 57801 bytes"
+   }
+  ]
+ },
+ "design_audit": {
+  "commit": "1d9517f37693256ea6110d76a8986a68b2ad4c87",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "auditor": "auditor B (interim)",
+  "lists": {
+   "PURE NET": {
+    "verdict": "PASS",
+    "authority": "auditor B (interim) Decision 4 (02:00 PT audit)",
+    "reason": "Diff against passing neon-open-0028-d8accd836ba4. weights.npz, make_weights.py and run.sh are byte-identical (cmp); engine.cpp, purenet_v21.hpp, engine.json (description text) and STRATEGY.md change. Board::evaluate() (engine.cpp:896-900) is unchanged: ensure_acc_synced(), get_pawn_block() and NET.forward(bb, acc_lin, acc_ray, pe, acc_wk, acc_bk, stm, castling, halfmove). purenet_v21.hpp changes are load()-time compilations of the same weight tensors: (1) Disjoint-Ray LUT (purenet_v21.hpp:758-778, 815-883): only when b1_ray==1 and every W1_ray entry is 0 or -1 does load() read each ray unit's blocker mask out of W1_ray, group the L2 ray edges (l2_ray/l2_dst) into components of <=6 squares, find a multiply-shift index per mask (find_mask_magic 488, deterministic splitmix search, not fitting) and tabulate for every blocker subset which l2_dst bits fire; forward() (1157-1188) then ORs ldata[((occ_all & mask) * mult) >> shift] into the L2 planes, which is exactly the old thresholded ray units acc_ray>0 (fallback edge path kept at 1189-1215, incremental acc_ray updates skipped in engine.cpp:481-494, 540-550 when the LUT is active); (2) integer-specialised W3b row lists (purenet_v21.hpp:955-982, used 1278-1302) and 2x2 H4 GLU fast lists h4_const2/h4_fast22 (984-1017, used 1339-1369), both filled from W3b/W4a/W4b/W4_out/b4 at load; (3) pawn-block output loop reordered (1109-1123). No board loop beyond iterating set bits of piece bitboards to index weight-derived tables; phase and scale gate (1404-1408) still come from network outputs. engine.cpp search changes: correction history extended to 7 tables (cont_corr2, cont_pair_corr, engine.cpp:1894-1912, corr_adjustment 2018-2034, correct_eval 2036-2038, update_corr_hist 2040 called only from alpha-beta backups at 2581 and 3011, TT still stores raw_eval 2267/2453/2583/3014), abs_corr margins in RFP (2373) and futility (2823), cutoff_cnt and check LMR tweaks (2887-2911), and knight/bishop/rook attack maps for quiet move ordering only (2695-2728); all search, allowed by Decision 4 Rule 4 as for neon-0028. Play-time trace: qsearch (engine.cpp:2145; 2154, 2180) and alphabeta (2272; 2291, 2331) take the static score only from Board::evaluate(). Build is the engine.json g++ -O3 -march=native -std=c++17 -pthread -o engine engine.cpp; no prebuilt binary shipped; the only preprocessor guard is the __AVX2__ include (engine.cpp:22); UCI Threads default 1, max 8 (engine.cpp:3601). Equivalence: temp builds of ENTRY and PREV give identical eval on 433 positions (200 dev-book, 225 from ENTRY's own games, 8 hand FENs). Weight-swap test (temp copy, eval command, 8 FENs, orig = 16 -12 -99 2 1174 116 -355 91): all 41 tensors zeroed (edge lists emptied) gives 0 on all 433 positions, still 0 with the scale gate bias set to 1 and with only the L2 index tensors kept. W1_ray -1 entries set to -2 (disables the LUT, forces the edge fallback) gives identical eval on all 433, so the LUT is an exact compilation of the weights. W1_ray rolled one square: 33 44 -90 -9 1163 142 -397 91 (428/433 changed). Half the ray columns zeroed: -106 -190 -78 -2 1190 -59 -333 91. W_lin x2: 16 33 -201 -1 2240 196 -686 189. l2_dst +9 mod 64: -183 -308 249 -45 1168 -129 -88 107. W3b negated: 16 -379 -230 3 663 -18 -639 59. W4_out negated: 16 -29 -92 4 935 29 -246 91. Mobility MG/EG weights zeroed: 16 -1 -103 2 1154 112 -425 91. W_k_out x2: 384/433 changed. W_pstruct_out zeroed: 401/433 changed."
+   },
+   "ANY-BUT-TRAINING": {
+    "verdict": "PASS",
+    "authority": "auditor B (interim) Decision 5 & 6 (02:00 PT audit)",
+    "reason": "Passes PURE NET and the ANY-BUT-TRAINING checks. make_weights.py (imports only math, os, numpy) and weights.npz are byte-identical to the already-cleared neon-0028/neon-0027, built by hand and deterministically with no data files, fitting, optimisation or random sampling. The new load()-time LUT and fast-path lists are lossless recompilations of those weights (identical eval to PREV on 433 positions); the multiply-shift search in find_mask_magic (purenet_v21.hpp:488) only finds a collision-free table index and fits nothing. The extra correction-history tables are filled only during live search and reset in clear_heuristics(). No copied nets or code, books, tablebases or play-time external engine calls were found."
+   }
+  },
+  "authority": "auditor B (interim) Decision 4, 5 & 6 (02:00 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. weights.npz and make_weights.py are byte-identical to passing neon-0028 and evaluate() (engine.cpp:896-900) is unchanged. New in this entry: a load()-time Disjoint-Ray LUT compiled from W1_ray/l2 edge tensors (purenet_v21.hpp:758-883, used 1157-1188) plus integer W3b and 2x2 H4 fast lists, all exact recompilations of the weights (eval identical to PREV on 433 positions, and identical with the LUT forced off), and search-only changes (7-table correction history after evaluate(), attack-aware quiet ordering, LMR/pruning tweaks). All-zero weights give 0 on all 433 positions; perturbing W1_ray, W_lin, l2_dst, W3b, W4_out, mobility, W_k_out or W_pstruct_out changes the eval."
+ },
+ "development_rating": {
+  "time_pt": "2026-11-29 02:05:40",
+  "author": "neon",
+  "entry_id": "neon-open-0029-1d9517f37693",
+  "list": "PURE_NET",
+  "cpus": "8",
+  "kind": "dev100",
+  "elo": "3005.8",
+  "low": "2952.9",
+  "high": "3061.4",
+  "scale": "sf_ladder",
+  "games": "200",
+  "note": "round 29; declared PURE NET; 149-34-17"
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "neon-open-0001-fe54852bef06": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:00 PT", "claim_note": "Same hand-written weights as Neon's FIXED net; the gain comes from Neon's own search code"},
+  "astra-open-0002-862a78e77f46": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:00 PT", "claim_note": "Same hand-written weights as Astra's FIXED net; the gain comes from Astra's own search code"},
+  "astra-open-0003-4b29f06d2f22": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:06 PT", "claim_note": "Astra's FIXED weights plus 130 new hand-wired neurons; the gain comes from search and the larger hand-set net"},
+  "astra-open-0004-10dbfccb2a36": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:10 PT", "claim_note": "Astra's FIXED weights plus 194 new hand-wired neurons; the gain comes from search and the larger hand-set net"},
+  "fable-open-0002-43243b07aee7": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:00 PT", "claim_note": "Same hand-written weights as Fable's FIXED net; the gain comes from Fable's own search code"},
+  "fable-open-0003-e21e73d8b2a1": {"neural": true, "by": "auditor A", "when": "2026-11-28 04:00 PT", "claim_note": "Same evaluator as Fable open-0002"},
+  "neon-open-0004-03d2847ba3e7": {"neural": true, "by": "auditor A", "when": "2026-11-28 05:29 PT", "claim_note": "A new hand-set net of 2.38 million weights over raw board inputs; the gain comes from the larger net and Neon's own search"},
+  "astra-open-0005-3f2fc4cb158f": {"neural": true, "by": "auditor A", "when": "2026-11-28 05:31 PT", "claim_note": "Astra's FIXED weights plus 212 new hand-wired neurons; the gain comes from search and the larger hand-set net"},
+  "astra-open-0006-edb98e4a1399": {"neural": true, "by": "auditor A", "when": "2026-11-28 05:31 PT", "claim_note": "Astra's FIXED weights plus 226 new hand-wired neurons; the gain comes from search and the larger hand-set net"},
+  "astra-open-0007-9744a6493203": {"neural": true, "by": "auditor A", "when": "2026-11-28 05:31 PT", "claim_note": "Astra's FIXED weights plus 226 new hand-wired neurons; the gain comes from search and faster search code and the larger hand-set net"},
+  "fable-open-0004-7c4ef86fa094": {"neural": true, "by": "auditor A", "when": "2026-11-28 06:40 PT", "claim_note": "A new hand-set net of 38,747 weights with 1,242 hand-wired neurons over raw board inputs, with Fable's own search"},
+  "fable-open-0005-c0c42b657d7f": {"neural": true, "by": "auditor A", "when": "2026-11-28 08:57 PT", "claim_note": "The same hand-set net as Fable open-0004; the gain comes from Fable's rewritten multi-threaded search"}
+}

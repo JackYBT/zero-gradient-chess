@@ -1,0 +1,20 @@
+{
+  "commit": "b8a563cf7d9842db952693107cc878ac2cba921c",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "auditor": "auditor B (interim)",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decision 4 (23:17 PT audit)",
+      "reason": "Diff against passing astra-open-0031-36e684688ff5 touches only DESIGN.md, STRATEGY.md, engine.json, engine.cpp, pure_network.h and adds revision32.py; search_body.inc, exchange.h, move_picker.h, parallel_tt.h, history.h, board_tables.h, fast_sliders.h and run.sh are byte-identical. engine.cpp:1-3 keeps the compile-time #error rejecting CLASSICAL_BRANCH/HYBRID_BRANCH (not defined by the engine.json build), so classical_eval.h, hybrid_eval.h, extra_net.h, network.h and weights.npz are dead code; the PURE NET build includes only pure_network.h (engine.cpp:17-21) and stubs forwardExtra to 0 (engine.cpp:26-29). evaluate() (engine.cpp:97-104) computes out=1024*(p.linear+PureOutputBias) + sum_i min(768,max(0,acc[i]+b1[i]))*wout[i] and flips sign for side to move: a 768 -> 32 clipped-ReLU -> 1 forward pass plus a raw-768 linear psqt residual, with no other term. acc/linear are pure incremental affine accumulators over the 768 binary piece-square features (feature() engine.cpp:37; inputDelta engine.cpp:54-61; fused move delta incl. en-passant/castling rook updates engine.cpp:68-90; fresh build from FEN via change() engine.cpp:62-67,182). Weights w1[32][768], b1[32], wout[32] are written once at startup by initPure() (pure_network.h:11-33) from a uniform 4x4 grid of Gaussian spatial receptive fields times per-piece-type channel constants, own/enemy sign split and a rank flip per view; psqt[768] is a literal table (pure_network.h:4). No board-state branches, attack maps, rays, pawn-structure/king-shield/file/bishop-pair detectors, distance formulas or scaling rules execute in evaluate(). Quiescence stand-pat (engine.cpp:292) and search leaves (search_body.inc:4,20,109) call this evaluate() directly; deadPosition/sparseStalemate/repetition returns are terminal search rules, allowed. Parameters 24,576+32+32+768+1 bias = 25,409 + clip = 25,410, matching the request. Weight-swap test (copies built in a fresh temp directory with an added 'eval' UCI print; source untouched), 6 FENs (startpos, Italian, pawn ending, Kiwipete, KP vs K, rook ending): baseline 0/-27/10/80/88/-518; ALL weights zeroed (psqt,w1,b1,wout) 0/0/0/0/0/0; only wout zeroed 0/-25/8/75/85/-515; only psqt zeroed 0/-2/2/5/3/-3; w1 doubled 0/-25/14/71/102/-523. go depth 1 on the Italian position: baseline cp 30 b1c3, all-zero weights cp 0 a2a3. Incremental eval after 7 moves equals fresh-FEN eval (-14 = -14). Zeroing every tensor drives the static eval to exactly 0 on all positions, so no chess feature is computed outside the weight tensors. PASS."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decision 5 & 6 (23:17 PT audit)",
+      "reason": "Original C++17 engine; revision32.py is a stdlib-only deterministic source writer (pathlib only). Weights are closed-form expansions of a handful of author-chosen constants with no games, data, fitting, sweeps, tuning, copied code/nets, books, tablebases or play-time external engine calls. UCI Threads default 1, clamped 1-8 (engine.cpp:426)."
+    }
+  },
+  "authority": "auditor B (interim), Decision 4 (23:17 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. evaluate() (engine.cpp:97-104) is a raw-768 incremental 768->32 clipped-ReLU->1 net plus raw psqt residual with startup-authored weights (pure_network.h:11-33); zeroing all weight tensors gives eval 0 on every test FEN, so no non-network chess logic."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "a2b8d3c1a8e96862524fe6509ca730134c2a85fa",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (20:25 PT audit)",
+      "reason": "Clean diff against passing astra-open-0028-cf2f17bd6e64: engine.cpp:1-3 preserves the compile-time PURE NET-only guard rejecting CLASSICAL_BRANCH and HYBRID_BRANCH, and engine.json builds without either macro. pure_network.h retains the exact 13,217-parameter raw-768 fixed-point MLP (unchanged w1[16][768], b1[16], w2[8][16], b2[8], w3[8], b3[1] from initPure()), updating only the direct raw-input linear psqt[768] table deterministically via 42-line stdlib-only revision29.py (color-antisymmetric pawn_delta of -8/-20/-50 cp on relative ranks 5/6/7 and a hand-authored 64-square king table; zero data loading, games, optimization, fitting, or automated tuning). updateMoveNet() (engine.cpp:68-90) and evaluate() (engine.cpp:97-110) are byte-identical to revision 28, executing strictly the exact fixed-point neural forward pass over raw 768 binary piece-square occupancies with zero classical evaluation features and zero eval correction tables. The sole search change reverts revision 28's five lines of late losing-capture LMR in search_body.inc:115-119 (and bumps the UCI id to AstraOpen29 in engine.cpp:429); exchange.h, move_picker.h, parallel_tt.h, board_tables.h, fast_sliders.h, history.h, and run.sh are byte-identical. UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:429); zero copied external files/code/nets, opening books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (20:25 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen fixed-point weights (revision29.py uses only stdlib pathlib/re) with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (20:25 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Clean diff against passing astra-open-0028 keeping the compile-time PURE NET-only guard, byte-identical updateMoveNet() and evaluate(), and unchanged 13,217-parameter raw-768 fixed-point nonlinear branch while deterministically updating only raw-input pawn and king psqt[768] coefficients via stdlib-only revision29.py and reverting 5 lines of late losing-capture LMR in search_body.inc, with UCI Threads 1-8 (default 1) and zero training, tuning, or copying."
+}

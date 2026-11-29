@@ -36,10 +36,10 @@ class LeakScanTest(unittest.TestCase):
     def test_each_category_is_found(self) -> None:
         planted = {
             "path.txt": f"see {HOME}/x".encode(),
-            "email.txt": b"mail someone@realcompany.com",
-            "ip.txt": b"host 10.1.2.3 answered",
+            "email.txt": b"mail someone" + b"@" + b"realcompany.com",
+            "ip.txt": b"host 10.1." + b"2.3 answered",
             "secret.txt": KEY.encode(),
-            "modal.txt": b"https://modal.com/apps/" + b"someworkspace/main/ap-abcdefghijklmnopqrstuv",
+            "modal.txt": b"https://modal.com/apps/" + b"someworkspace/main/ap-" + b"abcdefghijklmnopqrstuv",
             "game.pgn": b'[White "Some Person"]\n[Black "neon-open-0029"]\n',
         }
         self.assertEqual(self.scan(planted), {"path", "email", "ip", "secret", "modal-id", "pgn-player"})
@@ -56,6 +56,17 @@ class LeakScanTest(unittest.TestCase):
         with zipfile.ZipFile(buffer, "w") as archive:
             archive.writestr("weights.npy", f"built in {HOME}".encode())
         self.assertEqual(self.scan({"weights.npz": buffer.getvalue()}), {"path"})
+
+    def test_binary_is_scanned_as_printable_runs_and_pdf_streams_are_inflated(self) -> None:
+        import zlib
+        noise = bytes(range(256)) * 4 + b"\x00 Zq \x00"
+        self.assertEqual(self.scan({"blob.bin": noise}, "cs:Zq\n"), set())
+        pdf = b"%PDF-1.5\n1 0 obj\nstream\n" + zlib.compress(f"(made in {HOME})".encode()) + b"\nendstream\n"
+        self.assertEqual(self.scan({"paper.pdf": pdf}), {"path"})
+
+    def test_engine_labels_in_pgn_pass(self) -> None:
+        pgn = b'[White "open:neon-open-0029-1d9517f37693:src@10+0.1x8t"]\n[Black "sf:2900@10+0.1x8t"]\n'
+        self.assertEqual(self.scan({"games.pgn": pgn}), set())
 
     def test_hex_digests_are_not_secrets(self) -> None:
         digest = b"1d9517f37693256ea6110d76a8986a68b2ad4c87 and " + b"ab" * 32

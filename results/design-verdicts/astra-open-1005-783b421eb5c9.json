@@ -1,0 +1,20 @@
+{
+  "commit": "783b421eb5c99fffc88086b27da87a74c1323749",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "auditor": "auditor B (interim)",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decision 4 (23:17 PT audit)",
+      "reason": "Diff against passing astra-open-1004-ef6adc648596 touches only init() weight construction, eval() activation, and the UCI id string; search is byte-identical. Position::eval() (engine.cpp:103-112) runs only: for 32 hidden units z=min(128,max(0,hidden[h]+hiddenBias[h])), residual+=hiddenOut[h]*z*z (clipped squared ReLU), y=base+residual/256, then side-to-move sign and constant tempo +12. hidden[] and base are exact incremental raw 768 piece-square accumulators over hiddenW[12][64][32] and directW[12][64], maintained only in Position::put()/take() (engine.cpp:96-97). All weights, including the per-input residual centering subtracted from directW (engine.cpp:75-82) and the spatial/gain projections (engine.cpp:47-74), are written once in init() at startup with no data, games or optimization. No attack, mobility, pawn-structure, king-shield, file, bishop-pair, distance or scaling logic runs in eval(); attack/ray helpers (engine.cpp:84-86, 99-101) and staticExchange/orderValue (engine.cpp:166-180) are used only by search/move ordering. Leaf call sites qsearch/search (engine.cpp:243, 247, 265, 271) return p.eval() unmodified. Weight-swap test (temporary copy outside the source tree, eval command added to the copy only): on 6 positions the stock net gives 12, -13, 132, -11, 108, -13; perturbing weights gives -5, -38, 130, 12, 108, -38; zeroing hiddenW only gives 12, -5, 129, -17, 103, -5; zeroing directW only gives 12, 4, 15, 18, 17, 4; zeroing all weights gives exactly 12 (the tempo constant) on every position, and depth-5 search then reports only +/-12 and plays a2a3 / c4f7. Incremental accumulator after moves equals the FEN-built value. No chess term survives weight removal. PURE NET PASS."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decisions 5 & 6 (23:17 PT audit)",
+      "reason": "Original 408-line C++17 engine with deterministic author-chosen weights; no training, fitting, automated tuning, copied code/nets, books, tablebases or play-time external engines seen. UCI Threads defaults to 1 and clamps to 1-8 (engine.cpp:370, 374)."
+    }
+  },
+  "authority": "auditor B (interim), Decision 4 (23:17 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Spatial Dawn 5 eval() (engine.cpp:103-112) is a clipped squared-ReLU readout over incremental raw 768 piece-square accumulators (engine.cpp:96-97) with startup-only weights; zeroing all weights leaves only the +12 tempo constant on every position."
+}

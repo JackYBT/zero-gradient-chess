@@ -1,0 +1,65 @@
+{
+  "Material only, with search": {
+    "elo": 1684.5,
+    "low": 1631.7,
+    "high": 1740.7,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:917fe5234a3f:B:d2",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Material only, no search": {
+    "elo": 950.0,
+    "low": 802.9,
+    "high": 1056.6,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:917fe5234a3f:A",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Zero weights, with search": {
+    "elo": 1160.1,
+    "low": 1034.2,
+    "high": 1231.3,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:f5674dd5db0a:B:d2",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Random weights, with search": {
+    "elo": 1040.9,
+    "low": 902.1,
+    "high": 1136.9,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:4a92ab36028d:B:d2",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Trained 13k net, with search": {
+    "elo": 1745.4,
+    "low": 1693.9,
+    "high": 1812.3,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:9233bb3dae6b:B:d2",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Trained 13k net, no search": {
+    "elo": 1066.9,
+    "low": 933.7,
+    "high": 1159.0,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:9233bb3dae6b:A",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  },
+  "Trained 100k net, with search": {
+    "elo": 1750.1,
+    "low": 1679.8,
+    "high": 1822.2,
+    "pairs": 40,
+    "games": 80,
+    "player_id": "net:4944862f30b3:B:d2",
+    "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816)"
+  }
+}

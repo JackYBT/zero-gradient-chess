@@ -1,0 +1,19 @@
+{
+  "commit": "ef6adc648596e353542e8c442a64eb937fbbd89d",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (21:06 PT audit)",
+      "reason": "Clean diff against passing astra-open-1003-041c6a22c77d (Spatial Dawn 4, 391-line engine.cpp). Populates explicit startup weight arrays directW[12][64] and hiddenW[12][64][32] deterministically in init() (engine.cpp:46-70) with HIDDEN=32 signed bounded projection pairs (64 ClippedReLU units, equivalent to 128 ordinary ReLUs; 99,329 expanded ReLU params + 6 search-only orderValue constants = 99,335 submitted) across 4 hand-chosen piece-channel vectors, 8 symmetric spatial centers (centers={0,2,5,7} x ranks {2,5}), hiddenBias={32,32,32,32}, hiddenCap=128, hiddenOut={1,1,1,1}/32, and hand-revised queen/king directW coefficients strictly over raw 768 binary piece-square occupancies. Position::put()/take() (lines 81-82) maintain exact raw-input incremental accumulators, and Position::eval() (lines 90-96) executes strictly the generic uniform residual ClippedReLU forward pass plus side-to-move sign and constant tempo +12, with zero classical evaluation features and zero eval correction tables. Search updates (skipping redundant SEE in order()/qsearch(), rule-terminal low-piece stalemate check at lines 240-243, root/in-check guard on TT-absent reduction at line 270, and !checked guard on singular verification at line 282) are strictly search-only; UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 348, 353, 357); zero training, fitting, automated tuning, copied external files/code/nets, opening books, tablebases, or play-time external engine calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (21:06 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original 391-line C++17 engine and deterministic author-chosen weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (21:06 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Spatial Dawn 4 uses explicit startup weight tensors for 32 signed bounded ClippedReLU pairs (128 expanded ReLUs, 99,329 expanded net params) strictly over raw 768 piece-square occupancies in generic Position::eval() (engine.cpp:90-96), adds strictly search-only efficiency/rule-stalemate fixes, keeps UCI Threads 1-8 (default 1), and uses zero classical features, training, tuning, or copying."
+}

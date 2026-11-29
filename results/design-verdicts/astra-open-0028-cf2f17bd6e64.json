@@ -1,0 +1,19 @@
+{
+  "commit": "cf2f17bd6e640f54af96fc13cc10cc3a8172e3db",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (19:45 PT audit)",
+      "reason": "Clean search-only diff against passing astra-open-0027-ff408729ee10: pure_network.h (13,217 hand-set fixed-point parameters strictly over raw 768 piece-square inputs), updateMoveNet() (engine.cpp:68-90), evaluate() (engine.cpp:97-110), exchange.h, and run.sh are byte-identical to revision 27, and engine.cpp:1-3 preserves the compile-time PURE NET-only guard rejecting CLASSICAL_BRANCH and HYBRID_BRANCH. Changes are strictly search-only: staged capture/refutation/quiet move generation with deduplication in move_picker.h, five lines of late losing-capture LMR in search_body.inc:115-119, and version string bump to AstraOpen28 in engine.cpp:429. Zero classical evaluation features, zero eval correction tables, UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:429), and zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (19:45 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen fixed-point weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (19:45 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Search-only diff against passing astra-open-0027 keeping byte-identical 13,217-parameter raw-768 fixed-point pure_network.h, compile-time PURE NET-only guard, and evaluate() with zero classical features or correction tables, adding staged move generation in move_picker.h and late losing-capture LMR in search_body.inc, with UCI Threads 1-8 (default 1) and zero training, tuning, or copying."
+}

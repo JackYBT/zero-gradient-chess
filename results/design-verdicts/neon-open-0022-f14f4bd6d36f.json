@@ -1,0 +1,19 @@
+{
+  "commit": "f14f4bd6d36f90a9fa21ce1dab6ba0f389b4950e",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (20:45 PT audit)",
+      "reason": "Clean PureNetV19 (5,208,278 explicit parameters in 127,188-byte weights.npz; H_G=1920, H_K=128x2, H2=128): make_weights.py imports numpy only (line 37) and deterministically constructs all 25 explicit tensors with zero data loading, training, fitting, or automated tuning (diff from passing neon-open-0021 updates only 8 hand-chosen material and pawn-structure weight constants). All C++ accelerators compiled in build_sparse_index() (engine.cpp:466-824) are strictly tensor-driven algebraic optimizations over the loaded matrices: PawnBlockCache[2048] (lines 1562-1605) memoizes W_g rows whose loaded nonzeros lie strictly in columns 0..63 and 384..447 with w_gate==0; compact CSC sparse wg_dyn_nz and wk_nz tables replace dense accumulators with exact ClippedReLU delta tracking and zero-multiply sum-stack undo (lines 1685-1952); unified fixed-point QW2=4096 acc_z2 tables (csc_lin_z2, piece_l2_nz verified via loaded-matrix constancy check all_non_psqt_lin_const at lines 756-790, csc_dyn_z2, csc_pawn_z2, csc_wk_z2, csc_bk_z2, csc_fen_z2) and phase-sliced AVX2/NEON SIMD GLU (lines 1351-1418) are derived solely from loaded weights. Board::evaluate() (lines 2390-2396) calls only ensure_acc_synced(), get_pawn_block(), and generic NET.forward() (lines 1301-1452) over raw 768 piece-square, HalfKAv2_hm king-perspective, and 6 raw FEN state values with exact [0,1] scale clamp (line 1447), zero classical C++ evaluation features, and zero eval correction tables. Search updates (pawn-threat-aware and pawn-structure quiet move-ordering histories, Razoring, RFP/NMP/LMR tuning, and 8-element Lazy SMP depth-skip table) are strictly search-only; UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 4650, 5008, 5029); zero copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (20:45 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic numpy-only handwritten weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time external engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (20:45 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. PureNetV19 (5,208,278 explicit tensor params in numpy-only weights.npz) executes strictly generic tensor-driven NET.forward() over raw 768, HalfKAv2_hm, and 6 raw FEN inputs using algebraically exact compact sparse incremental accumulators, zero-multiply sum-stack undo, PawnBlockCache[2048], fixed-point acc_z2, and phase-sliced SIMD GLU, with search-only history/pruning/SMP updates, zero classical eval features or eval correction tables, zero training/tuning/copying, and UCI Threads 1-8 (default 1)."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "1ee28e3ea81e79e20219b5bdcabac8738985f696",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+      "reason": "Pure 3,650,614-parameter uniform handwritten neural network (PureNetV5) strictly over raw 768 binary piece-square indicators, HalfKAv2_hm 32x768 king-perspective indicators, and 6 raw FEN state values (stm, 4 castling rights, clamped halfmove/100). Board::evaluate() (engine.cpp:1285-1289) runs only ensure_acc_synced() and NET.forward() (uniform ClippedReLU_[0,1] Layer 1 over 16 linear + 1280 global + 2x96 king-perspective accumulators, uniform 96-unit GLU Layer 2 with sparse indices derived solely from loaded weights, soft-gated 2-head output, and neural scale gate). Zero classical features in evaluate(), zero hardcoded neuron slicing, and search-time pawn_corr was removed (stand_pat/eval use raw_eval directly). make_weights.py (2,027 lines, numpy only) constructs all 25 numeric tensors deterministically by hand with zero training, fitting, data loading, or auto-tuning; uncompressed weights.npz (7,909,632 bytes) matches all 25 expected .npy entries and exact byte size. UCI Threads defaults to 1 and clamps to 1-8; zero copied code or external weights."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (06:40 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied code or external weights."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+  "reason": "PURE NET: PASS (3,650,614-param uniform raw-768 + HalfKAv2_hm + 6-FEN PureNetV5 with uniform ClippedReLU L1 and GLU L2; zero classical features in evaluate(), zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

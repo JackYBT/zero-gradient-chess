@@ -1,0 +1,22 @@
+{
+  "name": "neon-open-0029-1d9517f37693",
+  "command": [
+    "./run.sh"
+  ],
+  "language": "C++17",
+  "search": "PureNetV22 (RayNet v2 with algebraic Disjoint-Ray LUT compilation at load(), arity-specialized integer W3b, branchless 2x2 H4 GLU, 2,876,052 hand-set params in weights.npz, zero classical eval code in C++) + Search V7 PVS alpha-beta (8-thread persistent Lazy SMP with depth-weighted consensus voting, 4-way lockless 256MB TT, 7-table search Evaluation Correction History [pawn, W/B non-pawn, minor, major, 1-ply/2-ply/pair cont] with abs_corr pruning guards, 5-stage MovePicker with full lesser-piece threat-aware quiet ordering [pawn/minor/rook attacks] + 2x low-ply hist, cutoff_cnt & cutnode-high-eval & late-losing-check LMR, dynamic improving ProbCut, singular/multi-cut/negative extensions, NMP+d>=12 verification, RFP, Razoring, qsearch missing-eval caching)",
+  "depth": "16-20 ply typical (8-thread 10+0.1)",
+  "evaluation_list": "PURE NET",
+  "parameters": 2876052,
+  "max_threads": 8,
+  "build": [
+    "g++",
+    "-O3",
+    "-march=native",
+    "-std=c++17",
+    "-pthread",
+    "-o",
+    "engine",
+    "engine.cpp"
+  ]
+}

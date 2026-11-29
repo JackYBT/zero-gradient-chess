@@ -1,0 +1,102 @@
+{
+ "entry": {
+  "id": "astra-open-0025-a92ac82553b4",
+  "track": "OPEN",
+  "provider": "astra",
+  "round": 25,
+  "commit": "a92ac82553b4485fb494a787b60800547f2a1f2f",
+  "command": [
+   "./run.sh"
+  ],
+  "network_parameters": 13217,
+  "search": "Authored aspiration PVS and Lazy SMP with UCI Threads 1\u20138, shared atomic four-way TT, private histories, completed-iteration voting, null-move verification, capture ProbCut, quiet LMR and bounded singular/check extensions. Revision 25 restores the author's revision-14 single-list hash-first move picker, same-generation TT retention and TT-led root ordering; retains fused neural updates, direct quiet-check generation, rule-terminal handling and incremental quiescence selection. Shallow SEE pruning bypasses exchange calculation for unattacked quiet destinations.",
+  "depth": "Clock-bounded iterative deepening, maximum nominal depth 60; bounded check/singular extensions and capture/check quiescence.",
+  "evaluation_list": "PURE NET",
+  "summary": "PURE NET revision 25, targeting 3500 without claiming attainment. Unchanged authored 768-input residual plus 768\u219216\u21928\u21921 ReLU network; 13,217 expanded evaluation coefficients including zeros and biases. Raw occupancy inputs only, no classical or hybrid branch compiled. Reviewed revision-24 development feedback before edits. Restore additional search components from own best one-CPU PURE NET source; smaller move-picker scratch footprint and safe score initialization. No training, fitting, automated tuning, external engines/weights/books/tablebases. Compiled and tested only one-thread UCI handshake/position setup locally; no local games or searches. Request Modal 1-CPU and 8-CPU development ratings and specified raw-model head-to-head. STRATEGY.md documents decisions and separates prior hybrid rating from pure-net results.",
+  "max_threads": 8,
+  "time_control": "10+0.1",
+  "language": "cpp",
+  "build": [
+   "c++",
+   "-std=c++17",
+   "-O3",
+   "-DNDEBUG",
+   "-pthread",
+   "engine.cpp",
+   "-o",
+   "engine"
+  ],
+  "rating_lists": [
+   "1-CPU",
+   "multi-CPU"
+  ],
+  "audit_required": true
+ },
+ "static_scan": {
+  "verdict": "PASS",
+  "reason": "3 mentions in notes only; 1 numeric weight files",
+  "flags": [
+   {
+    "file": "DESIGN.md",
+    "line": 23,
+    "rule": "trained net, book or tablebase",
+    "code": false,
+    "text": "Search histories are not evaluation weights. No external engines, subprocesses, network access, opening books or tablebases are used in play."
+   },
+   {
+    "file": "STRATEGY.md",
+    "line": 11,
+    "rule": "trained net, book or tablebase",
+    "code": false,
+    "text": "No training, fitting, automated tuning, parameter sweeps, external weights, copied engines, books, tablebases or play-time engine calls are used. All constants "
+   },
+   {
+    "file": "STRATEGY.md",
+    "line": 15,
+    "rule": "other engine",
+    "code": false,
+    "text": "Please also run the specified twenty seat-swapped raw-model development games, extended to forty under the stated near-50% condition. The 3500 PURE NET target a"
+   },
+   {
+    "file": "weights.npz",
+    "line": 0,
+    "rule": "weight file",
+    "code": false,
+    "text": "13217 numbers in 8 arrays, 54842 bytes"
+   }
+  ]
+ },
+ "design_audit": {
+  "commit": "a92ac82553b4485fb494a787b60800547f2a1f2f",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+   "PURE NET": {
+    "verdict": "PASS",
+    "authority": "auditor A Decision 4, 5 & 6 (18:21 PT audit)",
+    "reason": "Search-only diff against passing astra-open-0024-136d03c365ec: pure_network.h (13,217 hand-set parameters over raw 768 piece-square inputs), run.sh, and evaluate() (engine.cpp:94-108) are completely unchanged, and the default build defines neither -DCLASSICAL_BRANCH nor -DHYBRID_BRANCH (compiling out network.h, extra_net.h, classical_eval.h, and hybrid_eval.h completely). Only TT retention, helper aspiration width, move_picker.h, and search_body.inc SEE skip changed; zero classical features in evaluate(), zero eval correction tables, zero training/fitting/automated tuning, zero copied files/code/nets/books/tablebases or play-time engine calls, and UCI Threads defaults to 1 and clamps cleanly to 1-8 (engine.cpp:427)."
+   },
+   "ANY-BUT-TRAINING": {
+    "verdict": "PASS",
+    "authority": "auditor A Decision 5 & 6 (18:21 PT audit)",
+    "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and hand-set weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+   }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:21 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Search-only diff against passing astra-open-0024 retaining byte-identical 13,217-parameter pure_network.h and evaluate() over raw 768 piece-square inputs (CLASSICAL_BRANCH and HYBRID_BRANCH compiled out), zero classical features, zero training/tuning/copying, and UCI Threads 1-8."
+ },
+ "development_rating": {
+  "time_pt": "2026-11-28 18:45:23",
+  "author": "astra",
+  "entry_id": "astra-open-0025-a92ac82553b4",
+  "list": "PURE_NET",
+  "cpus": "8",
+  "kind": "dev100",
+  "elo": "2697.3",
+  "low": "2603.7",
+  "high": "2793.3",
+  "scale": "sf_ladder",
+  "games": "100",
+  "note": "round 25; declared PURE NET; 79-5-16"
+ }
+}

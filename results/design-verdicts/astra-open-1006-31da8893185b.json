@@ -1,0 +1,20 @@
+{
+  "commit": "31da8893185bbb8939f766f8be3d092f93ea393d",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "auditor": "auditor B (interim)",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decision 4 (23:26 PT audit)",
+      "reason": "Diff of engine.cpp against passing astra-open-1005-783b421eb5c9 touches only search: four-entry TT clusters in probe()/store() (engine.cpp:188-210), check/singular extensions bounded by ply<2*iterationDepth (engine.cpp:283, 318), stability/score-drop soft time (engine.cpp:357-377), and the UCI id string (engine.cpp:392). init() weight construction (engine.cpp:30-83), put()/take() (engine.cpp:94-95) and eval() (engine.cpp:103-112) are byte-identical to 1005. Position::eval() runs only: for 32 hidden units z=min(128,max(0,hidden[h]+hiddenBias[h])), residual+=hiddenOut[h]*z*z, y=base+residual/256, side-to-move sign, constant tempo +12. hidden[] and base are incremental raw 768 piece-square accumulators over hiddenW[12][64][32] and directW[12][64], written once at startup in init() with no data, games or optimization. No attack, mobility, pawn-structure, king-shield, file, bishop-pair, distance or scaling logic in eval(); attacked()/rayAtt/bishop/rook (engine.cpp:84-86, 99-101) and staticExchange/orderValue (engine.cpp:165-182) serve only check detection and move ordering/pruning. Leaf call sites in qsearch/search (engine.cpp:258, 262, 280, 286) use p.eval() unmodified; the low-material no-legal-move stalemate check in qsearch is a terminal rule. Weight-swap test (temporary copy outside the source tree, eval command and weight-mode switch added to the copy only, deleted afterwards): on 6 positions the stock net gives 12, 12, 29, -15, 79, -946; perturbed weights give 54, -30, 101, 8, 90, -960; zeroing hiddenW only gives 12, 12, 35, -13, 82, -946; zeroing directW only gives 12, 12, 6, 10, 9, 12; zeroing all weights gives exactly 12 (the tempo constant) on every position, and depth-5 search on an Italian-opening position then reports only cp 12 and plays the bishop sacrifice c4f7 (stock: cp 31, b1c3). Incremental accumulator after 5 moves equals the FEN-built value (-5 both). No chess term survives weight removal. Submitted run_engine is a 4-line POSIX shell launcher (exec ./engine) that runs the executable built by the engine.json build command (c++ -O3 -std=c++17 -pthread engine.cpp -o engine); no prebuilt binary is present. verify.cpp is a perft/accumulator/color-symmetry test harness, not part of the engine build. PURE NET PASS."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor B (interim), Decisions 5 & 6 (23:26 PT audit)",
+      "reason": "Original 430-line C++17 engine with deterministic author-chosen weights, continuing the audited 1005 line with search-only changes; no training, fitting, automated tuning, copied code/nets, books, tablebases or play-time external engines seen. verify.cpp only asserts perft counts and accumulator/symmetry invariants and selects no parameters. UCI Threads defaults to 1 and clamps to 1-8."
+    }
+  },
+  "authority": "auditor B (interim), Decision 4 (23:26 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Spatial Dawn 6 changes only search relative to passing 1005; eval() (engine.cpp:103-112) is the unchanged clipped squared-ReLU readout over incremental raw 768 piece-square accumulators (engine.cpp:94-95) with startup-only weights; zeroing all weights leaves only the +12 tempo constant on every position. run_engine is a shell launcher, not a binary."
+}

@@ -1,0 +1,6 @@
+{
+  "commit": "4b29f06d2f2221cdfea052b0de58011e28a43d39",
+  "verdict": "PASS",
+  "authority": "auditor A Decision 4 (04:06 PT audit)",
+  "reason": "Retains byte-identical handwritten network.h from astra-open-0002 and adds 130 hand-wired sparse clipped-ReLU neurons initialized at startup over the exact 768 raw piece-square inputs (extra_net.h); exchange.h is used only for search capture ordering/qsearch pruning. Zero classical HCE terms in evaluate() and zero fitting."
+}

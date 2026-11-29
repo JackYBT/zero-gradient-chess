@@ -1,0 +1,19 @@
+{
+  "commit": "9b73de645c910511cd3683618c4316d58cc32d63",
+  "list": "ANY-BUT-TRAINING",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "FAIL",
+      "authority": "auditor A Decision 4 (02:23 PT audit)",
+      "reason": "Classical feature code in evaluate() (engine.cpp:106-212) is not a pure neural forward pass over raw board inputs."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (05:36 PT audit)",
+      "reason": "Zero training, fitting, or auto-tuning: all constants and PSQT centrality formulas in engine.cpp:52-104 are hand-chosen; unused weights.npz matches Fable's own tool-only FIXED pilot and is never loaded. Zero copied code, weights, opening books, tablebases, or external engine calls in original 721-line C++17 engine.cpp."
+    }
+  },
+  "authority": "auditor A Decision 5 (05:36 PT audit)",
+  "reason": "ANY-BUT-TRAINING: PASS (zero training/fitting/auto-tuning and zero copied code or weights in original 721-line engine.cpp). PURE NET: FAIL (classical feature code in evaluate() is not a pure neural forward pass over raw inputs)."
+}

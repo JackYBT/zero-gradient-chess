@@ -1,0 +1,19 @@
+{
+  "commit": "69182572862ee04e8c757a3043516ee47c7078cd",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4, 5 & 6 (18:35 PT audit)",
+      "reason": "Clean diff against passing astra-open-1001-492d02329617 (Spatial Dawn 2). Expands explicit startup weight tensors directW[12][64] and hiddenW[12][64][32] to HIDDEN=32 signed pairs (64 ReLU neurons with bias -32 and +/-1/32 output weights; 50,049 expanded neural parameters plus 6 search-only orderValue constants) strictly over raw 768 binary piece-square occupancies. Position::put()/take() maintain exact raw-input incremental accumulators, and Position::eval() (engine.cpp:86-92) runs only the generic uniform residual ReLU forward pass plus constant tempo +12 with zero classical C++ evaluation features and zero eval correction tables. Search updates (singular extensions, continuation history, precomputed LMR table, SEE king-capture guard) are strictly search-only; UCI Threads defaults to 1 and clamps cleanly to 1-8 (lines 328, 332); zero training, fitting, automated tuning, copied external files/code/nets, books, tablebases, or play-time calls."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 & 6 (18:35 PT audit)",
+      "reason": "Passes PURE NET and satisfies all ANY-BUT-TRAINING checks: original C++17 engine and deterministic author-chosen weights with zero training, fitting, automated tuning, copied files/code/nets, books, tablebases, or play-time engine calls."
+    }
+  },
+  "authority": "auditor A Decision 4, 5 & 6 (18:35 PT audit)",
+  "reason": "PASS on PURE NET and ANY-BUT-TRAINING. Spatial Dawn 2 expands explicit startup weight tensors to 64 paired ReLU neurons (50,049 expanded net params) over raw 768 piece-square inputs in generic Position::eval(), with search-only upgrades, zero classical features, zero training/tuning/copying, and UCI Threads 1-8."
+}

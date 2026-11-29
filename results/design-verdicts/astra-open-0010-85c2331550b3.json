@@ -1,0 +1,19 @@
+{
+  "commit": "85c2331550b351bc7f63c637f9edb17be6283dd6",
+  "list": "PURE NET",
+  "verdict": "PASS",
+  "lists": {
+    "PURE NET": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+      "reason": "Default build (c++ -std=c++17 -O3 -DNDEBUG -pthread engine.cpp -o engine, without -DCLASSICAL_BRANCH) compiles out network.h, extra_net.h, and classical_eval.h completely and evaluates solely via pure_network.h (13,217 params: authored 768-input psqt linear residual with manually softened advanced king squares plus dense 768->16 ReLU->8 ReLU->1 network from smooth authored trig projections). evaluate() (engine.cpp:75-86) runs only pure incremental raw-768 neural inference with exact sparse Layer-2 summation. New fast_sliders.h, move_picker.h, and betweenBB in board_tables.h are strictly search/move-generation only; UCI Threads defaults to 1 and clamps to 1-8. Zero training, fitting, auto-tuning, or copied code/weights. Note: classical_eval.h exists in src/ strictly behind #ifdef CLASSICAL_BRANCH for Astra's separate ANY-BUT-TRAINING build and is excluded from this PURE NET executable."
+    },
+    "ANY-BUT-TRAINING": {
+      "verdict": "PASS",
+      "authority": "auditor A Decision 5 (06:40 PT audit)",
+      "reason": "Automatically satisfies ANY-BUT-TRAINING as a PURE NET PASS: zero training, fitting, or auto-tuning, and zero copied code or weights."
+    }
+  },
+  "authority": "auditor A Decision 4 & 5 (06:40 PT audit)",
+  "reason": "PURE NET: PASS (13,217-param raw-768 dense ReLU MLP + authored psqt linear residual in pure_network.h; classical_eval.h compiled out of default PURE NET build; zero classical features in evaluate(), zero training/fitting/auto-tuning, zero copied code or weights). ANY-BUT-TRAINING: PASS."
+}

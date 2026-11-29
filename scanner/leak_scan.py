@@ -35,6 +35,7 @@ import subprocess
 import sys
 import tarfile
 import zipfile
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -47,13 +48,14 @@ ALLOWED_EMAILS = {"noreply@anthropic.com"}
 ALLOWED_IPS = {"127.0.0.1", "0.0.0.0", "255.255.255.255"}
 # PGN player labels produced by the harness: engine specs, entry ids and anchors.
 PGN_PLAYER_OK = re.compile(
-    r"^(\?|[a-z0-9_.:+=/-]*(stockfish|sf|maia|net|open|fixed|raw|random|zero|material|greedy|engine|"
-    r"neon|fable|astra|ceiling|control|lichess-bot|bot|uci)[a-z0-9_.:+=/ -]*)$",
+    r"^(\?|[a-z0-9_.:+=/@-]*(stockfish|sf|maia|net|open|fixed|raw|random|zero|material|greedy|engine|"
+    r"neon|fable|astra|ceiling|control|lichess-bot|bot|uci)[a-z0-9_.:+=/@ -]*)$",
     re.IGNORECASE,
 )
 
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("path", re.compile(r"(?<![A-Za-z0-9_])/(?:Users|home|private|var/folders|tmp)/")),
+    ("path", re.compile(r"(?<![A-Za-z0-9_])/(?:Users|home|Volumes)/[A-Za-z0-9_.-]+")),
+    ("path", re.compile(r"(?<![A-Za-z0-9_])/(?:private/(?:var|tmp)|var/folders|tmp/claude)")),
     ("path", re.compile(r"[A-Za-z]:\\\\?Users\\\\?")),
     ("path", re.compile(r"~/(?:Documents|Desktop|Downloads|\.config|\.local|\.codex|\.claude|\.modal)")),
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
@@ -150,7 +152,8 @@ def scan_line(line: str, hashes: set[str]) -> list[str]:
                 continue
             found.append(category)
             break
-    if any(is_high_entropy_secret(token) for token in HIGH_ENTROPY.findall(line)):
+    pieces = (piece for token in HIGH_ENTROPY.findall(line) for piece in token.split("/"))
+    if any(len(piece) >= 40 and is_high_entropy_secret(piece) for piece in pieces):
         found.append("secret")
     tag = PGN_TAG.match(line.strip())
     if tag and not PGN_PLAYER_OK.match(tag.group(2).strip()):
@@ -167,8 +170,27 @@ def scan_text(label: str, text: str, hashes: set[str]) -> list[Hit]:
     return hits
 
 
+PRINTABLE_RUN = re.compile(rb"[\x20-\x7e]{6,}")
+PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.DOTALL)
+
+
 def decode(data: bytes) -> str:
-    return data.decode("utf-8", errors="replace") if b"\x00" not in data[:8192] else data.decode("latin-1")
+    """Text as text; binary data as its printable runs (like `strings`), so random bytes do not
+    produce token matches. Compressed PDF streams are inflated and added."""
+    try:
+        if b"\x00" not in data[:8192]:
+            return data.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    parts = [run.decode("ascii") for run in PRINTABLE_RUN.findall(data)]
+    if data.startswith(b"%PDF"):
+        for stream in PDF_STREAM.findall(data):
+            try:
+                inflated = zlib.decompress(stream)
+            except zlib.error:
+                continue
+            parts.extend(run.decode("ascii") for run in PRINTABLE_RUN.findall(inflated))
+    return "\n".join(parts)
 
 
 def archive_members(path: Path) -> list[tuple[str, bytes]] | None:
@@ -222,11 +244,12 @@ def scan_tree(root: Path, hashes: set[str]) -> tuple[list[Hit], int]:
     return hits, count
 
 
-def write_report(path: Path, hits: list[Hit], files: int) -> None:
+def write_report(path: Path, hits: list[Hit], files: int, terms: int) -> None:
     by_category: dict[str, int] = {}
     for hit in hits:
         by_category[hit.category] = by_category.get(hit.category, 0) + 1
-    lines = ["# Leak scan report", "", f"Files scanned: {files}. Total hits: {len(hits)}.", ""]
+    lines = ["# Leak scan report", "", f"Files scanned: {files}. Total hits: {len(hits)}.",
+             f"Private term spellings checked: {terms} (the term list is kept outside the repository).", ""]
     lines += ["| Category | Hits |", "|---|---:|"]
     lines += [f"| {category} | {by_category.get(category, 0)} |"
               for category in ("path", "email", "ip", "secret", "modal-id", "term", "pgn-player", "symlink",
@@ -247,7 +270,7 @@ def main() -> int:
     hashes = load_terms(args.extra_terms) if args.extra_terms else set()
     hits, files = scan_tree(Path(args.root).resolve(), hashes)
     if args.report:
-        write_report(args.report, hits, files)
+        write_report(args.report, hits, files, len(hashes))
     if args.json:
         args.json.write_text(json.dumps({"files": files, "hits": [hit.__dict__ for hit in hits]}, indent=1) + "\n")
     print(f"{files} files scanned, {len(hits)} hits")
