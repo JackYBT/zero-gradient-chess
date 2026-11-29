@@ -30,7 +30,7 @@ LICHESS_BOT_COMMIT = "a31b965a8eda79f3a8ec76b49ef9349fbf6c63bd"  # pinned; the e
 
 BOT_CPU = 8.0  # Modal physical cores (2 vCPU each); the engine searches with 8 threads
 BOT_MEMORY_MIB = 2048
-MAX_HOURS = 23.0  # Modal functions run at most 24 hours
+MAX_HOURS = 22.0  # play window + grace + build must stay within Modal's 24-hour function limit
 BUILD_SECONDS = 600  # image pull + engine compile at container start
 STOP_GRACE_SECONDS = 3600  # after the play window, time allowed for the current game to finish
 
