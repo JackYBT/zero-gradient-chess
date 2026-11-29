@@ -1,6 +1,6 @@
 # Leak scan report
 
-Files scanned: 450. Total hits: 0.
+Files scanned: 455. Total hits: 0.
 Private term spellings checked: 79 (the term list is kept outside the repository).
 
 | Category | Hits |

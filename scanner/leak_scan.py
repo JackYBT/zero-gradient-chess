@@ -253,9 +253,30 @@ def git_metadata(root: Path) -> str:
     return result.stdout if result.returncode == 0 else ""
 
 
+def publishable_files(root: Path) -> list[Path] | None:
+    """In a git work tree: tracked files plus untracked files that are not ignored (what a commit
+    of everything would publish). Outside git: None, and the caller walks the directory."""
+    if not (root / ".git").exists():
+        return None
+    result = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            capture_output=True, check=True)
+    names = sorted({name for name in result.stdout.decode("utf-8").split("\0") if name})
+    return [root / name for name in names if (root / name).exists()]
+
+
 def scan_tree(root: Path, hashes: set[str]) -> tuple[list[Hit], int]:
     hits: list[Hit] = []
     count = 0
+    listed = publishable_files(root)
+    if listed is not None:
+        for path in listed:
+            if path.is_symlink():
+                hits.append(Hit("symlink", str(path.relative_to(root)), 0))
+                continue
+            count += 1
+            hits.extend(scan_file(path, str(path.relative_to(root)), hashes))
+        hits.extend(scan_text("git commit metadata", git_metadata(root), hashes))
+        return hits, count
     for directory, subdirs, files in os.walk(root):
         subdirs[:] = sorted(name for name in subdirs if name not in SKIP_DIRS)
         for name in sorted(files):

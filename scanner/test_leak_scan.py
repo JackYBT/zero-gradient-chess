@@ -71,6 +71,18 @@ class LeakScanTest(unittest.TestCase):
         pgn = b'[White "open:neon-open-0029-1d9517f37693:src@10+0.1x8t"]\n[Black "sf:2900@10+0.1x8t"]\n'
         self.assertEqual(self.scan({"games.pgn": pgn}), set())
 
+    def test_git_tree_scans_publishable_files_only(self) -> None:
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / ".gitignore").write_text("build/\n")
+            (root / "build").mkdir()
+            (root / "build" / "scratch.txt").write_text(f"see {HOME}")
+            (root / "new.txt").write_text(f"see {HOME}")
+            hits, _ = leak_scan.scan_tree(root, set())
+            self.assertEqual({hit.file for hit in hits}, {"new.txt"})
+
     def test_hex_digests_are_not_secrets(self) -> None:
         digest = b"1d9517f37693256ea6110d76a8986a68b2ad4c87 and " + b"ab" * 32
         self.assertEqual(self.scan({"a.txt": digest}), set())

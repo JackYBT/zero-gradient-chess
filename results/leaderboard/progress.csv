@@ -444,3 +444,7 @@ time_pt,author,entry_id,list,cpus,kind,elo,low,high,scale,games,note
 2026-11-29 07:05:38,astra,astra-open-1037-b3094aaafe4c,PURE_NET,8,dev100,2630.0,2580.4,2679.9,sf_ladder,200,round 1037; declared PURE NET; 92-19-89
 2026-11-29 07:11:30,astra,astra-open-0056-097610601033,AWAITING_AUDIT,8,dev100,2592.9,2551.4,2635.3,sf_ladder,200,round 56; declared PURE NET; 83-16-101
 2026-11-29 07:14:50,astra,astra-open-1038-f4c77abd416f,AWAITING_AUDIT,8,dev100,2612.4,2567.8,2656.6,sf_ladder,200,round 1038; declared PURE NET; 87-19-94
+2026-11-29 07:20:09,astra,astra-open-0025-a92ac82553b4,PURE_NET,8,confirmed400,2608.5,2577.0,2641.3,sf_ladder,400,round 25; declared PURE NET; 117-63-220
+2026-11-29 07:21:16,neon,neon-open-0029-1d9517f37693,PURE_NET,8,confirmed400,2961.6,2935.9,2989.6,sf_ladder,400,round 29; declared PURE NET; 96-164-140
+2026-11-29 07:22:31,astra,astra-open-0057-a3841ebaebc7,AWAITING_AUDIT,8,dev100,2648.2,2601.8,2692.8,sf_ladder,200,round 57; declared PURE NET; 84-31-85
+2026-11-29 07:23:56,fable,fable-open-1006-736d69c3f0a6,PURE_NET,8,confirmed400,2881.7,2854.6,2907.8,sf_ladder,400,round 1006; declared PURE NET; 120-139-141
