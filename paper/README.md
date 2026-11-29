@@ -50,9 +50,7 @@ Each placeholder is a `\TBD{...}` in `paper.tex`. It renders as bold `[TBD: ...]
 | `\TBD{final Lichess-anchored ratings}` | §6, Lichess-anchored | Final Maia-anchored refit of the final entries, if run |
 | `\TBD{final head-to-head, if run}` | §7, raw play | Final entries vs their own model's raw play, or delete the sentence |
 | `\TBD{final cost}` | Table 4 | Final total spend including the held-out evaluation (provider-billed where available) |
-| `\TBD{Fable 1006 regeneration}`, `\TBD{Fable 1006 fingerprint}`, `\TBD{Fable 1006 history}` | §3(a), (b), (d) | Fable round-1006 provenance numbers once `provenance/` is updated; then drop the "round 1005" labels |
 | `\TBD{repository URL}` | Availability | Public repository URL |
-| `\TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}` | §12, disclosed nudge | Astra and Fable entries after the nudge and their parameter counts |
 | `\TBD{Lichess bot URL}` | Availability | Lichess bot profile URL |
 
 Before launch, also:

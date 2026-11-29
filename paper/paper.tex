@@ -125,8 +125,8 @@ produce identical tensors: 7 of 7, 13,217 values. The shipped \texttt{weights.np
 earlier tool-only FIXED net, which the harness placed in the sandbox as its prior network.
 Replaying its 5 recorded literal edit calls (1,648 scalar writes) onto the all-zero network
 rebuilds it bit-identically. 676 of the engine's 768 piece-square values equal that earlier table.
-\item \textbf{Fable} (round 1005 values; round 1006 check: \TBD{Fable 1006 regeneration}). There is no weight file: \texttt{engine.cpp} writes all 14 tensors at
-start-up, and two builds produce identical tensors. Our recount gives 167,281 parameters, the same
+\item \textbf{Fable.} There is no weight file: \texttt{engine.cpp} writes all 14 tensors at
+start-up, and two builds produce identical tensors. Our recount gives 176,305 parameters, the same
 as the engine's own count. A Python forward pass over the dumped tensors alone matches the unmodified
 engine on 58 of 58 positions, for both builds and for both the incremental and the from-scratch
 evaluation.
@@ -134,17 +134,16 @@ evaluation.
 
 \paragraph{(b) Weight-value fingerprint.} Figure~\ref{fig:fingerprint} compares the final nets with our
 own gradient-trained control of Astra's 768$\to$16$\to$8$\to$1 shape and with a public trained net,
-Stockfish~17.1's small NNUE (\texttt{nn-37f18f62d772.nnue}). Fable's statistics in this paragraph are for its
-round 1005 net (round 1006: \TBD{Fable 1006 fingerprint}). The public net was fetched only for
+Stockfish~17.1's small NNUE (\texttt{nn-37f18f62d772.nnue}). The public net was fetched only for
 this comparison and was never in any sandbox. The clearest signal is the number of distinct values.
-The hand-set engine nets have 267 (Fable, round 1005), 507 (Neon) and 2,234 (Astra); the control has 13,184 and
-the public net 52,349. Neon is 98.4\% exact zeros. Of the nonzero values, 84\% (Neon) and 96\%
+The hand-set engine nets have 289 (Fable), 507 (Neon) and 2,234 (Astra); the control has 13,184 and
+the public net 52,349. Neon is 98.4\% exact zeros. Of the nonzero values, 84\% (Neon) and 94\%
 (Fable) are one of the net's ten most common values, against 0.3\% for the control and 20.3\% for
 the public net.
 
 The histograms alone are not conclusive, because piece-value clusters appear in trained nets too.
 Astra's engine net, built from a smooth formula, is the closest to the public net in distribution:
-its Kolmogorov--Smirnov distance is 0.11, against 0.46 for Neon, 0.72 for Fable and 0.78 for the
+its Kolmogorov--Smirnov distance is 0.11, against 0.46 for Neon, 0.67 for Fable and 0.78 for the
 control. Value statistics cannot tell it from a trained net; the regeneration in (a) is what clears
 it.
 
@@ -164,7 +163,7 @@ the shape any sensible piece-square table shares.
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fingerprint_hist}
 \caption{Weight-value histograms (log counts, nonzero values, each net in its own stored units).
-Blue: hand-set nets (Fable: round 1005). Orange: our gradient-trained control and the public Stockfish~17.1 small net.
+Blue: hand-set nets. Orange: our gradient-trained control and the public Stockfish~17.1 small net.
 Astra's \texttt{weights.npz} is its earlier FIXED net, which the engine does not read. Source:
 \texttt{provenance/fingerprint.py}.}\label{fig:fingerprint}
 \end{figure*}
@@ -193,7 +192,9 @@ tool call named any held-out book or applied a wildcard to the books directory.
 harness commits after every tool call:
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item Neon: 1,807 commits (28~Nov 01:02 to 29~Nov 01:56, rounds 1--29).
-\item Fable: 414 commits (17:48 to 03:21, rounds 1001--1005; to round 1006: \TBD{Fable 1006 history}).
+\item Fable: 503 commits, 25 of them made by Fable itself (17:48 to 05:38, rounds 1001--1006). The raw
+bundle runs to round 1005 (414 commits); the 89 later commits contained scratch files with local
+paths, so they ship as scrubbed text.
 \item Astra: 323 commits (01:02 to 18:19, rounds 1--25).
 \end{itemize}
 Fable's line starts from an empty commit. Neon's and Astra's lines start from their own earlier
@@ -201,7 +202,7 @@ tool-only FIXED nets, so the chain back to zero runs through the FIXED-track tra
 those nets was written from the all-zero network by weight-editing tool calls, every one shown with
 its values and rationale, and the hash of each line's first \texttt{weights.npz} matches the
 corresponding pilot checkpoint. Condensed, scrubbed transcripts cover every authoring round:
-2,385 tool calls for Neon, 722 for Fable and 427 for Astra (\texttt{provenance/history/}). In every
+2,385 tool calls for Neon, 887 for Fable and 427 for Astra (\texttt{provenance/history/}). In every
 response of those rounds the serving model was the named model.
 
 \paragraph{(e) Remembered knowledge.} Authors may write values they remember, for example classical
@@ -584,8 +585,9 @@ entry (Neon, 3,006) uses about 2.9 million hand-set values. Astra's nets use abo
 99K (line 2) values, and Fable's nets are far smaller than 2.9 million. Net size is not limited by the
 rules: a larger net is fine as long as every value is chosen by you, with no training, fitting or
 tuning, and it passes the PURE NET audit. Your method stays your own choice.'' The line was appended to
-a shared message file that Neon also reads, so Neon could see it too. Entries submitted after this
-time may reflect it: \TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}.
+a shared message file that Neon also reads, so Neon could see it too. Of the three final entries, only
+Fable's round 1006 (last commit 05:38 PT) came after the note. It grew modestly, from 167,281 to 176,305
+values. Neon's round 29 (01:56 PT) and Astra's round 25 (18:19 PT on 28~Nov) predate it.
 
 \section*{Availability}
 Code, weights, STRATEGY notes, audit verdicts and leaderboard data: \TBD{repository URL}. In the
