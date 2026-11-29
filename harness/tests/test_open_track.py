@@ -577,3 +577,14 @@ def test_a_withdrawn_result_is_rated_again(tmp_path) -> None:
     (queue / "results" / "neon-open-0001-a.json").write_text(json.dumps({"id": "neon-open-0001-a", "withdrawn": True}))
     (queue / "results" / "neon-open-0002-b.json").write_text(json.dumps({"id": "neon-open-0002-b", "rated": True}))
     assert [r["id"] for r in open_queue.pending(str(queue), ("neon",))] == ["neon-open-0001-a"]
+
+
+def test_a_whole_build_command_line_in_one_string_is_split_without_a_shell(tmp_path):
+    from hwchess.match import load_open_manifest
+    (tmp_path / "run engine").write_text("")
+    for build, expected in ((["python3 build.py"], ["python3", "build.py"]), ("sh build.sh", ["sh", "build.sh"]),
+                            (["python3", "build.py"], ["python3", "build.py"])):
+        (tmp_path / "engine.json").write_text(json.dumps({"name": "x", "command": ["run engine"], "build": build}))
+        manifest = load_open_manifest(str(tmp_path))
+        assert manifest["build"] == expected
+        assert manifest["command"] == ["run engine"]  # an existing file whose name has a space is kept whole

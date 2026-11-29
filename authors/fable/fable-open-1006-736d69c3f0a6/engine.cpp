@@ -222,7 +222,7 @@ alignas(64) static int16_t outK[2][NMAX];
 static const int L2N = 4;
 static const int l2Bias[L2N] = {64, 96, 128, 160};
 static const int l2Cap[L2N] = {192, 160, 128, 96};
-static const int l2Out[L2N] = {2, 10, 8, 10};
+static const int l2Out[L2N] = {3, 15, 12, 15};
 static inline int layer2(int d) {
     int v = 0;
     for (int j = 0; j < L2N; j++) { int h = d - l2Bias[j]; h = h < 0 ? 0 : (h > l2Cap[j] ? l2Cap[j] : h); v += h * l2Out[j]; }
@@ -246,8 +246,8 @@ static int psqMg[12][64], psqEg[12][64];
 static const int phaseW[6] = {0, 1, 1, 2, 4, 0};
 
 // direct linear term: piece values (middlegame head, endgame head)
-static const int valMg[6] = {82, 325, 335, 470, 980, 0};
-static const int valEg[6] = {100, 295, 310, 520, 950, 0};
+static const int valMg[6] = {82, 405, 422, 600, 1230, 0};
+static const int valEg[6] = {100, 368, 388, 645, 1180, 0};
 
 // piece-square tables, written from White's view with rank 8 on the first row
 static const int pstPawnMg[64] = {
@@ -373,13 +373,13 @@ static void build_units(int color) {
             int t = r * 8 + f, n;
             if (d < 4) {  // orthogonal: rook full weight, queen half
                 bool vertical = d < 2;
-                n = b.unit_at(lb[dirLine[d]], vertical ? r : f, 0, vertical ? 6 : 3, vertical ? 7 : 6);
-                b.own(n, ROOK, s, ONE); b.own(n, QUEEN, s, ONE / 2);
+                n = b.unit_at(lb[dirLine[d]], vertical ? r : f, -6, vertical ? 24 : 12, vertical ? 28 : 24);
+                b.own(n, ROOK, s, ONE); b.own(n, QUEEN, s, 7); b.opp(n, QUEEN, t, 6);
             } else {      // diagonal: bishop full weight, queen three eighths
-                n = b.unit_at(lb[dirLine[d]], f, 0, r >= 4 ? 7 : 6, 7);
-                b.own(n, BISHOP, s, ONE); b.own(n, QUEEN, s, 3);
-                if (on_board(r + 1, f - 1)) b.opp(n, PAWN, t + 7, -ONE);  // target guarded by a hostile pawn
-                if (on_board(r + 1, f + 1)) b.opp(n, PAWN, t + 9, -ONE);
+                n = b.unit_at(lb[dirLine[d]], f, -6, r >= 4 ? 28 : 24, 28);
+                b.own(n, BISHOP, s, ONE); b.own(n, QUEEN, s, 7); b.opp(n, ROOK, t, 6); b.opp(n, QUEEN, t, 6);
+                if (on_board(r + 1, f - 1)) b.opp(n, PAWN, t + 7, -2);  // target guarded by a hostile pawn
+                if (on_board(r + 1, f + 1)) b.opp(n, PAWN, t + 9, -2);
             }
             b.own(n, PAWN, t, -ONE);  // target holds an own pawn
             for (int u : between) b.occ(n, u, -ONE);
@@ -394,10 +394,10 @@ static void build_units(int color) {
         int r = rank_of(s) + d[0], f = file_of(s) + d[1];
         if (!on_board(r, f)) continue;
         int t = r * 8 + f;
-        int n = b.unit(0, 6, 6);
-        b.own(n, KNIGHT, s, ONE); b.own(n, PAWN, t, -ONE);
-        if (on_board(r + 1, f - 1)) b.opp(n, PAWN, t + 7, -ONE);
-        if (on_board(r + 1, f + 1)) b.opp(n, PAWN, t + 9, -ONE);
+        int n = b.unit(-6, 24, 24);
+        b.own(n, KNIGHT, s, ONE); b.own(n, PAWN, t, -ONE); b.opp(n, ROOK, t, 6); b.opp(n, QUEEN, t, 6);
+        if (on_board(r + 1, f - 1)) b.opp(n, PAWN, t + 7, -2);
+        if (on_board(r + 1, f + 1)) b.opp(n, PAWN, t + 9, -2);
     } }
     // --- pawn structure units
     static const int passMg[8] = {0, 0, 5, 15, 35, 65, 100, 0};
@@ -470,6 +470,17 @@ static void build_units(int color) {
             n = b.unit(-ONE, 28, 20);
             b.own(n, PAWN, s, ONE);
             for (int pt = KNIGHT; pt <= QUEEN; pt++) b.opp(n, pt, t, ONE);
+        }
+    }
+    // --- own pawns on squares of the colour of an own bishop
+    for (int col = 0; col < 2; col++) {
+        b.fresh();
+        for (int p = 8; p < 56; p++) {
+            if (((rank_of(p) + file_of(p)) & 1) != col) continue;
+            bool centre = file_of(p) >= 2 && file_of(p) <= 5;
+            int n = b.unit(-ONE, centre ? -4 : -3, centre ? -7 : -6);
+            b.own(n, PAWN, p, ONE);
+            for (int s = 0; s < 64; s++) if (((rank_of(s) + file_of(s)) & 1) == col) b.own(n, BISHOP, s, ONE);
         }
     }
     // --- bishop pair
@@ -1452,7 +1463,6 @@ int Worker::search(int alpha, int beta, int depth, Stack* ss, bool cutNode) {
         ss->move = m; ss->pc = pc; ss->cont = contHist[pc][to];
         pos.make(m);
         const bool givesCheck = pos.checkers != 0;
-        if (ext == 0 && givesCheck && ply < 2 * rootDepth) ext = 1;
         int newDepth = depth - 1 + ext;
         int v;
         if (depth >= 3 && moveCount > 1 + 2 * root) {
@@ -1693,7 +1703,7 @@ int main() {
             else if (t >= 0) {
                 limits.useTime = true;
                 int64_t avail = std::max<int64_t>(1, t - 40);
-                double soft = mtg > 0 ? (double)avail / std::min(mtg + 1, 30) + inc * 0.7 : (double)avail / 24.0 + inc * 0.75;
+                double soft = mtg > 0 ? (double)avail / std::min(mtg + 1, 30) + inc * 0.7 : (double)avail / 18.0 + inc * 0.75;
                 double hard = std::min((double)avail * 0.22, soft * 3.5);
                 if (mtg == 1) hard = std::min(hard, (double)avail * 0.5);
                 limits.softMs = std::max<int64_t>(1, std::min<int64_t>((int64_t)soft, avail / 3));

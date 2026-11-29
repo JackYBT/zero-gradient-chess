@@ -6,6 +6,6 @@ four clipped-linear units, one group per king) and two linear heads (middlegame,
 direct linear piece-square term, blended by a material gate. Every weight is typed by hand or
 comes from a formula I chose. Nothing is trained, fitted or tuned automatically.
 
-Round 1005: larger reach-unit output weights, pawn king-attack units, input switches carried out
-lazily, search-side correction history. Self-test at 8 threads: +49 =40 -11 against round 1001,
-+27 =60 -13 against round 1004.
+Round 1007: reach units now also see a rook or queen standing on the square they reach (a threat
+shows as a larger activation), units for own pawns on the colour of an own bishop, and larger piece
+values in the direct linear term. Self-test at 8 threads: +70 =178 -52 against round 1005.

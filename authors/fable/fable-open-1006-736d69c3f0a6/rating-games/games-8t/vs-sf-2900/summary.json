@@ -1,0 +1,43 @@
+{
+  "config": {
+    "weights_path": "",
+    "arm": "B",
+    "opponent": "sf:2900",
+    "openings": "books/dev.epd",
+    "pairs": 100,
+    "out_dir": "<session>/open-work/fable-open-1006-736d69c3f0a6/games-8t/vs-sf-2900",
+    "workers": 1,
+    "depth": 2,
+    "opponent_nodes": 10000,
+    "max_plies": 400,
+    "first_pair": 10,
+    "event": "hwchess-adaptive",
+    "player": "open:<session>/open-work/fable-open-1006-736d69c3f0a6/src",
+    "clock_seconds": 10.0,
+    "increment_seconds": 0.1,
+    "threads": 8,
+    "backend": "modal"
+  },
+  "summary": {
+    "wins": 63,
+    "draws": 71,
+    "losses": 66,
+    "score": 0.4925,
+    "pairs": 100,
+    "elo_diff": -5.211924700647974,
+    "elo_ci95": [
+      -39.41230428450572,
+      28.887431431093923
+    ],
+    "anchor_elo": 2900.0,
+    "player_id": "open:fable-open-1006-736d69c3f0a6:src@10+0.1x8t",
+    "opponent_id": "sf:2900@10+0.1x8t",
+    "opponent_failures": 0,
+    "games_per_hour_per_worker": 1596.2,
+    "wall_seconds": 112.8,
+    "pgn_path": "<session>/open-work/fable-open-1006-736d69c3f0a6/games-8t/vs-sf-2900/games.pgn",
+    "games_path": "<session>/open-work/fable-open-1006-736d69c3f0a6/games-8t/vs-sf-2900/games.jsonl",
+    "player_failures": 0,
+    "player_depth": 19.75
+  }
+}

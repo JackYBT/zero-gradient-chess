@@ -152,6 +152,15 @@ def _remote_spec(spec: str, job_root: str, files: dict[str, bytes], bundles: dic
         name = os.path.basename(rest.rstrip("/"))
         bundles[name] = _tar_directory(rest)
         return f"open:{job_root}/{name}"
+    if kind == "openstatic":
+        name = os.path.basename(rest.rstrip("/"))
+        bundles[name] = _tar_directory(rest)
+        return f"openstatic:{job_root}/{name}"
+    if kind == "opendepth":
+        depth, _, directory = rest.partition(":")
+        name = os.path.basename(directory.rstrip("/"))
+        bundles[name] = _tar_directory(directory)
+        return f"opendepth:{depth}:{job_root}/{name}"
     if kind == "mix":
         fraction, _, inner = rest.partition(":")
         return f"mix:{fraction}:{_remote_spec(inner, job_root, files, bundles)}"

@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import dataclasses
 import json
+import shlex
 import multiprocessing
 import multiprocessing.util
 import os
@@ -105,10 +106,10 @@ class EnginePlayer:
 
     def __init__(
         self, command: str | list[str], options: dict[str, object], nodes: int | None, name: str,
-        cwd: str | None = None,
+        cwd: str | None = None, depth: int | None = None,
     ) -> None:
         self._command, self._options, self._cwd = command, options, cwd
-        self._nodes = nodes
+        self._nodes, self._depth = nodes, depth
         self._game_token = object()
         self.name = name
         self.depths: list[int] = []
@@ -141,7 +142,9 @@ class EnginePlayer:
         if self._engine is None:
             self._start()
         timeout = None
-        if self._nodes is not None or limit is None:
+        if self._depth is not None:  # a fixed search depth (the no-search measurements), whatever the clock
+            limit, timeout = chess.engine.Limit(depth=self._depth), HANG_GRACE_SECONDS * 10
+        elif self._nodes is not None or limit is None:
             limit = chess.engine.Limit(nodes=self._nodes)
         else:
             own_clock = limit.white_clock if board.turn == chess.WHITE else limit.black_clock
@@ -180,10 +183,26 @@ class EnginePlayer:
             self._engine = None
 
 
+def _argument_list(value, directory: str):
+    """An argument list from a manifest command: a string, or a one-element list holding a whole command line, is
+    split with shlex (never run through a shell); a proper list, or a single existing file path, is kept as it is."""
+    if isinstance(value, list) and len(value) == 1 and isinstance(value[0], str):
+        if any(c.isspace() for c in value[0]) and not os.path.exists(os.path.join(directory, value[0])):
+            return shlex.split(value[0])
+        return value
+    if isinstance(value, str):
+        return [value] if os.path.exists(os.path.join(directory, value)) else shlex.split(value)
+    return value
+
+
 def load_open_manifest(directory: str) -> dict:
     """The validated engine.json of an OPEN-track submission."""
     with open(os.path.join(directory, OPEN_MANIFEST), encoding="utf-8") as handle:
         manifest = json.load(handle)
+    for key in ("command", "build"):  # a whole command line given as one string is split the same way for everyone
+        manifest[key] = _argument_list(manifest[key], directory) if key in manifest else None
+        if manifest[key] is None:
+            del manifest[key]
     command = manifest.get("command")
     if not isinstance(manifest.get("name"), str) or not manifest["name"]:
         raise ValueError(f"{OPEN_MANIFEST}: name must be a non-empty string")
@@ -241,6 +260,13 @@ def player_id(spec: str, config: MatchConfig) -> str:
     if kind == "open":
         directory = rest.rstrip("/")
         return f"open:{load_open_manifest(directory)['name']}:{os.path.basename(directory)}@{_clock_label(config)}"
+    if kind == "openstatic":  # "openstatic:<directory>": one ply on the engine's own static eval, no search
+        directory = rest.rstrip("/")
+        return f"open:{load_open_manifest(directory)['name']}:{os.path.basename(directory)}@static"
+    if kind == "opendepth":  # "opendepth:<depth>:<directory>": an OPEN engine searching to a fixed depth, one thread
+        depth, _, directory = rest.partition(":")
+        directory = directory.rstrip("/")
+        return f"open:{load_open_manifest(directory)['name']}:{os.path.basename(directory)}@d{int(depth)}"
     return spec
 
 
@@ -299,6 +325,21 @@ def make_player(spec: str, config: MatchConfig) -> Player:
         if command[0] in ("python", "python3"):  # Python engines run in the harness interpreter
             command[0] = sys.executable
         return EnginePlayer(command, options, None, name, cwd=directory)
+    if kind == "openstatic":
+        from hwchess.static_player import StaticEvalPlayer
+
+        directory = os.path.abspath(rest)
+        command = list(load_open_manifest(directory)["command"])
+        if command[0] in ("python", "python3"):
+            command[0] = sys.executable
+        return StaticEvalPlayer(command, name, cwd=directory)
+    if kind == "opendepth":
+        depth, _, directory = rest.partition(":")
+        directory = os.path.abspath(directory)
+        command = list(load_open_manifest(directory)["command"])
+        if command[0] in ("python", "python3"):
+            command[0] = sys.executable
+        return EnginePlayer(command, {}, None, name, cwd=directory, depth=int(depth))
     if kind == "maia":  # "maia:<level>": lc0 with the public Maia weights, one node per move, via a `maia-<level>` command
         if not rest.isdigit():
             raise ValueError(f"a Maia player is maia:<level>, got {spec!r}")
