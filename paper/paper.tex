@@ -41,7 +41,7 @@ that swapping the weights changes the evaluation. By 07:20 PT on 29~Nov, about 3
 On our quick development scale (8 CPUs, 10+0.1, 200 games against a Stockfish ladder) the best audited
 PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and Astra 2,697
 [2,604, 2,793]. These are development numbers. The final 400-game held-out results are
-\TBD{final-400 summary}. All four audited entries that completed a match against their own model's
+Neon 2,962 [2,936, 2,990], Fable 2,882 [2,855, 2,908] and Astra 2,608 [2,577, 2,641], on the same Stockfish-ladder scale. All four audited entries that completed a match against their own model's
 raw play won 20 games to 0. In a fixed depth-2 harness, the first tool-only 13k-weight hand-set nets
 had higher point estimates than gradient-trained nets of the same shape on a Lichess-anchored scale,
 though only one interval clears them. Fable's strongest engines, which
@@ -320,9 +320,9 @@ held-out evaluation.}\label{tab:best}
 \toprule
 Model & Params & Dev Elo [95\% CI] & Games & Final 400 \\
 \midrule
-Neon  & 2,876,052 & 3,006 [2,953, 3,061] & 200 & \TBD{neon} \\
-Fable &   176,305 & 2,895 [2,862, 2,928] & 200 & \TBD{fable} \\
-Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & \TBD{astra} \\
+Neon  & 2,876,052 & 3,006 [2,953, 3,061] & 200 & 2,962 [2,936, 2,990] \\
+Fable &   176,305 & 2,895 [2,862, 2,928] & 200 & 2,882 [2,855, 2,908] \\
+Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & 2,608 [2,577, 2,641] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -335,8 +335,8 @@ Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & \TBD{astra} \\
 \caption{Quick 8-CPU development scale (Stockfish ladder). Top: every audited PURE NET development
 rating over time; dots are entries, faint bars are 95\% intervals and the step line is the running
 best (Fable 8 entries, Neon 29, Astra 81; the target was 3,500). Bottom: each model's best entry with
-its 95\% interval and game count; grey dots are its other qualifying entries. At launch the bottom
-panel is redrawn from the final 400-game held-out evaluation.}\label{fig:time}
+its 95\% interval and game count; grey dots are its other qualifying entries. Bottom: the 400-game
+held-out final evaluation (coloured) over the development ratings (grey).}\label{fig:time}
 \end{figure*}
 
 \paragraph{Progress over time.} Figure~\ref{fig:time} shows each model's audited PURE NET entries
@@ -348,9 +348,14 @@ often but plateaued: its 81 rated qualifying entries span 2,256 to 2,697. No ent
 \paragraph{Held-out confirmations.} Before evaluation was deferred, some earlier best entries were
 confirmed over 400 games from the held-out book at 8 CPUs, on the same Stockfish-ladder scale.
 Results: Fable round 5, 2,811 [2,781, 2,841]; Fable 1001, 2,797 [2,767, 2,826]; Neon round 4, 2,784
-[2,756, 2,813]; Neon 13, 2,779 [2,748, 2,811]; Astra round 8, 2,593 [2,562, 2,624]. None of the current
-best entries has a held-out confirmation yet. The final evaluation is \TBD{final-400 protocol and
-date}.
+[2,756, 2,813]; Neon 13, 2,779 [2,748, 2,811]; Astra round 8, 2,593 [2,562, 2,624]. The final evaluation of
+the three final entries ran on 29~Nov from 07:16 PT: 400 games each (200 held-out openings, both
+colours, from the reserved final book) at 8 CPUs, 10+0.1, on the same Stockfish-ladder scale, with no
+player failures. Neon round 29 scored 2,962 [2,936, 2,990] (W-D-L 96-164-140 against the Stockfish 3000
+rung), Fable round 1006 2,882 [2,855, 2,908] (120-139-141 against Stockfish 2900) and Astra round 25
+2,608 [2,577, 2,641] (117-63-220 against Stockfish 2700). These are the report's headline numbers.
+Each is below its development rating (3,006, 2,895 and 2,697), as expected when the best of many noisy
+ratings is chosen; Astra's 100-game development rating fell the most.
 
 \paragraph{Lichess-anchored.} The last Lichess-anchored refit before evaluation was deferred (22:14 PT
 on 28~Nov, 400 games per entry, 150 bootstrap resamples) placed the PURE NET bests of that time at:
@@ -522,6 +527,7 @@ Astra authoring and raw play (Codex subscription) & no metered spend \\
 Neon authoring (subscription, then provider AI credits from 23:57 PT on 28~Nov; usage not exposed in USD) & unknown \\
 Cloud CPU, billed by the provider to 02:00 PT & 229.74 \\
 Cloud CPU, harness ledger upper bound to 04:52 PT & $\le$1,482.86 \\
+Cloud CPU, final 400-game evaluation of the three entries (settled) & 34.16 \\
 \midrule
 Final total including the held-out evaluation & \TBD{final cost} \\
 \bottomrule

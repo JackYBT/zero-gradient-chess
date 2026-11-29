@@ -149,12 +149,13 @@ def best_with_ci(dev: list[Rating], final: list[Rating] | None, out: str) -> Non
             axis.hlines(row, top.low, top.high, color=colour, linewidth=2.0, zorder=3)
             axis.scatter([top.elo], [row], s=42, color=colour, edgecolors="white", linewidths=1.0, zorder=4)
             axis.annotate(f"{top.elo:,.0f}  [{top.low:,.0f}, {top.high:,.0f}]  n={top.games}",
-                          (top.high, row), xytext=(4, -2.5), textcoords="offset points", fontsize=6.5, color=INK)
+                          (max([top.high] + [r.elo for r in own]), row), xytext=(5, -2.5),
+                          textcoords="offset points", fontsize=6.5, color=INK)
         labels.append(name)
     axis.set_yticks(range(len(labels)), labels, fontsize=7.5, color=INK)
     axis.set_ylim(-0.6, len(labels) - 0.4)
     left = min(r.elo for r in points) - 60
-    right = max(r.high for r in headline) + 330
+    right = max([r.high for r in headline] + [r.elo for r in points]) + 330
     axis.set_xlim(left, right)
     what = "400-game held-out" if final is not None else "development"
     axis.set_xlabel(f"Elo, Stockfish ladder (8 CPUs), {what}", fontsize=7, color=MUTED)

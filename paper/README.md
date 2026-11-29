@@ -40,16 +40,17 @@ the new data: the best entries, the entry counts in the Figure 2 caption, and th
 
 ## Placeholders to fill at launch
 
+The final 400-game results were filled at 07:24 PT on 29 Nov 2026 (build with
+`FINAL_SINCE="2026-11-29 07:16:00"`).
+
 Each placeholder is a `\TBD{...}` in `paper.tex`. It renders as bold `[TBD: ...]` in both outputs.
 
 | Placeholder | Where | What to put |
 |---|---|---|
-| `\TBD{final-400 summary}` | Abstract | Final 400-game held-out Elo [95% CI] per model, with scale label |
-| `\TBD{neon}`, `\TBD{fable}`, `\TBD{astra}` | Table 1, "Final 400" column | Final 400-game held-out Elo [CI] of each final entry |
-| `\TBD{final-400 protocol and date}` | §6, held-out confirmations | Date, openings set, CPUs and opponent ladder of the final evaluation |
 | `\TBD{final Lichess-anchored ratings}` | §6, Lichess-anchored | Final Maia-anchored refit of the final entries, if run |
 | `\TBD{final head-to-head, if run}` | §7, raw play | Final entries vs their own model's raw play, or delete the sentence |
 | `\TBD{final cost}` | Table 4 | Final total spend including the held-out evaluation (provider-billed where available) |
+| `\TBD{Fable 1006 regeneration}`, `\TBD{Fable 1006 fingerprint}`, `\TBD{Fable 1006 history}` | §3(a), (b), (d) | Fable round-1006 provenance numbers once `provenance/` is updated; then drop the "round 1005" labels |
 | `\TBD{repository URL}` | Availability | Public repository URL |
 | `\TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}` | §12, disclosed nudge | Astra and Fable entries after the nudge and their parameter counts |
 | `\TBD{Lichess bot URL}` | Availability | Lichess bot profile URL |
