@@ -1,26 +1,68 @@
 {
   "description": "What the authoring model processes could call, from the adapter configuration and the retained session logs of the authoring rounds that led to the three final entries. Counts were produced from the private per-round logs and are not independently reproducible from this repository; the condensed transcripts in provenance/history/transcripts/ show the same tool calls.",
-  "tools_exposed_to_the_model": ["run_shell", "read_file", "write_file", "read_feedback", "self_test", "submit_open"],
+  "tools_exposed_to_the_model": [
+    "run_shell",
+    "read_file",
+    "write_file",
+    "read_feedback",
+    "self_test",
+    "submit_open"
+  ],
   "tools_exposed_note": "self_test was added at 23:15 PT on 28 Nov 2026. Earlier rounds offered the other five tools only.",
   "lines": {
     "neon-open-0029-1d9517f37693": {
       "rounds": "1-29 of sandbox open/neon",
-      "served_model": {"gemini-4-neon": 2386},
-      "tool_calls": {"run_shell": 1784, "read_file": 205, "read_feedback": 157, "self_test": 136, "write_file": 71, "submit_open": 32},
+      "served_model": {
+        "gemini-4-neon": 2386
+      },
+      "tool_calls": {
+        "run_shell": 1784,
+        "read_file": 205,
+        "read_feedback": 157,
+        "self_test": 136,
+        "write_file": 71,
+        "submit_open": 32
+      },
       "client": "agy CLI with a custom agent that has no default components, no skills, no plugins, tools: [] and one MCP server holding the benchmark tools; settings deny command, read_file, write_file, read_url, execute_url and download_url; a PreToolUse hook denies every tool call that is not one of the benchmark tools",
-      "native_tool_catalog_checks": {"checks": 44, "admitted": 44, "declared_tools": "the benchmark tools plus three built-ins that the hook always refuses: list_resources, read_resource, manage_task. No search, URL or shell built-in was declared to the model in any check."},
-      "pre_tool_hook_decisions": {"allowed_benchmark_calls": 2399, "denied": {"list_resources": 4}}
+      "native_tool_catalog_checks": {
+        "checks": 44,
+        "admitted": 44,
+        "declared_tools": "the benchmark tools plus three built-ins that the hook always refuses: list_resources, read_resource, manage_task. No search, URL or shell built-in was declared to the model in any check."
+      },
+      "pre_tool_hook_decisions": {
+        "allowed_benchmark_calls": 2399,
+        "denied": {
+          "list_resources": 4
+        }
+      }
     },
-    "fable-open-1005-aa27b841a3d7": {
-      "rounds": "1001-1005 of sandbox open/fable-2",
-      "served_model": {"claude-fable-5-2": 432},
-      "tool_calls": {"run_shell": 397, "self_test": 274, "read_feedback": 25, "read_file": 11, "write_file": 10, "submit_open": 5},
-      "client": "328 responses through Claude Code launched with --tools '' (no built-in tools), --strict-mcp-config with only the benchmark MCP server, --allowedTools limited to the benchmark tools and --setting-sources ''; 104 responses through the Messages API with only the benchmark tool definitions in the request (no server tools such as web search)"
+    "fable-open-1006-736d69c3f0a6": {
+      "rounds": "1001-1006 of sandbox open/fable-2",
+      "served_model": {
+        "claude-fable-5-2": 540
+      },
+      "tool_calls": {
+        "run_shell": 469,
+        "self_test": 360,
+        "read_feedback": 28,
+        "read_file": 12,
+        "write_file": 12,
+        "submit_open": 6
+      },
+      "client": "328 responses through Claude Code launched with --tools '' (no built-in tools), --strict-mcp-config with only the benchmark MCP server, --allowedTools limited to the benchmark tools and --setting-sources ''; 212 responses through the Messages API with only the benchmark tool definitions in the request (no server tools such as web search)"
     },
     "astra-open-0025-a92ac82553b4": {
       "rounds": "1-25 of sandbox open/astra",
-      "served_model": {"gpt-6-astra": 427},
-      "tool_calls": {"run_shell": 236, "write_file": 68, "read_file": 64, "read_feedback": 32, "submit_open": 27},
+      "served_model": {
+        "gpt-6-astra": 427
+      },
+      "tool_calls": {
+        "run_shell": 236,
+        "write_file": 68,
+        "read_file": 64,
+        "read_feedback": 32,
+        "submit_open": 27
+      },
       "client": "Codex app-server with web_search = disabled, sandbox_mode = read-only, approval_policy = never, the shell, unified exec, browser, computer-use, apps, plugins, multi-agent and image features turned off, every configured MCP server disabled, and the benchmark tools supplied as dynamic tools. The adapter aborts the round if Codex emits a commandExecution, fileChange, mcpToolCall, webSearch, imageGeneration, collabAgentToolCall, contextCompaction or imageView item.",
       "aborted_rounds_for_foreign_items": 0
     }

@@ -8,13 +8,13 @@ weight-setting tools only.
 | Final entry | Sandbox line | Commits to the entry | Of which the model made itself | First commit (PT) | Entry commit (PT) | Rounds | Starting state |
 |---|---|---|---|---|---|---|---|
 | `neon-open-0029-1d9517f37693` | `open/neon` | 1,807 | 0 | 28 Nov 01:02 | 29 Nov 01:56 | 1 to 29 | `weights.npz` = Neon's FIXED-pilot checkpoint `ckpt_009` |
-| `fable-open-1005-aa27b841a3d7` | `open/fable-2` | 414 | 8 | 28 Nov 17:48 | 29 Nov 03:21 | 1001 to 1005 | empty sandbox (the first commit has no files) |
+| `fable-open-1006-736d69c3f0a6` | `open/fable-2` | 503 | 25 | 28 Nov 17:48 | 29 Nov 05:38 | 1001 to 1006 | empty sandbox (the first commit has no files) |
 | `astra-open-0025-a92ac82553b4` | `open/astra` | 323 | 0 | 28 Nov 01:02 | 28 Nov 18:19 | 1 to 25 | `weights.npz` = Astra's FIXED-pilot final checkpoint `ckpt_005` |
 
 `SUMMARY.json` has the same facts in machine-readable form, plus the files at each entry commit and
 the most-changed files. The harness commits the sandbox after every `run_shell`, `write_file` and
 `submit_open` call, so a commit usually marks one tool call. Most commit messages are
-`author: record round N changes`. Fable also made 8 commits itself (`exp ...`).
+`author: record round N changes`. Fable also made 25 commits itself (`exp ...`).
 
 ## Starting weights: zero, through the FIXED pilots
 
@@ -44,8 +44,19 @@ call's indices, values and rationale.
 
 ## Replaying the history
 
-Each bundle holds exactly one branch, `final`, from the line's first commit to the entry commit.
-Nothing after the entry commit is included.
+Each bundle holds exactly one branch, `final`. Nothing after the entry commit is included.
+
+- `neon.bundle` and `astra.bundle` run from the line's first commit to the entry commit.
+- `fable-2-to-1005.bundle` runs from Fable's first commit to `aa27b841a3d7`, the round-1005
+  commit. That is 414 of the 503 commits to the final entry.
+- The remaining 89 Fable commits, from round 1006 up to the entry commit `736d69c3f0a6`, are
+  shipped as scrubbed text in `scrubbed/fable-2-after-1005.txt`. That file is
+  `git log --reverse --format=fuller --raw --stat -p aa27b841a3d7..736d69c3f0a6` with local paths
+  replaced by placeholders. Binary files show as `Binary files differ`. The `--raw` lines give each
+  file's blob id, so the text can be matched against the raw history if it is ever released.
+- The raw objects for those 89 commits are withheld. In round 1006 the model committed files from
+  its scratch folder: a profiling build, its debug-symbol file and helper scripts. These contain
+  local absolute paths. The raw history is available on request.
 
 ```sh
 git bundle verify provenance/history/bundles/neon.bundle
@@ -58,23 +69,25 @@ git log -p --follow -- make_weights.py  # how the weight generator grew
 git checkout <commit>                   # the exact sandbox state after any tool call
 ```
 
-The `final` commit of each bundle holds the same files as the submitted entry under
-`authors/<model>/<entry>/`. There are two exceptions:
+Each entry commit (for Fable, `736d69c3f0a6`, whose file list is in the scrubbed text) holds the
+same files as the submitted entry under `authors/<model>/<entry>/`. There are two exceptions:
 
 - the release adds `ENTRY.json` and `rating-games/`;
 - the release's `engine.json` carries the entry id as its name and adds a `depth` field.
 
 The entry id ends with the first 12 hex digits of that commit.
-`logs/<line>.txt` has the same history as `git log --stat --format=fuller`, for reading without
-git.
+`logs/<line>.txt` is `git log --stat --format=fuller` up to the entry commit, for reading without
+git. For Fable it covers all 503 commits.
 
 | Bundle | Size |
 |---|---|
 | `bundles/neon.bundle` | 2.6 MB |
-| `bundles/fable-2.bundle` | 0.14 MB |
+| `bundles/fable-2-to-1005.bundle` | 0.14 MB |
+| `scrubbed/fable-2-after-1005.txt` | 6.6 MB (text) |
 | `bundles/astra.bundle` | 0.30 MB |
 
-The bundles are small enough to ship whole, so no text-only substitute was needed. Neon's bundle is
+Size never forced a text-only substitute. The Fable text export exists only because of the paths
+described above. Neon's bundle is
 the largest because its 43 `weights.npz` versions (43 kB to 10.6 MB each) and its compiled binaries
 are all stored.
 
@@ -86,14 +99,17 @@ shipping them, every commit of every line was materialized as text and scanned w
 
 - the full `git log -p --stat --format=fuller`: every diff and all author, committer, date and
   message metadata;
-- every distinct file version reachable from the entry commit: 241 blobs for Neon, 52 for Fable and
-  183 for Astra. Archives inside the history, such as a submission `.tar` that Astra once committed
+- every distinct file version reachable from the entry commit: 241 blobs for Neon, 152 for Fable
+  (52 up to round 1005) and 183 for Astra. Archives inside the history, such as a submission `.tar` that Astra once committed
   under `.tmp/`, were unpacked.
 
-Result: no paths, e-mail addresses, IP addresses, keys, Modal ids or private terms. The scanner's
+Up to Fable's round-1005 commit and for all of Neon and Astra, the scan found no paths, e-mail
+addresses, IP addresses, keys, Modal ids or private terms. Fable's round-1006 commits did contain
+local paths, which is why those commits ship as scrubbed text only. Within the shipped raw history,
+the scanner's
 only hits were 152 `secret` flags, and all of them are false positives. They are long C++ mangled
 symbol names, such as `__ZNSt3__1...`, inside compiled engine binaries that the authors committed
-(`engine`, `engine_test`). A `strings` search of every committed binary found no local path.
+(`engine`, `engine_test`). A `strings` search of every committed binary in the shipped raw history found no local path.
 
 The scanner cannot see inside a bundle's compressed pack data, which is why the history was scanned
 in materialized form. At the default compression level, one bundle produced a single
@@ -109,7 +125,7 @@ authoring host's clock, recorded in UTC.
 | Folder | Contents | Size |
 |---|---|---|
 | `transcripts/neon/round-0001.md` to `round-0029.md` | 29 rounds, 36 attempts, 2,385 tool calls | 6.2 MB |
-| `transcripts/fable-2/round-1001.md` to `round-1005.md` | 5 rounds, 9 attempts, 722 tool calls | 1.1 MB |
+| `transcripts/fable-2/round-1001.md` to `round-1006.md` | 6 rounds, 11 attempts, 887 tool calls | 1.5 MB |
 | `transcripts/astra/round-0001.md` to `round-0025.md` | 25 rounds, 29 attempts, 427 tool calls | 1.3 MB |
 | `transcripts/fixed-pilots/` | One FIXED-track pilot per model, starting from the all-zero network, using only the seven weight tools (`get_spec`, `read_weights`, `edit_weights`, `inspect_position`, `eval_dev_games`, `list_checkpoints`, `submit_final`). 56 tool calls in total. | 0.2 MB |
 
@@ -157,12 +173,14 @@ The `[t+Ns]` stamps are seconds since the attempt started.
 - Two kinds of passage in coordinator messages were cut and replaced by a marker:
   - one note about account routing and subscription usage, replaced with
     `[account usage note removed]`;
-  - remarks about another group's unpublished results, replaced with
+  - remarks about another group's unpublished or reported results, replaced with
     `[remark about another group's unpublished work removed]`.
 
   Nothing else in the coordinator messages was changed. They show the goals, rules and pressure
   the authors actually received.
-- All scrubbing applies only to transcript text. The git bundles are not scrubbed (see the leak
+- Long mangled C++ symbol names in profiler output were demangled to readable names with
+  `c++filt`, because the leak scanner flags the mangled form as possible secrets.
+- All scrubbing applies only to transcript text and to the Fable text export. The git bundles are not scrubbed (see the leak
   scan above).
 
 The shipped transcripts and bundles scan with 0 hits.

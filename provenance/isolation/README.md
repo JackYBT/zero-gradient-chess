@@ -160,7 +160,7 @@ the sandbox. Each vendor CLI has its own mechanism.
     `webSearch` or other foreign item. No round of the final Astra line was aborted this way.
   - Across all six OPEN lines, the only such abort was one `contextCompaction` item.
 - In every response of the rounds that led to the three final entries, the serving model was the
-  named model: Neon 2,386 of 2,386, Fable 432 of 432 and Astra 427 of 427.
+  named model: Neon 2,386 of 2,386, Fable 540 of 540 and Astra 427 of 427.
 
 ## What isolation does not cover
 

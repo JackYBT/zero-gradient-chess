@@ -46,22 +46,22 @@
       "neon <author@invalid>"
     ]
   },
-  "fable-open-1005-aa27b841a3d7": {
+  "fable-open-1006-736d69c3f0a6": {
     "line": "open/fable-2",
-    "bundle": "bundles/fable-2.bundle",
-    "final_commit": "aa27b841a3d713230e544a9bb988dfd8cfa0d5c8",
-    "commits": 414,
-    "commits_recorded_by_the_tool_snapshot": 406,
-    "commits_made_by_the_model_itself": 8,
+    "bundle": "bundles/fable-2-to-1005.bundle (raw, first commit to aa27b841a3d7, the round-1005 entry) + scrubbed/fable-2-after-1005.txt (scrubbed text of the 89 later commits up to the entry)",
+    "final_commit": "736d69c3f0a6bd7433f82e141fdcffec7785031a",
+    "commits": 503,
+    "commits_recorded_by_the_tool_snapshot": 478,
+    "commits_made_by_the_model_itself": 25,
     "first_commit": {
       "sha": "9576f7522faedf01b2bbcbe29c9aa995b7cbba62",
       "date_utc": "2026-11-29T01:48:32Z",
       "files": []
     },
-    "final_commit_date_utc": "2026-11-29T11:21:34Z",
+    "final_commit_date_utc": "2026-11-29T13:38:42Z",
     "authoring_rounds": [
       1001,
-      1005
+      1006
     ],
     "files_at_final_commit": [
       ".gitignore",
@@ -71,17 +71,20 @@
       "engine.json"
     ],
     "most_changed_files": {
-      "engine.cpp": 42,
-      "STRATEGY.md": 5,
+      "engine.cpp": 63,
+      "STRATEGY.md": 6,
+      "engine.json": 4,
       "engine": 4,
-      "engine.json": 3,
-      ".gitignore": 1,
-      "build.sh": 1
+      ".gitignore": 3,
+      ".tmp/B1.cpp": 2,
+      ".tmp/B2.cpp": 2,
+      ".tmp/B2T.cpp": 2
     },
     "starting_weights": "none: the first commit is empty and the line starts from an empty sandbox",
     "commit_identity": [
       "fable <author@invalid>"
-    ]
+    ],
+    "raw_bundle_withheld_reason": "Commits after the round-1005 entry include files the model committed from its scratch folder, among them a profiler debug-symbol file and helper scripts that contain local absolute paths, so the raw objects are not published."
   },
   "astra-open-0025-a92ac82553b4": {
     "line": "open/astra",

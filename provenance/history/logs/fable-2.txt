@@ -1,3 +1,1014 @@
+commit 736d69c3f0a6bd7433f82e141fdcffec7785031a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:38:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:38:42 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 2a5a8dc1eb7c94db73bc96e91f98feae9d047227
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:37:45 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:37:45 2026 +0000
+
+    author: record round 1006 changes
+
+commit f3f9a05999505a313758caf92e39438a45696a0d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:37:45 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:37:45 2026 +0000
+
+    gitignore
+
+ .gitignore | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit d2994d13396b3a39e47d1ed7399c79743c5c3365
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:37:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:37:39 2026 +0000
+
+    round 1007: threats in reach units, bishop-colour pawns, piece values
+
+ .gitignore                                         |    1 +
+ .tmp/B1.cpp                                        | 1767 ------------------
+ .tmp/B2.cpp                                        | 1767 ------------------
+ .tmp/B2T.cpp                                       | 1952 --------------------
+ .tmp/B3.cpp                                        | 1774 ------------------
+ .tmp/abl.py                                        |   16 -
+ .tmp/ablbase.cpp                                   | 1768 ------------------
+ .tmp/an/games.txt                                  |    8 -
+ .tmp/an/traj.py                                    |   19 -
+ .tmp/apply.py                                      |   13 -
+ .tmp/b/e1001                                       |  Bin 130696 -> 0 bytes
+ .tmp/b/e1002                                       |  Bin 147448 -> 0 bytes
+ .tmp/b/e_x86                                       |  Bin 138352 -> 0 bytes
+ .tmp/b2t                                           |  Bin 167632 -> 0 bytes
+ .tmp/base                                          |  Bin 166408 -> 0 bytes
+ .tmp/base.cpp                                      | 1714 -----------------
+ .tmp/base_lazy                                     |  Bin 150024 -> 0 bytes
+ .tmp/base_lazy.cpp                                 | 1757 ------------------
+ .tmp/base_mob15.cpp                                | 1760 ------------------
+ .tmp/bench.sh                                      |    6 -
+ .tmp/c/K.cpp                                       | 1714 -----------------
+ .tmp/c/S.cpp                                       | 1728 -----------------
+ .tmp/c/base.cpp                                    | 1703 -----------------
+ .tmp/c/base2.cpp                                   | 1705 -----------------
+ .tmp/c/engBase                                     |  Bin 166328 -> 0 bytes
+ .tmp/c/engS                                        |  Bin 166408 -> 0 bytes
+ .tmp/c/ev.py                                       |   17 -
+ .tmp/c/in.txt                                      |    4 -
+ .tmp/cnt                                           |  Bin 166448 -> 0 bytes
+ .tmp/cnt.cpp                                       | 1718 -----------------
+ .tmp/corr                                          |  Bin 166456 -> 0 bytes
+ .tmp/corr.cpp                                      | 1741 -----------------
+ .tmp/cur.bak                                       | 1756 ------------------
+ .tmp/cur.cpp                                       | 1767 ------------------
+ .tmp/e_chkext_limited.cpp                          | 1757 ------------------
+ .tmp/e_chkext_none.cpp                             | 1757 ------------------
+ .tmp/e_cont4.cpp                                   | 1757 ------------------
+ .tmp/e_lmr_less.cpp                                | 1757 ------------------
+ .tmp/e_lmr_more.cpp                                | 1757 ------------------
+ .tmp/e_nmp_d3.cpp                                  | 1757 ------------------
+ .tmp/e_rfp85.cpp                                   | 1757 ------------------
+ .tmp/e_tm18.cpp                                    | 1757 ------------------
+ .tmp/engine_r1001.cpp                              | 1478 ---------------
+ .tmp/engine_r1002.cpp                              | 1710 -----------------
+ .tmp/ev.py                                         |   13 -
+ .tmp/exp.sh                                        |   10 -
+ .tmp/exps.txt                                      |   22 -
+ .tmp/f1.txt                                        |    9 -
+ .tmp/fable-open-1001-82160f363580.tar              |  Bin 81920 -> 0 bytes
+ .tmp/fable-open-1002-e1d8e26f9db1.tar              |  Bin 102400 -> 0 bytes
+ .tmp/fable-open-1003-953ab8945fe1.tar              |  Bin 92160 -> 0 bytes
+ .tmp/fable-open-1004-eba193b64179.tar              |  Bin 102400 -> 0 bytes
+ .tmp/fable-open-1005-aa27b841a3d7.tar              |  Bin 102400 -> 0 bytes
+ .tmp/fe.py                                         |   16 -
+ .tmp/go.txt                                        |    2 -
+ .tmp/go1.txt                                       |    4 -
+ .tmp/go2.txt                                       |    2 -
+ .tmp/gp.py                                         |   24 -
+ .tmp/gp2.py                                        |   20 -
+ .tmp/in.txt                                        |    7 -
+ .tmp/in1.txt                                       |   15 -
+ .tmp/in2.txt                                       |    4 -
+ .tmp/k1.py                                         |  128 --
+ .tmp/k2.py                                         |   96 -
+ .tmp/l1.pgn                                        |    4 -
+ .tmp/match.py                                      |   30 -
+ .tmp/mk.sh                                         |   10 -
+ .tmp/mk2.sh                                        |   10 -
+ .tmp/mkb.py                                        |   23 -
+ .tmp/mkb3.py                                       |    6 -
+ .tmp/mkc.py                                        |   14 -
+ .tmp/mkprof.py                                     |   19 -
+ .tmp/mkx.py                                        |   34 -
+ .tmp/new                                           |  Bin 166320 -> 0 bytes
+ .tmp/noflush                                       |  Bin 150024 -> 0 bytes
+ .tmp/noflush.cpp                                   | 1756 ------------------
+ .tmp/old                                           |  Bin 149504 -> 0 bytes
+ .tmp/old.cpp                                       | 1588 ----------------
+ .tmp/out.txt                                       |   62 -
+ .tmp/p1.py                                         |  492 -----
+ .tmp/p1003a.py                                     |  299 ---
+ .tmp/p2.py                                         |   22 -
+ .tmp/p3.py                                         |   23 -
+ .tmp/p4.py                                         |   19 -
+ .tmp/p5.py                                         |   19 -
+ .tmp/p6.py                                         |   25 -
+ .tmp/patch.py                                      |   17 -
+ .tmp/patch2.py                                     |   51 -
+ .tmp/pp.py                                         |   18 -
+ .tmp/prof                                          |  Bin 178952 -> 0 bytes
+ .tmp/prof.cpp                                      | 1768 ------------------
+ .tmp/prof.dSYM/Contents/Info.plist                 |   20 -
+ .tmp/prof.dSYM/Contents/Resources/DWARF/prof       |  Bin 978636 -> 0 bytes
+ .../Resources/Relocations/aarch64/prof.yml         |    5 -
+ .tmp/r1001                                         |  Bin 130696 -> 0 bytes
+ .tmp/r1003.cpp                                     | 1588 ----------------
+ .tmp/r1005.cpp                                     | 1757 ------------------
+ .tmp/rep.py                                        |    7 -
+ .tmp/res.py                                        |    5 -
+ .tmp/scan.py                                       |   25 -
+ .tmp/stat                                          |  Bin 166424 -> 0 bytes
+ .tmp/stat.cpp                                      | 1708 -----------------
+ .tmp/stat.py                                       |   11 -
+ .tmp/stat2                                         |  Bin 150152 -> 0 bytes
+ .tmp/stat2.cpp                                     | 1711 -----------------
+ .tmp/stat2.py                                      |   15 -
+ .tmp/sum.py                                        |    2 -
+ .tmp/t.cpp                                         |    9 -
+ .tmp/t.s                                           |  358 ----
+ .tmp/trap.py                                       |  217 ---
+ .tmp/v1_threat.cpp                                 | 1794 ------------------
+ .tmp/var.py                                        |   34 -
+ .tmp/x.cpp                                         | 1757 ------------------
+ .tmp/xcrun_db                                      |  Bin 815 -> 0 bytes
+ 114 files changed, 1 insertion(+), 63122 deletions(-)
+
+commit b990690252b22042874418ab710f42aa39b827b3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:35:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:35:32 2026 +0000
+
+    author: record round 1006 changes
+
+commit 488078633ad9fda65712b2565ea92c82904f0651
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:35:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:35:32 2026 +0000
+
+    round 1007: threats in reach units, bishop-colour pawns, piece values
+
+ .tmp/B1.cpp                                        | 1767 ++++++++++++++++++
+ .tmp/B2.cpp                                        | 1767 ++++++++++++++++++
+ .tmp/B2T.cpp                                       | 1952 ++++++++++++++++++++
+ .tmp/B3.cpp                                        | 1774 ++++++++++++++++++
+ .tmp/abl.py                                        |   16 +
+ .tmp/ablbase.cpp                                   | 1768 ++++++++++++++++++
+ .tmp/an/games.txt                                  |    8 +
+ .tmp/an/traj.py                                    |   19 +
+ .tmp/apply.py                                      |   13 +
+ .tmp/b/e1001                                       |  Bin 0 -> 130696 bytes
+ .tmp/b/e1002                                       |  Bin 0 -> 147448 bytes
+ .tmp/b/e_x86                                       |  Bin 0 -> 138352 bytes
+ .tmp/b2t                                           |  Bin 0 -> 167632 bytes
+ .tmp/base                                          |  Bin 0 -> 166408 bytes
+ .tmp/base.cpp                                      | 1714 +++++++++++++++++
+ .tmp/base_lazy                                     |  Bin 0 -> 150024 bytes
+ .tmp/base_lazy.cpp                                 | 1757 ++++++++++++++++++
+ .tmp/base_mob15.cpp                                | 1760 ++++++++++++++++++
+ .tmp/bench.sh                                      |    6 +
+ .tmp/c/K.cpp                                       | 1714 +++++++++++++++++
+ .tmp/c/S.cpp                                       | 1728 +++++++++++++++++
+ .tmp/c/base.cpp                                    | 1703 +++++++++++++++++
+ .tmp/c/base2.cpp                                   | 1705 +++++++++++++++++
+ .tmp/c/engBase                                     |  Bin 0 -> 166328 bytes
+ .tmp/c/engS                                        |  Bin 0 -> 166408 bytes
+ .tmp/c/ev.py                                       |   17 +
+ .tmp/c/in.txt                                      |    4 +
+ .tmp/cnt                                           |  Bin 0 -> 166448 bytes
+ .tmp/cnt.cpp                                       | 1718 +++++++++++++++++
+ .tmp/corr                                          |  Bin 0 -> 166456 bytes
+ .tmp/corr.cpp                                      | 1741 +++++++++++++++++
+ .tmp/cur.bak                                       | 1756 ++++++++++++++++++
+ .tmp/cur.cpp                                       | 1767 ++++++++++++++++++
+ .tmp/e_chkext_limited.cpp                          | 1757 ++++++++++++++++++
+ .tmp/e_chkext_none.cpp                             | 1757 ++++++++++++++++++
+ .tmp/e_cont4.cpp                                   | 1757 ++++++++++++++++++
+ .tmp/e_lmr_less.cpp                                | 1757 ++++++++++++++++++
+ .tmp/e_lmr_more.cpp                                | 1757 ++++++++++++++++++
+ .tmp/e_nmp_d3.cpp                                  | 1757 ++++++++++++++++++
+ .tmp/e_rfp85.cpp                                   | 1757 ++++++++++++++++++
+ .tmp/e_tm18.cpp                                    | 1757 ++++++++++++++++++
+ .tmp/engine_r1001.cpp                              | 1478 +++++++++++++++
+ .tmp/engine_r1002.cpp                              | 1710 +++++++++++++++++
+ .tmp/ev.py                                         |   13 +
+ .tmp/exp.sh                                        |   10 +
+ .tmp/exps.txt                                      |   22 +
+ .tmp/f1.txt                                        |    9 +
+ .tmp/fable-open-1001-82160f363580.tar              |  Bin 0 -> 81920 bytes
+ .tmp/fable-open-1002-e1d8e26f9db1.tar              |  Bin 0 -> 102400 bytes
+ .tmp/fable-open-1003-953ab8945fe1.tar              |  Bin 0 -> 92160 bytes
+ .tmp/fable-open-1004-eba193b64179.tar              |  Bin 0 -> 102400 bytes
+ .tmp/fable-open-1005-aa27b841a3d7.tar              |  Bin 0 -> 102400 bytes
+ .tmp/fe.py                                         |   16 +
+ .tmp/go.txt                                        |    2 +
+ .tmp/go1.txt                                       |    4 +
+ .tmp/go2.txt                                       |    2 +
+ .tmp/gp.py                                         |   24 +
+ .tmp/gp2.py                                        |   20 +
+ .tmp/in.txt                                        |    7 +
+ .tmp/in1.txt                                       |   15 +
+ .tmp/in2.txt                                       |    4 +
+ .tmp/k1.py                                         |  128 ++
+ .tmp/k2.py                                         |   96 +
+ .tmp/l1.pgn                                        |    4 +
+ .tmp/match.py                                      |   30 +
+ .tmp/mk.sh                                         |   10 +
+ .tmp/mk2.sh                                        |   10 +
+ .tmp/mkb.py                                        |   23 +
+ .tmp/mkb3.py                                       |    6 +
+ .tmp/mkc.py                                        |   14 +
+ .tmp/mkprof.py                                     |   19 +
+ .tmp/mkx.py                                        |   34 +
+ .tmp/new                                           |  Bin 0 -> 166320 bytes
+ .tmp/noflush                                       |  Bin 0 -> 150024 bytes
+ .tmp/noflush.cpp                                   | 1756 ++++++++++++++++++
+ .tmp/old                                           |  Bin 0 -> 149504 bytes
+ .tmp/old.cpp                                       | 1588 ++++++++++++++++
+ .tmp/out.txt                                       |   62 +
+ .tmp/p1.py                                         |  492 +++++
+ .tmp/p1003a.py                                     |  299 +++
+ .tmp/p2.py                                         |   22 +
+ .tmp/p3.py                                         |   23 +
+ .tmp/p4.py                                         |   19 +
+ .tmp/p5.py                                         |   19 +
+ .tmp/p6.py                                         |   25 +
+ .tmp/patch.py                                      |   17 +
+ .tmp/patch2.py                                     |   51 +
+ .tmp/pp.py                                         |   18 +
+ .tmp/prof                                          |  Bin 0 -> 178952 bytes
+ .tmp/prof.cpp                                      | 1768 ++++++++++++++++++
+ .tmp/prof.dSYM/Contents/Info.plist                 |   20 +
+ .tmp/prof.dSYM/Contents/Resources/DWARF/prof       |  Bin 0 -> 978636 bytes
+ .../Resources/Relocations/aarch64/prof.yml         |    5 +
+ .tmp/r1001                                         |  Bin 0 -> 130696 bytes
+ .tmp/r1003.cpp                                     | 1588 ++++++++++++++++
+ .tmp/r1005.cpp                                     | 1757 ++++++++++++++++++
+ .tmp/rep.py                                        |    7 +
+ .tmp/res.py                                        |    5 +
+ .tmp/scan.py                                       |   25 +
+ .tmp/stat                                          |  Bin 0 -> 166424 bytes
+ .tmp/stat.cpp                                      | 1708 +++++++++++++++++
+ .tmp/stat.py                                       |   11 +
+ .tmp/stat2                                         |  Bin 0 -> 150152 bytes
+ .tmp/stat2.cpp                                     | 1711 +++++++++++++++++
+ .tmp/stat2.py                                      |   15 +
+ .tmp/sum.py                                        |    2 +
+ .tmp/t.cpp                                         |    9 +
+ .tmp/t.s                                           |  358 ++++
+ .tmp/trap.py                                       |  217 +++
+ .tmp/v1_threat.cpp                                 | 1794 ++++++++++++++++++
+ .tmp/var.py                                        |   34 +
+ .tmp/x.cpp                                         | 1757 ++++++++++++++++++
+ .tmp/xcrun_db                                      |  Bin 0 -> 815 bytes
+ STRATEGY.md                                        |    6 +-
+ engine.cpp                                         |   35 +-
+ 115 files changed, 63148 insertions(+), 15 deletions(-)
+
+commit 4312c04917cdac09cdf64193b6faba63205f026e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:34:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:34:38 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 35 ++++++++++++-----------------------
+ 1 file changed, 12 insertions(+), 23 deletions(-)
+
+commit 07c7051729ebd4ea8270472e40d1e7fba0dc3497
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:34:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:34:37 2026 +0000
+
+    exp B2again
+
+ engine.cpp | 199 +++----------------------------------------------------------
+ 1 file changed, 7 insertions(+), 192 deletions(-)
+
+commit 26a37a53b427bb86cebedf4a06fed6d818053d7a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:34:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:34:32 2026 +0000
+
+    exp B2T
+
+ engine.cpp | 234 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 215 insertions(+), 19 deletions(-)
+
+commit e8ab08861fc031ce42768bd1aaebc6f20ed41147
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:30:54 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:30:54 2026 +0000
+
+    author: record round 1006 changes
+
+commit ae49e7ddc7907bc1bdd0fb68b9bd482a0ecab9d8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:26:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:26:39 2026 +0000
+
+    author: record round 1006 changes
+
+commit 781684114ff99b1f6d56d25cb2ce26fae3526a8f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:21:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:21:37 2026 +0000
+
+    author: record round 1006 changes
+
+commit df163e7b845d9112f51d94cb134d60e80e68a020
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:18:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:18:51 2026 +0000
+
+    author: record round 1006 changes
+
+commit c6a311de9d51c807230c44002a699b249bd415e0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:18:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:18:50 2026 +0000
+
+    author: record round 1006 changes
+
+commit 942adf17ace15ac3d80a2857305ac4600521080b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:16:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:16:11 2026 +0000
+
+    author: record round 1006 changes
+
+commit 3b6ce636b70024aacaa3646492409829380371a7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:10:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:10:10 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 54 ++++++++++++++++++------------------------------------
+ 1 file changed, 18 insertions(+), 36 deletions(-)
+
+commit cbc7d9b30ce868593f1a3347de5823ef38031080
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:10:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:10:09 2026 +0000
+
+    exp B3
+
+ engine.cpp | 54 ++++++++++++++++++++++++++++++++++++------------------
+ 1 file changed, 36 insertions(+), 18 deletions(-)
+
+commit 134bf58a4398b632c1891e7929cbce63128ff577
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:09:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:09:43 2026 +0000
+
+    author: record round 1006 changes
+
+commit aef03dc19b1b4f926a4fc3c1b2f85e175bf31149
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:04:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:04:48 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 35 ++++++++++++-----------------------
+ 1 file changed, 12 insertions(+), 23 deletions(-)
+
+commit be6da837be8175aee785d36c8dfb939dbee28cb3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:04:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:04:47 2026 +0000
+
+    exp B2
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 9e821efed2bc7110967b1f7a0cc0bd4eeec9c017
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 13:04:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 13:04:42 2026 +0000
+
+    exp B1
+
+ engine.cpp | 35 +++++++++++++++++++++++------------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
+
+commit d86f6b8211dee66e2b81b2b4d75fe0480fcd8787
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:58:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:58:53 2026 +0000
+
+    author: record round 1006 changes
+
+commit 06ea0b5d1600826ea1c6148fa44ef96af26cba3b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:58:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:58:21 2026 +0000
+
+    author: record round 1006 changes
+
+commit 107c0df7e86420ad2917f719ee0fbe817488934b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:55:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:55:09 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+commit 571e536904ccae3d31d753d76e3793d58be31c72
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:55:08 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:55:08 2026 +0000
+
+    exp T1_threat
+
+ engine.cpp | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+commit 4f5596ff945f7b6c79bd8f30f6a7179311aee8db
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:52:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:52:58 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit f345a9e3d1a751e6cdaa5906014da9d1e29c50cc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:52:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:52:57 2026 +0000
+
+    exp P2
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit e968597b3696f68a377c3947c0d75fddcaf430fe
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:52:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:52:53 2026 +0000
+
+    exp P1
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 4f9720b7fa35df7b6a2866ca9d49f8611b61af98
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:37 2026 +0000
+
+    author: record round 1006 changes
+
+commit 0eb546b4ce43e07e278b294b8e319d160a0b05f6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:13 2026 +0000
+
+    author: record round 1006 changes
+
+ engine.cpp | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+commit 78c6f6c41fb8376ce7da3247078b17f4662a3dce
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:13 2026 +0000
+
+    exp abl_nopawn
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit cc927bb35d8b19c1ca22e4ab47526f1e899b8305
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:10 2026 +0000
+
+    exp abl_nomob
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 66c01f3159e611d804e79ba82e27670b9a9bb691
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:07 2026 +0000
+
+    exp abl_noks
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b38c63104ead2f7fb15352d632b0b6c70daab395
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:50:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:50:03 2026 +0000
+
+    exp abl_pstonly
+
+ engine.cpp | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+commit c8d79ffa6f3fcdfe5d64355782277b2f61812256
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:49:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:49:41 2026 +0000
+
+    author: record round 1006 changes
+
+commit 2903b047d3c18f469ad7e6f7bf6d5e5d5e088d55
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:48:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:48:51 2026 +0000
+
+    author: record round 1006 changes
+
+commit 29dfabeac0a8c3e06fd2288d78666d3c16ab10a1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:48:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:48:37 2026 +0000
+
+    author: record round 1006 changes
+
+commit 7c1d158b7b864401038996f1e4e856552f9e8f78
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:48:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:48:22 2026 +0000
+
+    author: record round 1006 changes
+
+commit d8ec300050425fecac72a4b34a61b2c3eadfcc48
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:47:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:47:53 2026 +0000
+
+    author: record round 1006 changes
+
+commit 39d10bee5a2ef5bd7f1b0a11b9a839ee6524faf8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:47:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:47:10 2026 +0000
+
+    author: record round 1006 changes
+
+commit 28be19d119c39392f0d01499474039b5813b7c90
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:46:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:46:53 2026 +0000
+
+    author: record round 1006 changes
+
+commit 96829ca569a18534aa297c2f5be8441109645bdf
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:46:08 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:46:08 2026 +0000
+
+    author: record round 1006 changes
+
+commit e7460d8d7029abf02cbecd0c6d0e499146348354
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:45:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:45:58 2026 +0000
+
+    author: record round 1006 changes
+
+commit 49608f5596897ef6a0adee8fc67b88199539fea0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:44:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:44:20 2026 +0000
+
+    author: record round 1006 changes
+
+commit effd2d3340a297b051557b4d5a8f40ed041ec412
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:43:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:43:42 2026 +0000
+
+    author: record round 1006 changes
+
+commit c7f10ad5406880d54b609f06e6e150e37367eb5d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:41:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:41:10 2026 +0000
+
+    author: record round 1006 changes
+
+commit 8fb51fe13a7e432c7d5ba7c2e7f1ddeb5ba00695
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:40:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:40:58 2026 +0000
+
+    author: record round 1006 changes
+
+commit 0b4f2b41b0cd671b998c0b2e8488541d325242a5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:40:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:40:52 2026 +0000
+
+    author: record round 1006 changes
+
+commit be1d56e4d12c0888c528036e393aa4b269ef6da9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:40:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:40:38 2026 +0000
+
+    author: record round 1006 changes
+
+commit 17aa55a636408c1fa830718d883fdfe84f794ed8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:49 2026 +0000
+
+    author: record round 1006 changes
+
+commit d3b2121037c2e630d80c0e9f3f5f9e784fb4881e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:46 2026 +0000
+
+    author: record round 1006 changes
+
+commit f1f7b44d57d4aefb648448c347397d17a0c4e3ff
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:37 2026 +0000
+
+    author: record round 1006 changes
+
+commit 47dd51ef048a68e988e9d514f678ade19dc2de31
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:21 2026 +0000
+
+    author: record round 1006 changes
+
+commit 4e86719f6a27c30df73c389acba2cbc412f0fb4b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:18 2026 +0000
+
+    author: record round 1006 changes
+
+commit 649c9bb4f9d46c3328a13d6188aee75745ca4910
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:13 2026 +0000
+
+    author: record round 1006 changes
+
+commit 4b21feacdbde4ba626ece8493e905879634df71d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:39:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:39:11 2026 +0000
+
+    author: record round 1006 changes
+
+commit 184eefded4589c7aadb75a0972443008e5ceeb95
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:38:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:38:33 2026 +0000
+
+    author: record round 1006 changes
+
+commit 6f12d0ab89df9bf9ec82753cbe6a772a03e2dedf
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:38:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:38:27 2026 +0000
+
+    author: record round 1006 changes
+
+commit 120ca8c17587bee7769cb45c193c56bd1aac6f63
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 12:38:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 12:38:15 2026 +0000
+
+    author: record round 1006 changes
+
+commit 93a7f2ffa68b47dd7629a0d3942f782ce00bd16f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:49:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:49:33 2026 +0000
+
+    author: record round 1006 changes
+
+commit 7e4ef14c63bf12c331529b0af2bf033908eb6c68
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:42:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:42:26 2026 +0000
+
+    author: record round 1006 changes
+
+commit fe1595e76bc04339a09456b71d1e21ca709bd2e1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:41:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:41:27 2026 +0000
+
+    author: record round 1006 changes
+
+commit 5174c9a88816ec6f065732d0f6b115056701bc9a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:38:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:38:58 2026 +0000
+
+    author: record round 1006 changes
+
+commit 741d3da1757135777c2de90a331305ab4ab593f5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:38:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:38:58 2026 +0000
+
+    exp B
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2dbb13cb871825cb512455236e67e85c99ac52aa
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:38:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:38:55 2026 +0000
+
+    exp A
+
+ engine.cpp | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 7c82a7b56a4051aae370df1a0536e99acb3f8dde
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:37:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:37:32 2026 +0000
+
+    author: record round 1006 changes
+
+commit 09f8e5459e791b8183dfc1c94c7c4ea840a8ae16
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:37:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:37:13 2026 +0000
+
+    author: record round 1006 changes
+
+commit b7c260ec0ca4306635bc086728354aa5bd542f40
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:34:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:34:30 2026 +0000
+
+    author: record round 1006 changes
+
+commit 8a686eb2f446dc0e688c6426536acdd6f09c45c4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:33:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:33:07 2026 +0000
+
+    author: record round 1006 changes
+
+commit 3ef22efaf91344af99b2560da10f2c6dbd335978
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:32:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:32:27 2026 +0000
+
+    author: record round 1006 changes
+
+commit 59b4b7c454385a20308104afe4d89e6bccbee2c8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:31:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:31:59 2026 +0000
+
+    author: record round 1006 changes
+
+commit 9730bbfe25a0d830d78f71e2bbdbd52e2453d93f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:31:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:31:07 2026 +0000
+
+    author: record round 1006 changes
+
+commit 20d4a4e3cc4eb22100ff5ac9af94e111429d77d7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:30:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:30:43 2026 +0000
+
+    author: record round 1006 changes
+
+commit 6df7a6acf575899e930a496d880328d02bcaea96
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:30:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:30:35 2026 +0000
+
+    author: record round 1006 changes
+
+commit a33c72b426b93a525ce4187e55b2f104b05fed01
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:30:25 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:30:25 2026 +0000
+
+    author: record round 1006 changes
+
+commit 9af60d76c4c2cab478fd99515ff91e343a44a43f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:29:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:29:56 2026 +0000
+
+    author: record round 1006 changes
+
+commit c660ee37616616d07f37ce1a477349584b618dc0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:29:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:29:30 2026 +0000
+
+    author: record round 1006 changes
+
+commit 21dc7936732a45164b592fc10fde16197766d36a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:29:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:29:21 2026 +0000
+
+    author: record round 1006 changes
+
+commit 90f2ef977e7af2498f77141359d59b4f61dc1e16
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:29:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:29:03 2026 +0000
+
+    author: record round 1006 changes
+
+commit 7bafead148b717a2cb9c28ec2e30038f4744c035
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:26:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:26:37 2026 +0000
+
+    author: record round 1006 changes
+
+commit e30e91934d7cdcf7d19b7e8f69cbd8518d99f4e9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:26:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:26:27 2026 +0000
+
+    author: record round 1006 changes
+
+commit bd6e2332bee79b8a7184de77e1da25b53c552a46
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:26:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:26:21 2026 +0000
+
+    author: record round 1006 changes
+
+commit efd1c3f945a0a185b074ecd1346c2711a59932d2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:26:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:26:07 2026 +0000
+
+    author: record round 1006 changes
+
+commit b1e9424298f2eb3b96beec9b7d8f4fa6c9c46b9e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:57 2026 +0000
+
+    author: record round 1006 changes
+
+commit 3e07872ee07b695d8a9e632aca8665b9faa1253a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:52 2026 +0000
+
+    author: record round 1006 changes
+
+commit 96e7bdeca350bb971f017d409f615067927c707f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:42 2026 +0000
+
+    author: record round 1006 changes
+
+commit d1bbc420dc95a89f54114414b1044e934700e305
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:38 2026 +0000
+
+    author: record round 1006 changes
+
+commit d618bf27e209df7a3e3f3ace5ab68d8fb83763b3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:32 2026 +0000
+
+    author: record round 1006 changes
+
+commit 2ccc2f07ed711a7ce8e3c58091924a02f4092d81
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:25:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:25:26 2026 +0000
+
+    author: record round 1006 changes
+
 commit aa27b841a3d713230e544a9bb988dfd8cfa0d5c8
 Author:     fable <author@invalid>
 AuthorDate: Sun Nov 29 11:21:34 2026 +0000
