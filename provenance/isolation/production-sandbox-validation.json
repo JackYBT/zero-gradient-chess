@@ -1,0 +1,47 @@
+{
+  "time": 1795936322.003556,
+  "lines": {
+    "astra": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    },
+    "astra-2": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    },
+    "neon": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    },
+    "neon-2": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    },
+    "fable": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    },
+    "fable-2": {
+      "self_test_schema": true,
+      "private_denied": true,
+      "heldout_denied": true,
+      "network_denied": true,
+      "own_git_readable": true
+    }
+  }
+}

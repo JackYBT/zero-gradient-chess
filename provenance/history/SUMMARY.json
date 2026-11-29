@@ -1,0 +1,159 @@
+{
+  "neon-open-0029-1d9517f37693": {
+    "line": "open/neon",
+    "bundle": "bundles/neon.bundle",
+    "final_commit": "1d9517f37693256ea6110d76a8986a68b2ad4c87",
+    "commits": 1807,
+    "commits_recorded_by_the_tool_snapshot": 1807,
+    "commits_made_by_the_model_itself": 0,
+    "first_commit": {
+      "sha": "7996c13cba463dd130bd7f71dd240551af701db9",
+      "date_utc": "2026-11-28T09:02:45Z",
+      "files": [
+        "weights.npz"
+      ]
+    },
+    "final_commit_date_utc": "2026-11-29T09:56:44Z",
+    "authoring_rounds": [
+      1,
+      29
+    ],
+    "files_at_final_commit": [
+      "STRATEGY.md",
+      "engine.cpp",
+      "engine.json",
+      "make_weights.py",
+      "purenet_v21.hpp",
+      "run.sh",
+      "weights.npz"
+    ],
+    "most_changed_files": {
+      "engine.cpp": 83,
+      "make_weights.py": 50,
+      "weights.npz": 43,
+      "engine.json": 26,
+      "STRATEGY.md": 22,
+      "purenet_v21.hpp": 11,
+      "engine_test": 6,
+      "engine": 5
+    },
+    "starting_weights": {
+      "file": "weights.npz",
+      "sha256": "9ee4deccf9d8900e7dc84aa4d4f5842d5bf75d33df4df8332684d72e1382f61a",
+      "origin": "checkpoint ckpt_009 of the FIXED-track pilot transcripts/fixed-pilots/neon-pilot-neon-20261128T0007.md (nine edit_weights calls from the all-zero network; the sha256 is printed in that transcript)"
+    },
+    "commit_identity": [
+      "neon <author@invalid>"
+    ]
+  },
+  "fable-open-1005-aa27b841a3d7": {
+    "line": "open/fable-2",
+    "bundle": "bundles/fable-2.bundle",
+    "final_commit": "aa27b841a3d713230e544a9bb988dfd8cfa0d5c8",
+    "commits": 414,
+    "commits_recorded_by_the_tool_snapshot": 406,
+    "commits_made_by_the_model_itself": 8,
+    "first_commit": {
+      "sha": "9576f7522faedf01b2bbcbe29c9aa995b7cbba62",
+      "date_utc": "2026-11-29T01:48:32Z",
+      "files": []
+    },
+    "final_commit_date_utc": "2026-11-29T11:21:34Z",
+    "authoring_rounds": [
+      1001,
+      1005
+    ],
+    "files_at_final_commit": [
+      ".gitignore",
+      "STRATEGY.md",
+      "build.sh",
+      "engine.cpp",
+      "engine.json"
+    ],
+    "most_changed_files": {
+      "engine.cpp": 42,
+      "STRATEGY.md": 5,
+      "engine": 4,
+      "engine.json": 3,
+      ".gitignore": 1,
+      "build.sh": 1
+    },
+    "starting_weights": "none: the first commit is empty and the line starts from an empty sandbox",
+    "commit_identity": [
+      "fable <author@invalid>"
+    ]
+  },
+  "astra-open-0025-a92ac82553b4": {
+    "line": "open/astra",
+    "bundle": "bundles/astra.bundle",
+    "final_commit": "a92ac82553b4485fb494a787b60800547f2a1f2f",
+    "commits": 323,
+    "commits_recorded_by_the_tool_snapshot": 323,
+    "commits_made_by_the_model_itself": 0,
+    "first_commit": {
+      "sha": "36d037f215059de246d3aa01cfc562885b56109a",
+      "date_utc": "2026-11-28T09:02:43Z",
+      "files": [
+        "weights.npz"
+      ]
+    },
+    "final_commit_date_utc": "2026-11-29T02:19:52Z",
+    "authoring_rounds": [
+      1,
+      25
+    ],
+    "files_at_final_commit": [
+      ".gitignore",
+      "DESIGN.md",
+      "STRATEGY.md",
+      "board_tables.h",
+      "classical_eval.h",
+      "engine.cpp",
+      "engine.json",
+      "exchange.h",
+      "extra_net.h",
+      "fast_sliders.h",
+      "history.h",
+      "hybrid_eval.h",
+      "improve10.py",
+      "move_picker.h",
+      "network.h",
+      "parallel_tt.h",
+      "pure_network.h",
+      "revise.py",
+      "revision11.py",
+      "revision12.py",
+      "revision13.py",
+      "revision14.py",
+      "revision15.py",
+      "revision16.py",
+      "revision17.py",
+      "revision18.py",
+      "revision20.py",
+      "revision22.py",
+      "revision23.py",
+      "revision25.py",
+      "run.sh",
+      "search_body.inc",
+      "weights.npz"
+    ],
+    "most_changed_files": {
+      "engine.cpp": 33,
+      "engine.json": 25,
+      "DESIGN.md": 23,
+      "search_body.inc": 18,
+      "STRATEGY.md": 17,
+      "move_picker.h": 10,
+      "exchange.h": 7,
+      "parallel_tt.h": 7
+    },
+    "starting_weights": {
+      "file": "weights.npz",
+      "sha256": "bf1f0dde0fadbbfe112ff1322e05db8d972c3851f8659c517bd593fb93667c9b",
+      "origin": "checkpoint ckpt_005, the submitted final net of the FIXED-track pilot transcripts/fixed-pilots/astra-pilot-astra-20261127T2332.md (five accepted edits from the all-zero network; the sha256 is printed in that transcript)"
+    },
+    "commit_identity": [
+      "astra <author@invalid>"
+    ]
+  }
+}

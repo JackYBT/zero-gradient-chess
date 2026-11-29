@@ -1,0 +1,3054 @@
+commit a92ac82553b4485fb494a787b60800547f2a1f2f
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:19:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:19:52 2026 +0000
+
+    author: record round 25 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2efa58a7ece99fe3e1d3a73f02d94d3553ba62dd
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:19:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:19:34 2026 +0000
+
+    author: record round 25 changes
+
+ DESIGN.md | 26 ++++++++++++--------------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
+
+commit 40bb0276a11622c47eea4992ac074310cd70da70
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:19:20 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:19:20 2026 +0000
+
+    author: record round 25 changes
+
+ STRATEGY.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+commit 16033979b78dbd2efebe8899b3617604b5112785
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:19:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:19:02 2026 +0000
+
+    author: record round 25 changes
+
+ engine.cpp      | 15 ++++-----------
+ move_picker.h   | 59 ++++++++++++++++++++-------------------------------------
+ revision25.py   | 38 +++++++++++++++++++++++++++++++++++++
+ search_body.inc | 14 ++++++--------
+ 4 files changed, 69 insertions(+), 57 deletions(-)
+
+commit 9500363fe41c1b10a9efdc7ff361e1aac5474ef8
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:18:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:18:24 2026 +0000
+
+    author: record round 25 changes
+
+commit 04cd34a8a5134ed3dac0107d5ec043dec717326e
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:56 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:56 2026 +0000
+
+    author: record round 25 changes
+
+commit 75f5e6eb8edb17dca3dbfac1ee7cdaadfb70d25d
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:49 2026 +0000
+
+    author: record round 25 changes
+
+commit da42e2b8a39dcdfc6a2977cda2a26a171da74a6e
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:38 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:38 2026 +0000
+
+    author: record round 25 changes
+
+commit 13890cdbcc565b110fc9f78ebc1d9edf8579439d
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:23 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:23 2026 +0000
+
+    author: record round 25 changes
+
+commit fe493824217b4e13fffb70cd1c3701f61fc54512
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:18 2026 +0000
+
+    author: record round 25 changes
+
+commit be16fcdcd3ec6b7a5b52a4ebbf1e66ad5224b62d
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:17:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:17:14 2026 +0000
+
+    author: record round 25 changes
+
+commit 4ec9d6bb03d07522b07c6cdce7381720c95df1eb
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 02:16:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 02:16:55 2026 +0000
+
+    author: record round 25 changes
+
+commit 136d03c365ecf39e4b136fb9a4d0601f11d3e889
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:04:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:04:51 2026 +0000
+
+    author: record round 24 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3d76deee1d2f9361b4f88ac185e0021cd1c4f31a
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:04:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:04:41 2026 +0000
+
+    author: record round 24 changes
+
+ DESIGN.md | 28 +++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+
+commit b29988dc7925b6b94b6159683d05927b502f8b71
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:04:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:04:18 2026 +0000
+
+    author: record round 24 changes
+
+ STRATEGY.md | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+commit 23924f595a34b490192efc4cfddb3c3496bf450f
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:03:56 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:03:56 2026 +0000
+
+    author: record round 24 changes
+
+commit 26cfc6396ff98ccdb6b96c4346ee7932e756615a
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:03:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:03:39 2026 +0000
+
+    author: record round 24 changes
+
+ engine.cpp      | 10 ++--------
+ search_body.inc | 36 +++++++++++++-----------------------
+ 2 files changed, 15 insertions(+), 31 deletions(-)
+
+commit 638bcbe67aaaac6d8f52b85b5baa950a87c91635
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:03:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:03:19 2026 +0000
+
+    author: record round 24 changes
+
+commit 8ea811576881c1630caf74f46043bb32b5876043
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:03:03 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:03:03 2026 +0000
+
+    author: record round 24 changes
+
+commit f0cc14f6304d518015eafe4094c0c8ffa9b3b01d
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:43 2026 +0000
+
+    author: record round 24 changes
+
+commit 8355d158b89e8df7450d2ad8fe03d4dc84bfa64d
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:32 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:32 2026 +0000
+
+    author: record round 24 changes
+
+commit 3b024f24e0bfb29978ef3f93700d6c35718c5b3b
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:25 2026 +0000
+
+    author: record round 24 changes
+
+commit c572d60d39514ae54bd5a5d7c4d57359892a1ad8
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:20 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:20 2026 +0000
+
+    author: record round 24 changes
+
+commit a3713171d93e7a32244ffb9e4601bdd448329265
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:12 2026 +0000
+
+    author: record round 24 changes
+
+commit 6507f314ff5722ca1c78284eb06b4a17eea90da5
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:02:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:02:07 2026 +0000
+
+    author: record round 24 changes
+
+commit 15c0506ee356e65526cb1169a41228c1e526d354
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 01:01:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 01:01:53 2026 +0000
+
+    author: record round 24 changes
+
+commit e961947a68c67cfa7e04fef9cc358651bf7402eb
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:23:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:23:34 2026 +0000
+
+    author: record round 23 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 337bba0268153ec8f1d12ac673fc2bee07241723
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:23:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:23:24 2026 +0000
+
+    author: record round 23 changes
+
+ DESIGN.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+commit b5e51410d3f62ee3c3cabbc38cee95621676ea43
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:23:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:23:10 2026 +0000
+
+    author: record round 23 changes
+
+ STRATEGY.md | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+commit 6f45965efbf4921d31cd8f127ad245a921dccae7
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:22:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:22:52 2026 +0000
+
+    author: record round 23 changes
+
+ engine.cpp      | 22 +++++++++++++++++-----
+ search_body.inc | 22 +++++++++++++++++++---
+ 2 files changed, 36 insertions(+), 8 deletions(-)
+
+commit 08ecd64e1d5dbe73267d9d8812aafc058fe7e8a3
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:22:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:22:39 2026 +0000
+
+    author: record round 23 changes
+
+ revision23.py | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+commit 8be944e160deea6a767f35f4fb5255850b2cc9a5
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:22:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:22:02 2026 +0000
+
+    author: record round 23 changes
+
+commit fe3b631b11e03d8d64e410d6b44a6dd7a2012443
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:32 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:32 2026 +0000
+
+    author: record round 23 changes
+
+commit 28d0aae64bc21e83e73cdbff7c48ddfb2c4f9fcc
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:24 2026 +0000
+
+    author: record round 23 changes
+
+commit fd2a40a5455e4969e0f8b959f1f138814d3a0eff
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:21 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:21 2026 +0000
+
+    author: record round 23 changes
+
+commit da32e2a30d24d97c35caf8a821b0c690e15cce79
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:17 2026 +0000
+
+    author: record round 23 changes
+
+commit 37c45575096df9c555c677154c7d09572118f0b9
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:15 2026 +0000
+
+    author: record round 23 changes
+
+commit 2e11ae6d65358c9d8a48062a78130e0fcc8db629
+Author:     astra <author@invalid>
+AuthorDate: Sun Nov 29 00:21:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sun Nov 29 00:21:01 2026 +0000
+
+    author: record round 23 changes
+
+commit 77ded9ef87d4cff5caf651ffd2e028481c197f1c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:33:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:33:25 2026 +0000
+
+    author: record round 22 changes
+
+ engine.json | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+commit 828f3912d4369c0a68570dcec6b6e1febce141d8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:33:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:33:15 2026 +0000
+
+    author: record round 22 changes
+
+ engine | Bin 128232 -> 0 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 1cddc65a596abc07669349325282fce328ad0247
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:33:09 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:33:09 2026 +0000
+
+    author: record round 22 changes
+
+commit 08158c22a86f93337d64a2ca86834394b642f8c6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:33:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:33:02 2026 +0000
+
+    author: record round 22 changes
+
+ DESIGN.md | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+commit 6da77fb99661f1dbc58c9552a77a32e8041242e1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:32:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:32:49 2026 +0000
+
+    author: record round 22 changes
+
+ STRATEGY.md | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+commit 4ab7b6a0181255c62f2f842dccf2a6f8c6ee2beb
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:32:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:32:24 2026 +0000
+
+    author: record round 22 changes
+
+ engine          | Bin 128824 -> 128232 bytes
+ engine.cpp      |  52 +++++++++++++++--------
+ move_picker.h   |  57 +++++++++++++++++---------
+ revision22.py   | 125 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ search_body.inc |   4 +-
+ 5 files changed, 198 insertions(+), 40 deletions(-)
+
+commit 22f0ca044a8c6a1d6417ba3673700629fc6636b1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:31:27 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:31:27 2026 +0000
+
+    author: record round 22 changes
+
+commit bdae9a0b3fc185d2dc26b99eea5639d7029d1197
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:31:09 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:31:09 2026 +0000
+
+    author: record round 22 changes
+
+commit 171072b4b23d4383d9aaf145f79d37e861958270
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:31:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:31:01 2026 +0000
+
+    author: record round 22 changes
+
+commit 7733457ceae509fd08818a6b686a54183afe02aa
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:30:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:30:55 2026 +0000
+
+    author: record round 22 changes
+
+commit 95bd2a9365debb8b77160706a0dca8568de03c86
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:30:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:30:51 2026 +0000
+
+    author: record round 22 changes
+
+commit 859669dbf9983444519776fe1b532f0c41ce9b3e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:30:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:30:49 2026 +0000
+
+    author: record round 22 changes
+
+commit 84d98710a2f83d34b4b9108ca434631eb16a94d0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 23:30:38 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 23:30:38 2026 +0000
+
+    author: record round 22 changes
+
+commit 4f036eda1c3d25642bed1caa02b17ae8049531d4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:54:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:54:19 2026 +0000
+
+    author: record round 21 changes
+
+ engine.json | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+commit 51d5d4fff0fa2e5366c0e17347fa0eb021376ce3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:54:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:54:10 2026 +0000
+
+    author: record round 21 changes
+
+ DESIGN.md | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+commit f2b765f3dffff5aaee5629924647ebb98b8aa49d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:53:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:53:43 2026 +0000
+
+    author: record round 21 changes
+
+ STRATEGY.md | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+commit 3058824057564b13f35fc6d875f306e16b96740c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:53:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:53:18 2026 +0000
+
+    author: record round 21 changes
+
+ engine        | Bin 0 -> 128824 bytes
+ engine.cpp    |  14 ++++++++++++--
+ hybrid_eval.h |   2 +-
+ 3 files changed, 13 insertions(+), 3 deletions(-)
+
+commit 703a23eb47bee66834ff7c2607b56bf646034134
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:52:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:52:53 2026 +0000
+
+    author: record round 21 changes
+
+ hybrid_eval.h | 170 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 170 insertions(+)
+
+commit 5821879f2d1eeae60159a714afd4fcd210e26830
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:51:36 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:51:36 2026 +0000
+
+    author: record round 21 changes
+
+commit b81a78f2eca07c51de4827817cf2904a74fd0b5c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:51:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:51:26 2026 +0000
+
+    author: record round 21 changes
+
+commit 15b45b7dd4d099389d75335119d1cd6648127576
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:51:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:51:15 2026 +0000
+
+    author: record round 21 changes
+
+commit 6641f705dbf605f491b802ff031bc740f61221a4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:51:09 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:51:09 2026 +0000
+
+    author: record round 21 changes
+
+commit 0cb5549262dfc29e8603341f7d5b4fef3caa8b06
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:50:59 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:50:59 2026 +0000
+
+    author: record round 21 changes
+
+commit 713300416d7da212e5feea6659aaf440d9bcbd38
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:37:16 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:37:16 2026 +0000
+
+    author: record round 20 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 16f4d6e91557472ae8678d217d6faadff82dde0d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:37:06 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:37:06 2026 +0000
+
+    author: record round 20 changes
+
+ DESIGN.md | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+commit 3255692bdbea7e948f1884782930608f2deb5869
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:36:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:36:52 2026 +0000
+
+    author: record round 20 changes
+
+ STRATEGY.md | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+commit c6cd471f9405e9106f1d6dd7f9532ef8ae6427b9
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:36:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:36:31 2026 +0000
+
+    author: record round 20 changes
+
+ engine.cpp      |  75 ++++++++++++++++++-----------------------
+ exchange.h      | 103 ++++++++++++++++++--------------------------------------
+ move_picker.h   |  52 +++++++++++++---------------
+ parallel_tt.h   |   1 +
+ search_body.inc |  30 +++++++----------
+ 5 files changed, 101 insertions(+), 160 deletions(-)
+
+commit ff9025b4529893604c15aba18dd93decb7e90998
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:35:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:35:52 2026 +0000
+
+    author: record round 20 changes
+
+ revision20.py | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit e2d532e61277f48b4f55d4fcf49c6286cd0b27fe
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:35:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:35:10 2026 +0000
+
+    author: record round 20 changes
+
+commit 83a27964897a66bb68579ae1b5e41e0e75aee371
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:57 2026 +0000
+
+    author: record round 20 changes
+
+commit 703c399160e83bafff8f5891b13dd8b719f4502a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:35 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:35 2026 +0000
+
+    author: record round 20 changes
+
+commit f4b40a10d7bf3579851c36195f7d0ab6b3ccff33
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:26 2026 +0000
+
+    author: record round 20 changes
+
+commit f8026e4cd659ec90f86164ff479386d9c83f2633
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:18 2026 +0000
+
+    author: record round 20 changes
+
+commit 8e216f2a7edfcbda527aeae74cca138b212e8785
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:14 2026 +0000
+
+    author: record round 20 changes
+
+commit 3fbef46e4a7f13d888bcad25f8829c4265d295a8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:08 2026 +0000
+
+    author: record round 20 changes
+
+commit 0ed56235a4266dca7c52596f5748b76394bc2458
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:34:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:34:04 2026 +0000
+
+    author: record round 20 changes
+
+commit 2bb5c2e373a6587ebdecff38dbe6f30865d7252e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 22:33:59 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 22:33:59 2026 +0000
+
+    author: record round 20 changes
+
+commit f0f35b6f7b9448367757287fb47d0d96f261980f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:37:59 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:37:59 2026 +0000
+
+    author: record round 19 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ea90a7d30e18c42c99c4ba88b2a9c67ee5721910
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:37:50 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:37:50 2026 +0000
+
+    author: record round 19 changes
+
+ DESIGN.md | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+commit 25acbfdb97318d04cf5a4bab25586e1496a9fc40
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:37:33 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:37:33 2026 +0000
+
+    author: record round 19 changes
+
+commit d35e715e88ac52ead747224cbd3edf3b4b5dfefa
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:37:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:37:26 2026 +0000
+
+    author: record round 19 changes
+
+ STRATEGY.md | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+commit 9d343d56870a9081c3f58bab8b5b836de76fafc2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:36:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:36:58 2026 +0000
+
+    author: record round 19 changes
+
+ engine.cpp      |  4 ++--
+ search_body.inc | 16 ++++++++++------
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+commit 39713054e811188c47a50d08a78794e63908f83e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:36:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:36:24 2026 +0000
+
+    author: record round 19 changes
+
+commit 4595e8e83c8063b37c7e69de7d761a56fcee7ba2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:36:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:36:02 2026 +0000
+
+    author: record round 19 changes
+
+commit 8262b0fb3a85a3eee10babb75b738d71a649259a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:35:35 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:35:35 2026 +0000
+
+    author: record round 19 changes
+
+ exchange.h | 100 ++++++++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 62 insertions(+), 38 deletions(-)
+
+commit 21c13bfd9cc0127bc0315b0ade2455dd1d2e0bc2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:34:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:34:24 2026 +0000
+
+    author: record round 19 changes
+
+commit 818a0cfa0b6b3cf27742a6e3b9445c0167b762cf
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:34:20 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:34:20 2026 +0000
+
+    author: record round 19 changes
+
+commit 6114ce28c8448b24d30b650c0e4b6392e126c297
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:34:13 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:34:13 2026 +0000
+
+    author: record round 19 changes
+
+commit baf59c5a2382ab9695efaa9a8dd79f16617ec8cd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:34:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:34:04 2026 +0000
+
+    author: record round 19 changes
+
+commit 8741084e0b33ab7a183fbf834a3df8f702a573a6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:34:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:34:01 2026 +0000
+
+    author: record round 19 changes
+
+commit 0375d2da8413fb5eaad3207f3e571088f6445eaa
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:33:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:33:57 2026 +0000
+
+    author: record round 19 changes
+
+commit 4d7044b5221450a771df2767cc6f9ba54f048edd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:33:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:33:51 2026 +0000
+
+    author: record round 19 changes
+
+commit 76850b6f157e3213ecbb15b7da88abd64fb9ef12
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:06:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:06:37 2026 +0000
+
+    author: record round 18 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e923e85de204444f898a45b1ed1c701810708ad7
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:06:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:06:24 2026 +0000
+
+    author: record round 18 changes
+
+ DESIGN.md | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+commit 269918c7de7d12674c8a57631744b9e42c6e92dd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:06:09 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:06:09 2026 +0000
+
+    author: record round 18 changes
+
+ STRATEGY.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit 712604fe97419352361cee03d3f7c4f7bec72cbf
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:05:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:05:39 2026 +0000
+
+    author: record round 18 changes
+
+ engine.cpp    |  57 ++++++++++++++++++----------
+ move_picker.h |  52 ++++++++++++++-----------
+ revision18.py | 120 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 186 insertions(+), 43 deletions(-)
+
+commit 4b5932ce8b416b78c1f1dd239b6d63605de19719
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:03:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:03:31 2026 +0000
+
+    author: record round 18 changes
+
+commit 97a38494ff65217f8667025e2d9bcd1a516b91f1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:03:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:03:15 2026 +0000
+
+    author: record round 18 changes
+
+commit 64dd194cbd332efdc4ce110de7b3554df834274a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 20:03:09 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 20:03:09 2026 +0000
+
+    author: record round 18 changes
+
+commit 63937a687a6ae1938e893693a24c977fbab863e2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:58:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:58:18 2026 +0000
+
+    author: record round 18 changes
+
+commit 7bacd65802ae50de49f261f1868315c04bf0bdc4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:58:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:58:14 2026 +0000
+
+    author: record round 18 changes
+
+commit 5d218bc696d8fda12abfde13776690ae15871022
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:58:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:58:10 2026 +0000
+
+    author: record round 18 changes
+
+commit 75b0ccba1d79b0c56dce42f56d1e327a8c5e2981
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:58:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:58:07 2026 +0000
+
+    author: record round 18 changes
+
+commit 7ae03634dfd1a0ece9991687f79bb2757c0a4379
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:58:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:58:01 2026 +0000
+
+    author: record round 18 changes
+
+commit 3e5da2c52d4f6d0798b9caf88ca9fcd20a79dec0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:34:29 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:34:29 2026 +0000
+
+    author: record round 17 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5858b78574606efd3e6f536e33e29d30d42dc93f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:34:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:34:18 2026 +0000
+
+    author: record round 17 changes
+
+ DESIGN.md   | 32 +++++++++++++-------------------
+ STRATEGY.md | 12 ++++++------
+ engine.cpp  | 10 +++++-----
+ 3 files changed, 24 insertions(+), 30 deletions(-)
+
+commit 14685d92e4eb16e31ff266aa24c215b57b314b56
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:33:36 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:33:36 2026 +0000
+
+    author: record round 17 changes
+
+ engine.cpp      | 35 ++++++++++++++++++++++++++++-------
+ move_picker.h   | 38 +++++++++++++-------------------------
+ revision17.py   | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ search_body.inc | 22 +++++++++-------------
+ 4 files changed, 99 insertions(+), 45 deletions(-)
+
+commit 434b0b9d6180d9bbe1347a9602029ad5e28a2d3e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:46 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:46 2026 +0000
+
+    author: record round 17 changes
+
+commit 1db8e7a42bebc7d2359b737d8064f14fb5d15a36
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:34 2026 +0000
+
+    author: record round 17 changes
+
+commit c49b9f0618b7bd1116498eb426a5cc2e631c9384
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:22 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:22 2026 +0000
+
+    author: record round 17 changes
+
+commit aa59ff47b55d66b7375e7cb4d3f0f7a08c6c27f3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:17 2026 +0000
+
+    author: record round 17 changes
+
+commit 611cb42a71e8b54e28cfc7018b428053fb47e86f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:12 2026 +0000
+
+    author: record round 17 changes
+
+commit bd5969792eb032eea307305148462e838965b148
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:08 2026 +0000
+
+    author: record round 17 changes
+
+commit 36ed80782cd5096eb688d9deef576a3a91c44483
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:32:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:32:04 2026 +0000
+
+    author: record round 17 changes
+
+commit a5949ce3a520e08df1aa1449520541dc2f76957e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 19:31:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 19:31:55 2026 +0000
+
+    author: record round 17 changes
+
+commit 34312f55edb19b28fb55e437b7cc288be0333b03
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:50:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:50:05 2026 +0000
+
+    author: record round 16 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b128a3b6954c5820c3fbf964a65e53d7822b4fce
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:49:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:49:55 2026 +0000
+
+    author: record round 16 changes
+
+ DESIGN.md | 35 +++++++++++++++--------------------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
+
+commit 9ec5debda52466966f9249bc3dc75011f926c176
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:49:36 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:49:36 2026 +0000
+
+    author: record round 16 changes
+
+ STRATEGY.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit e06abd3ae6396fe4e5612392ca3ca4bc76eb9fa5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:49:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:49:12 2026 +0000
+
+    author: record round 16 changes
+
+ engine.cpp      | 29 ++++++++++++++++++++++++++---
+ exchange.h      | 15 +++++++++++++++
+ search_body.inc | 12 ++++++++----
+ 3 files changed, 49 insertions(+), 7 deletions(-)
+
+commit 5c20f061b73e0d6260c8049f34240952adc5fd04
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:48:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:48:44 2026 +0000
+
+    author: record round 16 changes
+
+ revision16.py | 63 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+
+commit ec361331f57088ed68c399d97b81078d19c48a02
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:47:50 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:47:50 2026 +0000
+
+    author: record round 16 changes
+
+commit 80931ddddf03a9d30ca021b19cd5223b92e057cc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:47:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:47:24 2026 +0000
+
+    author: record round 16 changes
+
+commit b41b6e77cb6b09e43d89225b84b8d756d97c82ef
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:46:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:46:51 2026 +0000
+
+    author: record round 16 changes
+
+commit 7134d7ee8f587389c91e8ff71fba8cff1b85ad4e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:46:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:46:10 2026 +0000
+
+    author: record round 16 changes
+
+commit 8b7e08b2e710076903517600cd4b3e5ce90f9ba9
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:46:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:46:05 2026 +0000
+
+    author: record round 16 changes
+
+commit e72ea397d4ed4a8ea80299c73845401874bf2fe3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:46:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:46:01 2026 +0000
+
+    author: record round 16 changes
+
+commit 4f83eab89c0f3095aeebb9db682823d96770e27c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:45:56 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:45:56 2026 +0000
+
+    author: record round 16 changes
+
+commit 3535dbc659d5d5fcb4c660c9e41ec02a26434a26
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:45:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:45:53 2026 +0000
+
+    author: record round 16 changes
+
+commit b05ad0973907371fc8058894438b038d023e17cf
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:45:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:45:48 2026 +0000
+
+    author: record round 16 changes
+
+commit 19dce0606d352c9b6652cb7edc2930ccddda718d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:10:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:10:48 2026 +0000
+
+    author: record round 15 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2d545223601acfb9ab8a54ce9c24276c25dee8ae
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:10:38 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:10:38 2026 +0000
+
+    author: record round 15 changes
+
+ DESIGN.md | 31 +++++++++++++++----------------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
+
+commit b2309bca31b5fa4cd08ca98ad36842e855c3b50a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:10:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:10:17 2026 +0000
+
+    author: record round 15 changes
+
+ STRATEGY.md | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+commit 2445df7b50a596dd7b15818926353753eac79080
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:09:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:09:48 2026 +0000
+
+    author: record round 15 changes
+
+ engine.cpp      | 19 ++++++++++++-------
+ move_picker.h   | 38 +++++++++++++++++++++++++-------------
+ search_body.inc |  7 +++++--
+ 3 files changed, 42 insertions(+), 22 deletions(-)
+
+commit b666388ca7ada729d40e756cf1b22ee736437b85
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:08:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:08:25 2026 +0000
+
+    author: record round 15 changes
+
+ revision15.py | 93 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+
+commit d2e0fdac0b25886c27f22398fbe5c06bcd622647
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:07:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:07:37 2026 +0000
+
+    author: record round 15 changes
+
+commit deafe16ad636859b7599768e456a6dda722eaa1a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:07:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:07:08 2026 +0000
+
+    author: record round 15 changes
+
+commit 4f58d451da35407cb389e99191b56e7887bac2ef
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:06:59 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:06:59 2026 +0000
+
+    author: record round 15 changes
+
+commit 90e56e23274b8e8668ba12121cd1b2bafff89a7b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:06:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:06:37 2026 +0000
+
+    author: record round 15 changes
+
+commit a05141af91aa4a25ad8aa16c1b6ec68e3e96705d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:06:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:06:34 2026 +0000
+
+    author: record round 15 changes
+
+commit 400890adcd81c2371b68e413a0a13be66cb7fc98
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:06:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:06:31 2026 +0000
+
+    author: record round 15 changes
+
+commit 4d2468efdeeb46f2e9da288d64781a15e76a819c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 17:06:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 17:06:25 2026 +0000
+
+    author: record round 15 changes
+
+commit de4f6eafb93706a195b95c4824b42059adb082c3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:44:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:44:41 2026 +0000
+
+    author: record round 14 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e2836c9634f403e66c917473e19bf17c11c2e97b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:44:32 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:44:32 2026 +0000
+
+    author: record round 14 changes
+
+ DESIGN.md | 39 +++++++++++++++++++--------------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
+
+commit 88baf7f128c6ff725af985aeb64eb6a239e173dc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:44:06 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:44:06 2026 +0000
+
+    author: record round 14 changes
+
+ STRATEGY.md | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+commit 126759c14955d8574f01794fbdc8596959caa690
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:43:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:43:53 2026 +0000
+
+    author: record round 14 changes
+
+ engine.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 95ce0410ef85df0755ff20e0daffc1636f622c9d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:43:22 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:43:22 2026 +0000
+
+    author: record round 14 changes
+
+ engine.cpp      | 31 +++++++++++++++++++++++++++----
+ revision14.py   | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ search_body.inc | 16 ++++++++++++----
+ 3 files changed, 86 insertions(+), 8 deletions(-)
+
+commit 744a380b69f919bb41fdaf7fc2e49a6cbea7e46e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:42:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:42:49 2026 +0000
+
+    author: record round 14 changes
+
+ move_picker.h | 45 ++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 7 deletions(-)
+
+commit d4863854b043388b99cb752fba8f322bcfe5f07f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:42:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:42:10 2026 +0000
+
+    author: record round 14 changes
+
+commit 62f0e1f5bff3e74c3981061ed0c3d31b8260d205
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:41:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:41:51 2026 +0000
+
+    author: record round 14 changes
+
+commit 1055741920214b47f7696ef59ba3d8b908bf2bfa
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:41:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:41:48 2026 +0000
+
+    author: record round 14 changes
+
+commit df05f56c5e28f210560b230d32c363e864cd9f42
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:41:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:41:44 2026 +0000
+
+    author: record round 14 changes
+
+commit 6eb4af150454743e07c568ad04b2bbd0439628dc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:41:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:41:41 2026 +0000
+
+    author: record round 14 changes
+
+commit d1e95882d34a84e13211131898e493289170a668
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:41:36 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:41:36 2026 +0000
+
+    author: record round 14 changes
+
+commit 25ebd2bbc09b334a6a8728d70121d74765aeca9c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:27:06 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:27:06 2026 +0000
+
+    author: record round 13 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c81a241161a604a2eef2265ef0e065b15b5ad102
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:26:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:26:58 2026 +0000
+
+    author: record round 13 changes
+
+ DESIGN.md | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
+
+commit d2053c1d1ee5e903e5f17d644e9d142604a6b462
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:26:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:26:37 2026 +0000
+
+    author: record round 13 changes
+
+ revision13.py   | 3 +++
+ search_body.inc | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+commit 99e78a3dc860617c81fb170ad0130bc526abfe16
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:26:20 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:26:20 2026 +0000
+
+    author: record round 13 changes
+
+commit 910ffa2b3602b424a3cbf9bf2db1f3d16d3ddaf3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:26:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:26:12 2026 +0000
+
+    author: record round 13 changes
+
+ STRATEGY.md | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+commit 0563fd1fc73663355562ff2ef11bf47dc78ab673
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:25:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:25:57 2026 +0000
+
+    author: record round 13 changes
+
+ search_body.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1ea003b3780b1e943a329e1d33f677c275475a36
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:25:42 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:25:42 2026 +0000
+
+    author: record round 13 changes
+
+ engine.cpp      | 19 ++++++++++++++++---
+ history.h       | 12 +++++++-----
+ move_picker.h   | 10 ++++++++++
+ parallel_tt.h   |  2 ++
+ search_body.inc | 23 +++++++++++++++--------
+ 5 files changed, 50 insertions(+), 16 deletions(-)
+
+commit 6a44e8452f5124639722fe2a8c10a74284dfc1a0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:25:33 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:25:33 2026 +0000
+
+    author: record round 13 changes
+
+ revision13.py | 55 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+commit 84ab1c5258eb97dd2393d7bff13a5456c6b26f88
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:45 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:45 2026 +0000
+
+    author: record round 13 changes
+
+commit d96be21677de3b85665704790f278bbb6fd84351
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:24 2026 +0000
+
+    author: record round 13 changes
+
+commit f6573be5c804d645b022335fe49a7f58849bc593
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:19 2026 +0000
+
+    author: record round 13 changes
+
+commit 362e251182cfe4234b5bf4ddd0955cbb300f82c7
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:17 2026 +0000
+
+    author: record round 13 changes
+
+commit 0f2489d716bf71f2bf25c4d3aabe88698a8247a5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:13 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:13 2026 +0000
+
+    author: record round 13 changes
+
+commit 9f9a85ebd96d2d87f6bff2c4c0416d5725fabad8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 16:24:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 16:24:07 2026 +0000
+
+    author: record round 13 changes
+
+commit 45eb2fa0614d8696a1dd2fde066a868fbc1733fb
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:55:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:55:07 2026 +0000
+
+    author: record round 12 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 82e985fbe6109669afcc46a03357d0163b733d21
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:54:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:54:52 2026 +0000
+
+    author: record round 12 changes
+
+ DESIGN.md | 38 ++++++++++++++++++--------------------
+ 1 file changed, 18 insertions(+), 20 deletions(-)
+
+commit f3d5e96bc75872175bf6509ea32260e039db1119
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:54:22 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:54:22 2026 +0000
+
+    author: record round 12 changes
+
+ STRATEGY.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit ffc89b0b6e433b130d54bd3134f9cdf5d172ad9d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:54:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:54:12 2026 +0000
+
+    author: record round 12 changes
+
+commit b2bf9058eea91b6699a7965065a26653db0e9cf8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:53:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:53:58 2026 +0000
+
+    author: record round 12 changes
+
+ engine.cpp      | 25 ++++++++++++++++++++++---
+ search_body.inc | 28 +++++++++++++++++++++++++++-
+ 2 files changed, 49 insertions(+), 4 deletions(-)
+
+commit a278d5d3da6a8c9206ae89323e6e81d60db2aa54
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:53:30 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:53:30 2026 +0000
+
+    author: record round 12 changes
+
+ revision12.py | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit 583488a633badcf29f85beb0b25df12245f9f9f6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:52:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:52:44 2026 +0000
+
+    author: record round 12 changes
+
+commit b081712e1409469135bcefaf15788eee07c094a5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:52:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:52:07 2026 +0000
+
+    author: record round 12 changes
+
+commit 4f7cc3aae548c25bd3da35f9dd58dc02faafafd8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:52:00 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:52:00 2026 +0000
+
+    author: record round 12 changes
+
+commit 64e9aa14c859d4d94ef422b16922f45232d08e22
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:51:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:51:57 2026 +0000
+
+    author: record round 12 changes
+
+commit 56f921b8a70b590290dccc9305fed8ad5ea10d8b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:51:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:51:53 2026 +0000
+
+    author: record round 12 changes
+
+commit 7a6dba730067f35db04de75b990e88443ffb4b55
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 15:51:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 15:51:49 2026 +0000
+
+    author: record round 12 changes
+
+commit 6105d5f10da4b5c16904f4f88ee144a7a53ad5b0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:56:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:56:25 2026 +0000
+
+    author: record round 11 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 439cb1c7b6e6ac31d31378df09099be7463f40fc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:56:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:56:10 2026 +0000
+
+    author: record round 11 changes
+
+ .gitignore | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 60d690944d51b76c93bd19fab4e8bea2c33ea674
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:55:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:55:58 2026 +0000
+
+    author: record round 11 changes
+
+ DESIGN.md | 39 +++++++++++++++++++++------------------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
+
+commit 1308f657edc026ba6c9730b779d8e5d18cf45a02
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:55:16 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:55:16 2026 +0000
+
+    author: record round 11 changes
+
+ STRATEGY.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 58106efbeda8946c7b4f635fd5e86508f41689f2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:55:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:55:04 2026 +0000
+
+    author: record round 11 changes
+
+commit 3f00651c71a42b5b987dab56a22d8dd347afd1d5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:54:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:54:57 2026 +0000
+
+    author: record round 11 changes
+
+commit 6a26cb3b80e7a1345cb455408618f63cdfed35b6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:54:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:54:25 2026 +0000
+
+    author: record round 11 changes
+
+ exchange.h | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+commit cf1636f9b6c79ec1ba774c0a64cc58c5ddf4cc75
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:54:06 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:54:06 2026 +0000
+
+    author: record round 11 changes
+
+ move_picker.h | 46 +++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 11 deletions(-)
+
+commit fc95ddfa4eaccf915dd4c50df4ce85cd770aed8c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:53:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:53:48 2026 +0000
+
+    author: record round 11 changes
+
+ engine.cpp      | 61 ++++++++++++++++++++++++++++++++++++++++++++-------------
+ parallel_tt.h   |  1 +
+ search_body.inc | 13 ++++++++----
+ 3 files changed, 57 insertions(+), 18 deletions(-)
+
+commit 0f8304938e9e9722016f5562454fb330aa3cfc83
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:53:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:53:43 2026 +0000
+
+    author: record round 11 changes
+
+ revision11.py | 82 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+
+commit 607b86ed88db57e22e5639234cd978cdb517b199
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:52:27 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:52:27 2026 +0000
+
+    author: record round 11 changes
+
+commit ba9ac0f4ab1c4bfd933b9287c911fa3acb548d61
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:52:16 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:52:16 2026 +0000
+
+    author: record round 11 changes
+
+commit bc9ec3a9a7a6aec2fd9813426cefab7b9132eb90
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:51:59 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:51:59 2026 +0000
+
+    author: record round 11 changes
+
+commit d675d51b16ae4b2f2e2a4b7d5dbfef5b17b5a7ad
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:51:56 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:51:56 2026 +0000
+
+    author: record round 11 changes
+
+commit 3431456cbebacf44c00bdfea82dc6c0558bb1017
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:51:50 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:51:50 2026 +0000
+
+    author: record round 11 changes
+
+commit b4576b3ea48de39afd2229eff8fe88732895472f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:51:46 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:51:46 2026 +0000
+
+    author: record round 11 changes
+
+commit 2b69a7940dc754eb03a0b9b0d32a5c35f3c3b00b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:51:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:51:39 2026 +0000
+
+    author: record round 11 changes
+
+commit 85c2331550b351bc7f63c637f9edb17be6283dd6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:16:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:16:01 2026 +0000
+
+    author: record round 10 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 40ac3c4b1eed5dc6713d3be4bfd9e0a6cedb8aa4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:15:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:15:47 2026 +0000
+
+    author: record round 10 changes
+
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 3490887615e9d9207a62c0a11ebe06dceaa8ff62
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:15:35 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:15:35 2026 +0000
+
+    author: record round 10 changes
+
+ DESIGN.md | 34 ++++++++++++++++++++--------------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
+
+commit 821b0cf1ed3149f62c4bf2a8b6afaaea274745b0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:15:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:15:10 2026 +0000
+
+    author: record round 10 changes
+
+ STRATEGY.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit d0d8d94b1dc0bee5e648c170dccd463fd8e464ac
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:14:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:14:49 2026 +0000
+
+    author: record round 10 changes
+
+commit 897dfee2893b48c316313a2e90ba03c59d94e3d4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:14:45 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:14:45 2026 +0000
+
+    author: record round 10 changes
+
+ engine.cpp      | 11 ++++++++---
+ parallel_tt.h   |  2 +-
+ search_body.inc |  4 ++--
+ 3 files changed, 11 insertions(+), 6 deletions(-)
+
+commit 2bf5cf77282bf1a766f47caf21d961998fee0a6d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:14:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:14:19 2026 +0000
+
+    author: record round 10 changes
+
+ move_picker.h | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit b4fccded974c4c99e40d25849cbdacad4607c8dc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:13:45 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:13:45 2026 +0000
+
+    author: record round 10 changes
+
+ board_tables.h | 4 ++++
+ engine.cpp     | 2 +-
+ pure_network.h | 2 +-
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+
+commit a78cbc24f23a5ea4b267a257e1d7e402cbde73b3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:13:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:13:14 2026 +0000
+
+    author: record round 10 changes
+
+ fast_sliders.h | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+commit d5038ddc56c25906be5a0e6c440c12b4b048a54b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:12:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:12:58 2026 +0000
+
+    author: record round 10 changes
+
+ classical_eval.h | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+commit e4bb023e2676e020ea781968b04e327644e3379d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:12:22 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:12:22 2026 +0000
+
+    author: record round 10 changes
+
+ board_tables.h |  5 ++++
+ engine.cpp     | 80 ++++++++++++++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 71 insertions(+), 14 deletions(-)
+
+commit 3e056f235b8b64beeccbc16c2ed31d24bbd1132e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:12:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:12:12 2026 +0000
+
+    author: record round 10 changes
+
+ improve10.py | 87 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+
+commit a476ec25846695159aa52d9a9518f08f09570141
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:11:21 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:11:21 2026 +0000
+
+    author: record round 10 changes
+
+commit 3e6fc749957b53275f64990341a4510a8c5d448b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:11:12 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:11:12 2026 +0000
+
+    author: record round 10 changes
+
+commit d6329538646d8a3d692f7d7e64ffa36da1d39c01
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:11:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:11:05 2026 +0000
+
+    author: record round 10 changes
+
+commit 492799a023cd10cbf12f79f00aa369cd5a46d2a1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:11:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:11:02 2026 +0000
+
+    author: record round 10 changes
+
+commit 50d9b795ad12dcb8c1103077f9ae53a00f5a7681
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 14:10:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 14:10:51 2026 +0000
+
+    author: record round 10 changes
+
+commit c0c2d77b2bfba03e3b5b513e43de91accec440d2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:52:06 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:52:06 2026 +0000
+
+    author: record round 9 changes
+
+ engine.json | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+commit 69758cea485207e2111d3ffa23a53c843b9914d7
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:51:56 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:51:56 2026 +0000
+
+    author: record round 9 changes
+
+ DESIGN.md | 36 +++++++++++++++---------------------
+ 1 file changed, 15 insertions(+), 21 deletions(-)
+
+commit 8bea2f37d9c4ad959750829e51db09478c8dae72
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:51:30 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:51:30 2026 +0000
+
+    author: record round 9 changes
+
+ STRATEGY.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit f5d2d802e8694d3379dbffd8dec22dca60e8d25d
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:51:23 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:51:23 2026 +0000
+
+    author: record round 9 changes
+
+ search_body.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ac3c43b11af0c7bfdc3100976d60b3ed9f8a52c1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:50:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:50:31 2026 +0000
+
+    author: record round 9 changes
+
+commit 1282411a9f7de7e01d8e02207d8f4bc3c4196765
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:50:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:50:08 2026 +0000
+
+    author: record round 9 changes
+
+ parallel_tt.h | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+commit 797ce265cebb1c04d9a9f5ad32c88cf819de39f9
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:49:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:49:49 2026 +0000
+
+    author: record round 9 changes
+
+ engine.cpp     | 42 ++++++++++++++++++++++++++++++------------
+ pure_network.h | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+), 12 deletions(-)
+
+commit 3323705fe890176c6a12e2fb8d667a23ef83fcff
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:49:45 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:49:45 2026 +0000
+
+    author: record round 9 changes
+
+ revise.py | 57 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+
+commit c5f3613c389e830af2841ee2acedf27be31f2573
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:48:38 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:48:38 2026 +0000
+
+    author: record round 9 changes
+
+commit 89744e7e9a501dc6960aafd84439722fd6d8a648
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:48:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:48:08 2026 +0000
+
+    author: record round 9 changes
+
+commit 1b8c587ad07b806ec20cb340e8db5b2bf92c9821
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:47:46 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:47:46 2026 +0000
+
+    author: record round 9 changes
+
+commit 5f4a32554040bcf48b392c0e7d86df54bc2cbac0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:33:03 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:33:03 2026 +0000
+
+    author: record round 8 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit f904c72f9d059e721e31c9e1b40c7ea266eed9c8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:32:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:32:52 2026 +0000
+
+    author: record round 8 changes
+
+commit 90f7fe10194cb66aa59bccf9b2adef474afc2fec
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:32:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:32:48 2026 +0000
+
+    author: record round 8 changes
+
+commit da5d77397925a8589781c569533c5684e07ceee8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:32:42 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:32:42 2026 +0000
+
+    author: record round 8 changes
+
+ DESIGN.md | 37 +++++++++++++++++--------------------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
+
+commit 40208f4701a03490a4aed3527bf96ef140c4bf17
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:32:13 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:32:13 2026 +0000
+
+    author: record round 8 changes
+
+commit 131d4ac30c1a8f8c799c38d4d094bed75c084a19
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:32:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:32:08 2026 +0000
+
+    author: record round 8 changes
+
+ extra_net.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit e4d771a76bb3f34245bb53b2b44a375fd8c9f5d6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:31:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:31:37 2026 +0000
+
+    author: record round 8 changes
+
+commit 7d11b8db364d3a7a26591929f8f580d17824bc53
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:31:32 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:31:32 2026 +0000
+
+    author: record round 8 changes
+
+ engine.cpp | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+commit 085c01acd2203465d1d21fcba7f9a55762bf0943
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:31:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:31:26 2026 +0000
+
+    author: record round 8 changes
+
+ history.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+commit 86a8da0aea0f001c99304a61ffc984c32034a64e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:31:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:31:17 2026 +0000
+
+    author: record round 8 changes
+
+ search_body.inc | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+
+commit e7940812e4039ef4598b1df0df7a237c749f68c2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:30:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:30:44 2026 +0000
+
+    author: record round 8 changes
+
+commit a206e33f766cabbc72cb1cc7f62faabb4af53067
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:29:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:29:52 2026 +0000
+
+    author: record round 8 changes
+
+ extra_net.h   | 39 ++++++++++++++++++++++++++++++++++++++-
+ parallel_tt.h |  1 +
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+
+commit 1b3f4312549b41ba97257856f7334da4bf542ae4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:29:16 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:29:16 2026 +0000
+
+    author: record round 8 changes
+
+commit 2c4e25bc541ef5bfa23a65406121eb26a1faf11a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:28:49 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:28:49 2026 +0000
+
+    author: record round 8 changes
+
+commit 021df5758d58fc276948540cb1a93d0f313b0f2e
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:28:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:28:39 2026 +0000
+
+    author: record round 8 changes
+
+commit 799f83e2f864f0c20fe0c1236db672cdd10c3851
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:28:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:28:34 2026 +0000
+
+    author: record round 8 changes
+
+commit cf34d6bbb7b1ce042dc621f56c9bd027e722f145
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:28:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:28:31 2026 +0000
+
+    author: record round 8 changes
+
+commit acbc97cf046886b38cf2c31d2f426671acef1802
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 13:28:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 13:28:26 2026 +0000
+
+    author: record round 8 changes
+
+commit 9744a6493203a782714207f37c326386c8ca2259
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:56:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:56:55 2026 +0000
+
+    author: record round 7 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 43fe51d1fc1bda6db49faa2522b66f8b073667bf
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:56:39 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:56:39 2026 +0000
+
+    author: record round 7 changes
+
+ DESIGN.md | 39 +++++++++++++++++++++------------------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
+
+commit 840f9ce6bb3259eb1a5d6758c746cb8b6bc74244
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:56:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:56:14 2026 +0000
+
+    author: record round 7 changes
+
+ engine.cpp         |  5 ++--
+ revise.py          | 73 ------------------------------------------------------
+ search_revision.py | 57 ------------------------------------------
+ 3 files changed, 2 insertions(+), 133 deletions(-)
+
+commit 8456e4ae6dcd93654c1ed1af3b9593263e7c4e28
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:54:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:54:41 2026 +0000
+
+    author: record round 7 changes
+
+commit 5e049bcfab47e774341c9c4d5833a70091c900d0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:53:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:53:19 2026 +0000
+
+    author: record round 7 changes
+
+ engine.cpp | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit fee712468db9b5b753e81a41fd1bcc50a70fd828
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:52:18 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:52:18 2026 +0000
+
+    author: record round 7 changes
+
+ exchange.h | 45 +++++++++++++++++++++++++--------------------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
+
+commit cfc94c5f2b9c8a1922f9d2136401b72455649c7a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:51:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:51:48 2026 +0000
+
+    author: record round 7 changes
+
+commit c833f136a620b130d515ea12d03b3882000128c5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:50:24 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:50:24 2026 +0000
+
+    author: record round 7 changes
+
+ engine.cpp | 57 +++++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 16 deletions(-)
+
+commit 0eaf9bde48a7e10575a99014f3f6f21aef172cc2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:50:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:50:04 2026 +0000
+
+    author: record round 7 changes
+
+ search_revision.py | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+
+commit eecdb44e724fd140f92f56662d71d436b87c2501
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:49:22 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:49:22 2026 +0000
+
+    author: record round 7 changes
+
+ parallel_tt.h | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+commit 703599e9380367c251f09ac75a1515fdd2ce4f59
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:48:53 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:48:53 2026 +0000
+
+    author: record round 7 changes
+
+ engine.cpp | 67 ++++++++++++++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 57 insertions(+), 10 deletions(-)
+
+commit da2f2ad3f476893ec0fa004dd102b39df82132ed
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:48:29 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:48:29 2026 +0000
+
+    author: record round 7 changes
+
+ revise.py | 73 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+
+commit 2dd276d245281903c307fa1cc39f64de09ec84e3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:47:45 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:47:45 2026 +0000
+
+    author: record round 7 changes
+
+ board_tables.h | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+commit 33f4db90fbd1fa1ae2566d6952c22dac091af937
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:47:29 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:47:29 2026 +0000
+
+    author: record round 7 changes
+
+commit a5270d272b7d7c6a2241f833b6581a6da319e2a9
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:45:54 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:45:54 2026 +0000
+
+    author: record round 7 changes
+
+commit 50d3b8adc1091d44741eba04f21f9397068ef1a3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:45:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:45:41 2026 +0000
+
+    author: record round 7 changes
+
+commit 3153c20e49e3564149afff2bd9416f1780a33eee
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:44:17 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:44:17 2026 +0000
+
+    author: record round 7 changes
+
+commit 187c8b88f9dab861f38d3ba4dcf38e18a02c45bd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:44:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:44:15 2026 +0000
+
+    author: record round 7 changes
+
+commit c5a9eb261d55b2556303f32c559d3dcd398f2340
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:42:42 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:42:42 2026 +0000
+
+    author: record round 7 changes
+
+commit 23b891668d45fe3c568f5b78cb2d2ce9f8f5b1cd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:39:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:39:55 2026 +0000
+
+    author: record round 7 changes
+
+commit edb98e4a1399a2203056689a9479c2947d244e46
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:31:46 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:31:46 2026 +0000
+
+    author: record round 6 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit b073b8bf09275176a07ff6d5f103f81c4804b9d6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:31:34 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:31:34 2026 +0000
+
+    author: record round 6 changes
+
+ DESIGN.md | 32 +++++++++++++++++++-------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+commit bb83bc31b7ed719838164aa9108608d068dafa18
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:31:04 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:31:04 2026 +0000
+
+    author: record round 6 changes
+
+commit 29ca46302fbdee5a2610630575856c69e4b1ac4c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:29:27 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:29:27 2026 +0000
+
+    author: record round 6 changes
+
+ engine.cpp  | 37 ++++++++++++++++++++++++++++++++-----
+ extra_net.h | 29 ++++++++++++-----------------
+ 2 files changed, 44 insertions(+), 22 deletions(-)
+
+commit 5b1e42c823026195e6867fc811616fdb4c07d863
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:27:54 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:27:54 2026 +0000
+
+    author: record round 6 changes
+
+commit e09053a2c5961cc362e32a6c0bee467537d7031a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:26:15 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:26:15 2026 +0000
+
+    author: record round 6 changes
+
+commit a227986a2befe3979fe9e6f24910d4cc4905d1c3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:26:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:26:01 2026 +0000
+
+    author: record round 6 changes
+
+commit 0312dfe53b00c8c493418d0ba5f2b7e4418eb933
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:24:32 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:24:32 2026 +0000
+
+    author: record round 6 changes
+
+commit 75a0187a0b191ef21f64967f10c436250a51ac00
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:23:07 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:23:07 2026 +0000
+
+    author: record round 6 changes
+
+commit 67933ad3aedf2adb777c05acf16908162f2bc34b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:21:42 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:21:42 2026 +0000
+
+    author: record round 6 changes
+
+commit 3f2fc4cb158f630e434e29fdf58620362713f11b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:13:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:13:44 2026 +0000
+
+    author: record round 5 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit d57b469ceee11dd70395d4c33ac97dff628753b4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:13:35 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:13:35 2026 +0000
+
+    author: record round 5 changes
+
+ DESIGN.md | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+commit a8ec38061028f427679ba5b0229ddaf66ef123d1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:13:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:13:14 2026 +0000
+
+    author: record round 5 changes
+
+commit c0d52f40986a4294dc205e664eed1a9d89d6ada1
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:10:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:10:47 2026 +0000
+
+    author: record round 5 changes
+
+ engine.cpp  | 20 ++++++++++++++------
+ extra_net.h | 20 ++++++++++++++++++--
+ 2 files changed, 32 insertions(+), 8 deletions(-)
+
+commit 4b14e26a8454e63f10e81d1b5b49e49ce6c75aaa
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 12:08:28 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 12:08:28 2026 +0000
+
+    author: record round 5 changes
+
+commit 10dbfccb2a36915a42a62044d00e1109037c1321
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:48:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:48:48 2026 +0000
+
+    author: record round 4 changes
+
+ engine.json | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+commit a628d893799a390be4901b35863109aedc41164b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:48:37 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:48:37 2026 +0000
+
+    author: record round 4 changes
+
+ DESIGN.md | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+commit cda62b88bdf06fe9c5e71d87f75d1fd3488608fc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:48:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:48:05 2026 +0000
+
+    author: record round 4 changes
+
+ engine.cpp  | 5 +++--
+ extra_net.h | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+commit 33e03f0f1ee49af8aadf06120c6e8e27b444c618
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:44:54 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:44:54 2026 +0000
+
+    author: record round 4 changes
+
+ engine.cpp  | 51 +++++++++++++++++++++++++++++++++++++++++++++------
+ extra_net.h | 22 +++++++++++++++++++++-
+ 2 files changed, 66 insertions(+), 7 deletions(-)
+
+commit 72712124ea2987a81ac37b5eb517987db9134266
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:41:44 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:41:44 2026 +0000
+
+    author: record round 4 changes
+
+commit 932baf49857e700d96f7c1281532788a13fa24c2
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:40:11 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:40:11 2026 +0000
+
+    author: record round 4 changes
+
+commit 55f4516ac91af7f7c21218ef972d32c9a910b711
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:38:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:38:43 2026 +0000
+
+    author: record round 4 changes
+
+commit 6276cb4cdc072078b8c3c3df1d7361e144f2b6ae
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:37:21 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:37:21 2026 +0000
+
+    author: record round 4 changes
+
+commit 867e3ec3a5e9ec7ae67aa4a1ecd342ef154013ab
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:36:19 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:36:19 2026 +0000
+
+    author: record round 4 changes
+
+commit 4b29f06d2f2221cdfea052b0de58011e28a43d39
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:15:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:15:25 2026 +0000
+
+    author: record round 3 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 8049fcbcba84974052f4be3c4aca378bcf7cf629
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:15:14 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:15:14 2026 +0000
+
+    author: record round 3 changes
+
+commit a6c197944df9401a149c970ff70def0016391961
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:14:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:14:31 2026 +0000
+
+    author: record round 3 changes
+
+ DESIGN.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+commit 1d59dd3bc3ff6f6423f37346447186500d8dce36
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:14:02 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:14:02 2026 +0000
+
+    author: record round 3 changes
+
+ engine.cpp | 6 ++++--
+ exchange.h | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+commit 541cd618a87e9088b0e8138e8a0a708adcf72aa3
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:12:42 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:12:42 2026 +0000
+
+    author: record round 3 changes
+
+ exchange.h | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+commit 62ec2d263ffc7a0b37a5be236df9b72d78ba8aba
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:12:23 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:12:23 2026 +0000
+
+    author: record round 3 changes
+
+ engine.cpp | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+commit 35561898b42afdd6cd7aab7c6027f4e591a19788
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:12:03 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:12:03 2026 +0000
+
+    author: record round 3 changes
+
+ extra_net.h | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+commit b32f568b719f6f4c5cab116d55836b201ed2a21b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:11:10 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:11:10 2026 +0000
+
+    author: record round 3 changes
+
+commit ed0315d24d3b962f3cbc99b82f1f97059a5a018b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:09:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:09:47 2026 +0000
+
+    author: record round 3 changes
+
+commit 61d979d2f347a5e7a75a071d140a6f6bb49f6efb
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:08:29 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:08:29 2026 +0000
+
+    author: record round 3 changes
+
+commit 917a5cd384dd1c23195740622687fa43813551cc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:07:21 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:07:21 2026 +0000
+
+    author: record round 3 changes
+
+commit 4b01966998d7ab7e5e63f9704c091c342a0a518f
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:04:31 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:04:31 2026 +0000
+
+    author: record round 3 changes
+
+commit 7e6ca5e6c92224db5a07220f86a27322449147a0
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 11:02:01 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 11:02:01 2026 +0000
+
+    author: record round 3 changes
+
+commit 80bd2b523369b84da92cb9267b3cb1c9f7549a98
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:54:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:54:47 2026 +0000
+
+    author: record round 3 changes
+
+commit 862a78e77f4690d66d8483fbede47dca3e4f5dfb
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:58 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:58 2026 +0000
+
+    author: record round 2 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit aa003d736e507d9989136fd462b1f50235c0163c
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:51 2026 +0000
+
+    author: record round 2 changes
+
+ run.sh | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit d7c2c3ad6c5ad09b2a62b312c73319d1e57d0ec8
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:48 2026 +0000
+
+    author: record round 2 changes
+
+ run.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit b594eac882a732c07e78b5523d8a3b18c353ca23
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:35 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:35 2026 +0000
+
+    author: record round 2 changes
+
+ .tmp/xcrun_db | Bin 491 -> 0 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 29a841837ee6c75eaa77506e30beab043bb03ecc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:30 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:30 2026 +0000
+
+    author: record round 2 changes
+
+ .tmp/astra-open-0001-f879651839cf.tar | Bin 276480 -> 0 bytes
+ .tmp/xcrun_db                         | Bin 657 -> 491 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 934853b4709721b8a8b15e128ab68aca39c28d87
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:45:25 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:45:25 2026 +0000
+
+    author: record round 2 changes
+
+ .tmp/astra-open-0001-f879651839cf.tar | Bin 0 -> 276480 bytes
+ .tmp/xcrun_db                         | Bin 0 -> 657 bytes
+ engine                                | Bin 125528 -> 0 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 8555d6a03020a7615751265152b890db7fffbe41
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:44:52 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:44:52 2026 +0000
+
+    author: record round 2 changes
+
+commit 4d147d8900e93e240869a6eddaabe8c5438084fc
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:44:48 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:44:48 2026 +0000
+
+    author: record round 2 changes
+
+commit 7554f276271ca140c681fdd3e8b7b7c0270123f7
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:44:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:44:43 2026 +0000
+
+    author: record round 2 changes
+
+commit f879651839cf4f32d51f85df06c95c04b5b799f4
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:42:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:42:47 2026 +0000
+
+    author: record round 1 changes
+
+ engine.json | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+commit 2cbe06338db8c5e3a76399ca24ac3407ebe44e0a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:42:29 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:42:29 2026 +0000
+
+    author: record round 1 changes
+
+ engine | Bin 0 -> 125528 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit d845480a09339b47879d768eb960ac78669d3ae9
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:42:16 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:42:16 2026 +0000
+
+    author: record round 1 changes
+
+ engine.cpp | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+commit d077efe24dcce74eac35dab1c28618507af4bc14
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:40:41 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:40:41 2026 +0000
+
+    author: record round 1 changes
+
+ network.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+commit b25fdd6c052e79ab0d4681695c4fd1e6579486fd
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:40:26 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:40:26 2026 +0000
+
+    author: record round 1 changes
+
+commit 57c583c3200d31cda43e33df2762311b461f0af7
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:39:57 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:39:57 2026 +0000
+
+    author: record round 1 changes
+
+commit 99725245e0cac962a878ca405e14a3146bd48cc5
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:39:51 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:39:51 2026 +0000
+
+    author: record round 1 changes
+
+commit d9f6fd66c2b2d16f216a067fafdca650f87a8b69
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:12:08 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:12:08 2026 +0000
+
+    author: record round 1 changes
+
+commit d15762a1ad149c1c6ff9a7852ee50738401ead45
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:12:03 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:12:03 2026 +0000
+
+    author: record round 1 changes
+
+commit f48497a6a7b677e72980ac0ee52f71287df3b381
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:11:55 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:11:55 2026 +0000
+
+    author: record round 1 changes
+
+commit 555e284e8fda483715ba9614e5213b12b03aadf6
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:11:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:11:47 2026 +0000
+
+    author: record round 1 changes
+
+commit fe520be0368912864bb5ecebe0f2e72916db094a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:04:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:04:05 2026 +0000
+
+    author: record round 1 changes
+
+commit 19eff361e0a19db9fd0c0999780f6b3f1040b398
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 10:02:05 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 10:02:05 2026 +0000
+
+    author: record round 1 changes
+
+commit d7d98792c47c9b17da7a89c44ea69770f1b3d2bb
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 09:57:30 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 09:57:30 2026 +0000
+
+    author: record round 1 changes
+
+commit 25f4895973c8ee9287111dd413973e8240d5b36b
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 09:23:47 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 09:23:47 2026 +0000
+
+    author: record round 1 changes
+
+commit 36d037f215059de246d3aa01cfc562885b56109a
+Author:     astra <author@invalid>
+AuthorDate: Sat Nov 28 09:02:43 2026 +0000
+Commit:     astra <author@invalid>
+CommitDate: Sat Nov 28 09:02:43 2026 +0000
+
+    author: record round 1 changes
+
+ weights.npz | Bin 0 -> 54842 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)

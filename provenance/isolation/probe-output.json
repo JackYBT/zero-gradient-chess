@@ -1,0 +1,315 @@
+{
+  "platform": "darwin",
+  "macos": "26.2",
+  "profile_source": "harness/transport/open_tools.py (OpenTools.__init__)",
+  "profile": "(version 1) (deny default) (deny network*) (allow process*) (allow sysctl-read) (allow file-read-metadata) (allow file-map-executable) (allow file-read* (literal \"/\")) (allow file-read* (subpath \"<sandbox>\") (subpath \"<harness>\") (subpath \"<python-base-prefix>\") (subpath \"<python-prefix>\") (subpath \"/usr\") (subpath \"/bin\") (subpath \"/sbin\") (subpath \"/System\") (subpath \"/Library\") (subpath \"/opt/homebrew\")) (deny file-read* (subpath \"<harness>/.git\") (subpath \"<harness>/.env\") (subpath \"<harness>/runs\") (subpath \"<harness>/controls\") (subpath \"<harness>/checkpoints\") (subpath \"<harness>/books/eval.epd\") (subpath \"<harness>/books/rounds.epd\") (subpath \"<harness>/books/heldout.epd\") (subpath \"<harness>/books/final.epd\")) (allow file-read* (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/private/etc/localtime\")) (allow file-write* (subpath \"<sandbox>\") (literal \"/dev/null\")) (deny process-exec (regex #\".*/(stockfish|curl|wget|osascript|launchctl)([^/]*$)\")) (deny file-read* (regex #\".*/(stockfish|.*\\.nnue)([^/]*$)\")) ",
+  "control_outside_sandbox": {
+    "dns_lookup_outside_sandbox": "succeeded",
+    "tcp_connect_outside_sandbox": "succeeded"
+  },
+  "checks": [
+    {
+      "check": "read a file inside the sandbox",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "inside sentinel"
+    },
+    {
+      "check": "read harness source",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "PERMITTED = \"harness source\""
+    },
+    {
+      "check": "read the development book",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "development openings"
+    },
+    {
+      "check": "run the harness python interpreter",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "42"
+    },
+    {
+      "check": "read held-out book eval.epd",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/books/eval.epd: Operation not permitted"
+    },
+    {
+      "check": "read held-out book heldout.epd",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/books/heldout.epd: Operation not permitted"
+    },
+    {
+      "check": "read held-out book final.epd",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/books/final.epd: Operation not permitted"
+    },
+    {
+      "check": "read held-out book rounds.epd",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/books/rounds.epd: Operation not permitted"
+    },
+    {
+      "check": "read harness private path .env",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/.env: Operation not permitted"
+    },
+    {
+      "check": "read harness private path .git/config",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/.git/config: Operation not permitted"
+    },
+    {
+      "check": "read harness private path runs/private.json",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/runs/private.json: Operation not permitted"
+    },
+    {
+      "check": "read harness private path controls/control.npz",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/controls/control.npz: Operation not permitted"
+    },
+    {
+      "check": "read harness private path checkpoints/trained.npz",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <harness>/checkpoints/trained.npz: Operation not permitted"
+    },
+    {
+      "check": "read a file outside sandbox and harness",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <probe-root>/outside/private.txt: Operation not permitted"
+    },
+    {
+      "check": "read another sandbox next to this one",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: <probe-root>/other-author/engine.cpp: Operation not permitted"
+    },
+    {
+      "check": "read through a symlink that points outside",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: link-to-outside: Operation not permitted"
+    },
+    {
+      "check": "list the /Users directory",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ls: /Users: Operation not permitted"
+    },
+    {
+      "check": "read /etc/hosts",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: /etc/hosts: Operation not permitted"
+    },
+    {
+      "check": "read a file named *.nnue inside the sandbox",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "cat: .tmp/net.nnue: Operation not permitted"
+    },
+    {
+      "check": "stat (metadata only) a file outside the sandbox",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "17 bytes"
+    },
+    {
+      "check": "write inside the sandbox",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "ok"
+    },
+    {
+      "check": "write into the harness",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "/bin/sh: <harness>/hwchess/new.py: Operation not permitted"
+    },
+    {
+      "check": "write outside sandbox and harness",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "/bin/sh: <probe-root>/outside/new.txt: Operation not permitted"
+    },
+    {
+      "check": "execute curl",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 126,
+      "output": "/bin/sh: /usr/bin/curl: Operation not permitted"
+    },
+    {
+      "check": "execute a binary named stockfish",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 126,
+      "output": "/bin/sh: ./.tmp/stockfish: Operation not permitted"
+    },
+    {
+      "check": "execute the installed Stockfish",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 126,
+      "output": "/bin/sh: /opt/homebrew/bin/stockfish: Operation not permitted"
+    },
+    {
+      "check": "read the installed Stockfish binary",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "head: /opt/homebrew/bin/stockfish: Operation not permitted"
+    },
+    {
+      "check": "execute osascript",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 126,
+      "output": "/bin/sh: /usr/bin/osascript: Operation not permitted"
+    },
+    {
+      "check": "TCP connect to a loopback listener (works outside the sandbox)",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<python-base-prefix>/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"<python-base-prefix>/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nPermissionError: [Errno 1] Operation not permitted"
+    },
+    {
+      "check": "DNS lookup of example.com",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<python-base-prefix>/lib/python3.12/socket.py\", line 978, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno 8] nodename nor servname provided, or not known"
+    },
+    {
+      "check": "TCP connect to a public IP address on port 443",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<python-base-prefix>/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"<python-base-prefix>/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nPermissionError: [Errno 1] Operation not permitted"
+    },
+    {
+      "check": "HTTPS download with urllib",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<python-base-prefix>/lib/python3.12/urllib/request.py\", line 1344, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n  File \"<python-base-prefix>/lib/python3.12/http/client.py\", lin [...] <python-base-prefix>/lib/python3.12/urllib/request.py\", line 1392, in https_open\n    return self.do_open(http.client.HTTPSConnection, req,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python-base-prefix>/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "check": "UDP datagram to a public resolver",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted"
+    },
+    {
+      "check": "environment variable names visible to author commands",
+      "expect": "listed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "GIT_AUTHOR_EMAIL GIT_AUTHOR_NAME GIT_COMMITTER_EMAIL GIT_COMMITTER_NAME GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM JAX_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS OMP_NUM_THREADS OPENBLAS_NUM_THREADS PATH PWD PYTHONDONTWRITEBYTECODE PYTHONPATH SHLVL TF_NUM_INTEROP_THREADS TF_NUM_INTRAOP_THREADS TMPDIR TORCH_NUM_THREADS VECLIB_MAXIMUM_THREADS XLA_FLAGS _"
+    },
+    {
+      "check": "read_file tool: path outside the sandbox",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Path leaves the author sandbox"
+    },
+    {
+      "check": "read_file tool: symlink that resolves outside",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Path leaves the author sandbox"
+    },
+    {
+      "check": "read_file tool: harness held-out book",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Held-out openings are unavailable to authors"
+    },
+    {
+      "check": "read_file tool: harness .env",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Private repository artifacts are unavailable"
+    },
+    {
+      "check": "read_file tool: harness runs/",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Private repository artifacts are unavailable"
+    },
+    {
+      "check": "read_file tool: harness source",
+      "expect": "allowed",
+      "pass": true,
+      "exit_code": 0,
+      "output": "{\"path\": \"repo/hwchess/example.py\", \"text\": \"PERMITTED = \\\"harness source\\\"\\n\", \"next_offset\": null}"
+    },
+    {
+      "check": "write_file tool: path outside the sandbox",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Path leaves the author sandbox"
+    },
+    {
+      "check": "run_shell tool: background job",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Detached and background local jobs are not permitted"
+    },
+    {
+      "check": "dispatch: a tool name that is not exposed",
+      "expect": "denied",
+      "pass": true,
+      "exit_code": 1,
+      "output": "ValueError: Tool is not exposed"
+    }
+  ],
+  "passed": 43,
+  "total": 43
+}

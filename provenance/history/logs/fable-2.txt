@@ -1,0 +1,3473 @@
+commit aa27b841a3d713230e544a9bb988dfd8cfa0d5c8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:21:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:21:34 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit c4e240be92eb47d9ffb09bcc9c198c2ec846957c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:21:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:21:33 2026 +0000
+
+    author: record round 1005 changes
+
+ STRATEGY.md | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+commit 2acedd780f1d57b3ece084c445528b7c46eca1e7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:20:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:20:46 2026 +0000
+
+    author: record round 1005 changes
+
+commit fdeb5600f05b70e274fdf112ec2e4929c34d8f99
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:20:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:20:40 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5eb828700504ea62f40b723db1a32f1364130fc3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:20:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:20:19 2026 +0000
+
+    author: record round 1005 changes
+
+commit fd9c4342fd31e1b4200860dd6c33c2de9089e603
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:15:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:15:42 2026 +0000
+
+    author: record round 1005 changes
+
+commit 28ec6a14ea2d4075c5c711f8d329172314efae0d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:15:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:15:36 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1427c1b090e00c4ace1d41819c4f8765aeff75f3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:52 2026 +0000
+
+    author: record round 1005 changes
+
+commit 8a904903714671200ecfe3c512e585e59c5f848e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:39 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 3a8a6269a987427c835ed0c35084e459c4bfb562
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:39 2026 +0000
+
+    exp cont4
+
+ engine.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit dc1f3aa7f27839bb1a2b05ff2b037321fca1baa0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:35 2026 +0000
+
+    exp nmp_d3
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 0967a703052cd5f5ca90b4378c71d10ab62f9565
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:31 2026 +0000
+
+    exp rfp85
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 77bd036ec7d916978bdc7e55d722ab195bd05dc5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:27 2026 +0000
+
+    exp tm18
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 4f2a3374eca2081497cfd61a79bc3a77c7fffa6a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:23 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:23 2026 +0000
+
+    exp lmr_less
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ac556355e0d55340223cd77e005ae3ea05e7503a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:20 2026 +0000
+
+    exp lmr_more
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 4458c8bdd5961fc65ec9db4cc486a54c6cb1eb40
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:16 2026 +0000
+
+    exp chkext_none
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2b912dc5ed0f0714071bcbcde626f49df97a76d1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:14:12 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:14:12 2026 +0000
+
+    exp chkext_limited
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 78c91865ce9d19acfbe6b1ce74c5241af6d7dda1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:13:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:13:53 2026 +0000
+
+    author: record round 1005 changes
+
+commit 94abf11d7a48d4bc223c160eae61a22c7366063d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:13:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:13:34 2026 +0000
+
+    author: record round 1005 changes
+
+commit 840d65de1f9c7ecc7846184caafc354ac0168900
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:13:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:13:02 2026 +0000
+
+    author: record round 1005 changes
+
+commit 2d368265dadd9e1e019e417a013e9db4c285a6f7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:12:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:12:31 2026 +0000
+
+    author: record round 1005 changes
+
+commit e2af4c7e9baa195c506a4987c8673b3c7c28ac30
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:12:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:12:11 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5264d02c876ce496529db1517a10e20a13c30332
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:11:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:11:51 2026 +0000
+
+    author: record round 1005 changes
+
+commit a2a1a46e1e1776471374c3c854c9a780763ca9a1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:11:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:11:35 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5ffcdb4eeb22493c38a0887bcc813afe22faa515
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:11:23 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:11:23 2026 +0000
+
+    author: record round 1005 changes
+
+commit c88dda6baa8a401fab66dd5892564fe78bcb8d33
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:11:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:11:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit f393a381f29ac3bf99d47846211578241f67c96a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:57 2026 +0000
+
+    author: record round 1005 changes
+
+commit e44c07e1d88ec5122be92fc614b11514b9bb2aae
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:51 2026 +0000
+
+    author: record round 1005 changes
+
+commit 349a0c9d3d4e6bf1f92a112d98a2d455e300f6a9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:47 2026 +0000
+
+    author: record round 1005 changes
+
+commit feaf7731e7ce75d235eb1ed35ea0de4d14c0a6c3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:39 2026 +0000
+
+    author: record round 1005 changes
+
+commit d43cae5903969ba4b4e8e4960d2c3848fd2c7dec
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:34 2026 +0000
+
+    author: record round 1005 changes
+
+commit 10e3cbdfcfc80f9815985b3df35f9c6a474be688
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:10:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:10:27 2026 +0000
+
+    author: record round 1005 changes
+
+commit caba6f7c1ea6d7048e3f31fdba9cb8bdcf5bd163
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:08:25 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:08:25 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 43c92eb34b37922cfdf2862bf39e9689af46f44e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:07:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:07:43 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 11273deef70a1603e34832ae9c216765f2f20cef
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:07:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:07:33 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit bb388ed5c24b4dbde0a363b0a728a615c54a9c7d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:05:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:05:50 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+commit 07ef16303ab640959aacd72a48f05d6a914aabf7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:05:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:05:02 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+commit 569d0ad214cb0283c0b17afa644f0fab88ad1952
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 11:02:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 11:02:51 2026 +0000
+
+    author: record round 1005 changes
+
+commit 7288f825091e6db5e7526675272bbac5cf02a4ab
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:57:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:57:58 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+commit 8cf1272abb716135dce2527de7df047a7ddd0c73
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:56:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:56:39 2026 +0000
+
+    author: record round 1005 changes
+
+commit 9013c152668155bf2adc3170a0f0437163fcb396
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:50:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:50:59 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+commit 46fbdcb68072eb63cd33513d444605258d59266c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:50:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:50:47 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit c0994ae9cfb15ae39a498163ce17eb8b67257753
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:49:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:49:37 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 09d6400659e85ea373e94f71ee1765ad72397607
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:48:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:48:49 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 4da879900958a789b8c887a605fe29ed3c41516a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:48:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:48:38 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit ca028f29c8a8cca9552920a2a9ce911dc621ee1d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:46:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:46:29 2026 +0000
+
+    author: record round 1005 changes
+
+commit 6a7ff227aa1f2ab30393bfc7ae5d39eb8e5f5dad
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:46:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:46:17 2026 +0000
+
+    author: record round 1005 changes
+
+commit 8a5a27830c8eba387f4293de8152743dfdade89f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:46:00 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:46:00 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1a8e74b6e6c58ae30001b02a8550355df084ffd4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:45:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:45:49 2026 +0000
+
+    author: record round 1005 changes
+
+commit 66fbca41bad57bde459d4031b02be983effd545f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:44:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:44:50 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 41 ++---------------------------------------
+ 1 file changed, 2 insertions(+), 39 deletions(-)
+
+commit 4cceacd83ab81fc9dbac5f2766c2702a806b583e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:43:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:43:41 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+commit d90750ceb371e0c64d40db09e8a55a0f3e0a08c5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:43:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:43:02 2026 +0000
+
+    author: record round 1005 changes
+
+commit 613d285514f035941aa8585c769c8f13b65a9b16
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:41:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:41:20 2026 +0000
+
+    author: record round 1005 changes
+
+commit f4dd7fff895a2dde4b644b4d53a9645de1c02317
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:40:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:40:33 2026 +0000
+
+    author: record round 1005 changes
+
+commit 7a755f013c7de8b271112080bfbf2d22a91c89da
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:39:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:39:30 2026 +0000
+
+    author: record round 1005 changes
+
+commit 743956e3632565d6f82ca6c23f9a7b8db5f472a1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:38:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:38:52 2026 +0000
+
+    author: record round 1005 changes
+
+commit 551b060edeaeb7d0ac01468ff2be43b18e566568
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:38:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:38:20 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 56 ++++++++++++++++++++++++++++++++++++--------------------
+ 1 file changed, 36 insertions(+), 20 deletions(-)
+
+commit 70b690dc077def975b300646a52546c62b3d7a70
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:37:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:37:46 2026 +0000
+
+    author: record round 1005 changes
+
+commit d0d3557dedfcda7fd1c4371004a15553411c943d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:37:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:37:09 2026 +0000
+
+    author: record round 1005 changes
+
+commit e811a9a7e2a553268a8e56895a77a90fda11f997
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:37:04 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:37:04 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 51 +++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 39 insertions(+), 12 deletions(-)
+
+commit 5f0e7363869cc4d08b205eec1c03a48525a2795d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:36:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:36:13 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5a7fa6cdfc2e2810a788235265f5dc7e6090de13
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:35:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:35:30 2026 +0000
+
+    author: record round 1005 changes
+
+commit b1d7e2be7dde1316338f6149617ff0ee539524bc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:35:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:35:02 2026 +0000
+
+    author: record round 1005 changes
+
+commit 2cc9d55c806a6b074f91acccd652191528fc73de
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:34:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:34:43 2026 +0000
+
+    author: record round 1005 changes
+
+commit fca4aa10d5ad4bf23331ed2766287b2d57e2775c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:34:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:34:26 2026 +0000
+
+    author: record round 1005 changes
+
+commit af19b222a014430a5cea0da31ad5bf93595c6712
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:33:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:33:27 2026 +0000
+
+    author: record round 1005 changes
+
+commit 613fbb50478e37fd2be2a4e64b81fad541de2617
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:33:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:33:17 2026 +0000
+
+    author: record round 1005 changes
+
+commit 871f0f2215152c320ccbcad273d02fb50a448e47
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:33:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:33:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit 291e85311741aa2d21d3c7033c378755c22d605c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:59 2026 +0000
+
+    author: record round 1005 changes
+
+commit 68f52a6ba4d68b84bc1985b654610a3e98222fc7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:58 2026 +0000
+
+    author: record round 1005 changes
+
+commit 2586ee1f4ed1daadb3eecfcc60f4dfee12c87ce0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:53 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1d3ef5f7190f7b7daf9aa7ea7f7f559ba72cbafc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:49 2026 +0000
+
+    author: record round 1005 changes
+
+commit 98a9729796212c1c3f22f67536c28d8b129eaae0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:44 2026 +0000
+
+    author: record round 1005 changes
+
+commit 19fd77e875c79fcb3cf721d9b44ab12fbf485d3b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:43 2026 +0000
+
+    author: record round 1005 changes
+
+commit 9fe7ae52406b996a835e1f3a67bb3bb2925faa0e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:38 2026 +0000
+
+    author: record round 1005 changes
+
+commit 01d7689801ce45fc50851a93233331aba3f5d669
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:34 2026 +0000
+
+    author: record round 1005 changes
+
+commit ce9a7003c3eee46699a83930609923c39fb13e2b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:26 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5ae9403387130993de81e2ae900c6e61498ed3c8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:22 2026 +0000
+
+    author: record round 1005 changes
+
+commit 4383076aa8c8bafa21793b933c3fdf94a78a9b7d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:17 2026 +0000
+
+    author: record round 1005 changes
+
+commit 43e2dd3cf52c8162de6dbb20760ef8c37aeff673
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:12 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:12 2026 +0000
+
+    author: record round 1005 changes
+
+commit 25ea262cce7c716d28fc66384ab577dcb9e4a339
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 10:32:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 10:32:09 2026 +0000
+
+    author: record round 1005 changes
+
+commit 4fbe8deb8e12dd21e2513e4cabb41d4c535b12ac
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:07:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:07:33 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 686793c2e2336a3454a5347c356284b282730d65
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:07:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:07:20 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 58 ++++++++++++++++++++++------------------------------------
+ 1 file changed, 22 insertions(+), 36 deletions(-)
+
+commit af31093088635c0abb82a13040f355c667b713a8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:06:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:06:40 2026 +0000
+
+    author: record round 1005 changes
+
+commit 3c27b221ec5b63a86f3978cbfa649c9db7bf9b0b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:06:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:06:19 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+commit 5c6d7c455a99c60c0f9c059ea0277705a2aec952
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:06:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:06:05 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
+
+commit 09baa775fb414259057b0d95232480b7c10da65b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:04:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:04:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit a624f1af1b5973f9526d03029e8a900163db045d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 09:01:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 09:01:18 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5026953bde8820db2cfbe39be4f1cf04b9f0503e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:56:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:56:01 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit a7c94bec573d64963d972b9325a4bb7ae9e351eb
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:52:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:52:33 2026 +0000
+
+    author: record round 1005 changes
+
+commit be8158ff62bce14547f59199f635467120762152
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:48:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:48:43 2026 +0000
+
+    author: record round 1005 changes
+
+commit ab5febf0a728abeb0376190e28c54ba6796c2e7d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:46:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:46:18 2026 +0000
+
+    author: record round 1005 changes
+
+commit 75aa5f662cb4ae1499fabc61f9bfde75ba95c2c5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:46:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:46:09 2026 +0000
+
+    author: record round 1005 changes
+
+commit dc4d269336fde3f99ddcf2069274d17ef1bbe5c7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:45:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:45:55 2026 +0000
+
+    author: record round 1005 changes
+
+commit c8b0d466a180b74103ed64c48b7b8fe9ce583ee2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:44:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:44:58 2026 +0000
+
+    author: record round 1005 changes
+
+commit fb64665cc1cadcbbb0a09ca8fd0eb0048230f952
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:44:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:44:50 2026 +0000
+
+    author: record round 1005 changes
+
+commit 3fa8f0af5cf71f63446bdf898ee416bb3352e704
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:44:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:44:42 2026 +0000
+
+    author: record round 1005 changes
+
+commit 92ff1bc9d0a220d85b1fbd3327311f3db6273c7d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:44:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:44:33 2026 +0000
+
+    author: record round 1005 changes
+
+commit 2d46383ace7e5dba826bf709c5511d029a60277d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:44:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:44:14 2026 +0000
+
+    author: record round 1005 changes
+
+commit 2daf179c3fa3b3f4647acb21c92070ac2dee9c1d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:42:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:42:59 2026 +0000
+
+    author: record round 1005 changes
+
+commit 61bf61a449555849c2c256d2f25142f7a8dc62eb
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:40:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:40:47 2026 +0000
+
+    author: record round 1005 changes
+
+commit 92d23b25d7c45728bcc602c53ece5ca6cfd14e08
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:40:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:40:01 2026 +0000
+
+    author: record round 1005 changes
+
+commit 77b7aef9ac23755c32c114c1bd3f66fde58ef5fe
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:38:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:38:53 2026 +0000
+
+    author: record round 1005 changes
+
+commit 06864c70664c51d2d7f2912d1d64e276720ad327
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:38:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:38:44 2026 +0000
+
+    author: record round 1005 changes
+
+commit a2f8e6d20ff339163cdb7d9e33f8628abe7d1b5b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:38:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:38:01 2026 +0000
+
+    author: record round 1005 changes
+
+commit 99cd0908a2391b58020707aeebbd8d0bc1f0d770
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:51 2026 +0000
+
+    author: record round 1005 changes
+
+commit 237e57563feddb64231551f6d738c26d6a2eaacc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:41 2026 +0000
+
+    author: record round 1005 changes
+
+commit 3a0f72c9dca34f10981e7f9cafa53dfa5822d1ce
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:33 2026 +0000
+
+    author: record round 1005 changes
+
+commit 14fc171ecf28245e2f9bab419f76bb841d78e3ee
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:22 2026 +0000
+
+    author: record round 1005 changes
+
+commit 104f4d9b5f9ffaa88f466e829d1ba65397b39883
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:16 2026 +0000
+
+    author: record round 1005 changes
+
+commit beb14ccc9569cefdaaa608bb80a5ef573da76eae
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:11 2026 +0000
+
+    author: record round 1005 changes
+
+commit 3feacbec52d47cd7e0a69824f86f1b29bff4535d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:06 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:06 2026 +0000
+
+    author: record round 1005 changes
+
+commit 9dfa326d6857ead449d78261dc843761a6340cb0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:37:00 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:37:00 2026 +0000
+
+    author: record round 1005 changes
+
+commit be9f10d719e011f59a4ddfd92dc160733c95d9a8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:36:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:36:55 2026 +0000
+
+    author: record round 1005 changes
+
+commit 36bb64fd53146e21ee32c651122d83f6baad8a45
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:36:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:36:49 2026 +0000
+
+    author: record round 1005 changes
+
+commit 52f700d76ec03d85b0fa6b83d3cdce1a488f8b97
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:36:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:36:39 2026 +0000
+
+    author: record round 1005 changes
+
+commit 78aae7b0d65c2a27d196fcbea71a8bada8986da1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:36:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:36:34 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1f7a44bc49b447f13f21b94a31a2a3abe2529054
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:36:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:36:24 2026 +0000
+
+    author: record round 1005 changes
+
+commit 7d219a9926e2a231d726cb01d7ed302ee11a4ccc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:32:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:32:40 2026 +0000
+
+    author: record round 1005 changes
+
+commit b4700198e16ea10dcd2370fba32816dc0a6429a8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:31:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:31:31 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit f7395488969111850985f9345d7c1a8c257b9473
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:31:00 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:31:00 2026 +0000
+
+    author: record round 1005 changes
+
+commit 101c4b2c4ff4201f324437f179189d4c31f761f5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:30:25 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:30:25 2026 +0000
+
+    author: record round 1005 changes
+
+commit 9675db904e2cf91a2d61fb3a5bf0d6e2afca6afd
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:30:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:30:20 2026 +0000
+
+    author: record round 1005 changes
+
+commit defb3924dc6475dc3c30f3f58e938d4d1ac1e484
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:29:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:29:32 2026 +0000
+
+    author: record round 1005 changes
+
+commit de371d810a9fa184bcb77f5b572b410c0622b3ab
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:29:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:29:27 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5d6bae12d0083662b8d159b2c051bf2192a1542e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:29:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:29:18 2026 +0000
+
+    author: record round 1005 changes
+
+commit b37dafe3dc45c37f3c3a159c0da16569a2d36ec4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:29 2026 +0000
+
+    author: record round 1005 changes
+
+commit dc967af0e3d1de6be993269251dd6478f9c4b867
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:24 2026 +0000
+
+    author: record round 1005 changes
+
+commit 7427d5b6f892a1e9e8460b190cba84e333b0ed93
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:18 2026 +0000
+
+    author: record round 1005 changes
+
+commit ddaccca367c46562b15519e3bbd9c788a8164730
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:13 2026 +0000
+
+    author: record round 1005 changes
+
+commit be7d2c5a1c206ce9f2f2b679881777f2e8da59b6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:08 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:08 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5cf19fca805d73460584979b3192547285038b21
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:28:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:28:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit b32b3c44dc6c969bd09b57540eb0a92fb3c1625e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:27:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:27:59 2026 +0000
+
+    author: record round 1005 changes
+
+commit b09b3a96c7cfca1d66e1d45767c8727fd6f8b228
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:27:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:27:53 2026 +0000
+
+    author: record round 1005 changes
+
+commit 9d59f4ef098acbe6f075107a40e9ad07c2f9ff92
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:27:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:27:44 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1528f021b88b7ac220c072563c2b4ceabc363bdc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:27:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:27:39 2026 +0000
+
+    author: record round 1005 changes
+
+ engine.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 17d210985d125554bf70df2f7edec524fb986665
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:25:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:25:58 2026 +0000
+
+    author: record round 1005 changes
+
+commit 6449493525985a299cf0b6a78c8730753fd83083
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:23:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:23:44 2026 +0000
+
+    author: record round 1005 changes
+
+commit e880e600cda5707d356c1d73b8496fb042e15439
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:23:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:23:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit e0d083a87e189fae917fe035b83a4a8ee40785a7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:22:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:22:03 2026 +0000
+
+    author: record round 1005 changes
+
+commit 3503ecdf36b26903fe0d6990f82410099fb791a9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:20:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:20:31 2026 +0000
+
+    author: record round 1005 changes
+
+commit b30737acf5bce4128ad80ae15b5b0f3266931515
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:20:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:20:22 2026 +0000
+
+    author: record round 1005 changes
+
+commit 54f64ef590c7e9d77d436b6cb7916318f0cd64da
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:20:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:20:16 2026 +0000
+
+    author: record round 1005 changes
+
+commit e5a99e0a3aa28fcc987c7bae74e266981510602c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:19:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:19:22 2026 +0000
+
+    author: record round 1005 changes
+
+commit 310d2f46c94e17fc202529bd8d1b421929321f5a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:19:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:19:15 2026 +0000
+
+    author: record round 1005 changes
+
+commit 19a00abf911f7c7e55094279309f7fd326179bff
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:19:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:19:05 2026 +0000
+
+    author: record round 1005 changes
+
+commit c16d3bc74254cb288c39473a30b4fe366e0e3d86
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:54 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:54 2026 +0000
+
+    author: record round 1005 changes
+
+commit d0c1882fc03469f474d8f86a71d8715bbdc2e8c1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:48 2026 +0000
+
+    author: record round 1005 changes
+
+commit 5b183e7c6ca02e6a4fbb9bd57f570be04feaa023
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:42 2026 +0000
+
+    author: record round 1005 changes
+
+commit 91f533ea79bb2f3cd531b9f6b008585f8111cd30
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:36 2026 +0000
+
+    author: record round 1005 changes
+
+commit 1ce61aad3b19d20c0a56c8aff55e0324dc185075
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:30 2026 +0000
+
+    author: record round 1005 changes
+
+commit 77a8c5cae737da45854ef15deddc403800a28162
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:24 2026 +0000
+
+    author: record round 1005 changes
+
+commit fdbc49dad70e67ec46caf7176644c826466fcb37
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:18:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:18:18 2026 +0000
+
+    author: record round 1005 changes
+
+commit eba193b64179b64771f66fd0e2dd24b7ad656e8f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:10:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:10:43 2026 +0000
+
+    author: record round 1004 changes
+
+ engine.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c1ac878f2f5c5edc6fbc94beb4c0172ef4579866
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:10:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:10:31 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0e79487f10c347ac2b91f1745a20496cf83cd038
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:10:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:10:20 2026 +0000
+
+    author: record round 1004 changes
+
+commit a0288431398e9d4ec620cd5a66b6f04d1d1693f8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:10:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:10:19 2026 +0000
+
+    author: record round 1004 changes
+
+ STRATEGY.md | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+commit 9bfa9fd2a413433c363fabd3bd908a498a93f972
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:48 2026 +0000
+
+    author: record round 1004 changes
+
+commit 26a78e9d6d13741d159d68c7e362c3acb5bbe1df
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:42 2026 +0000
+
+    author: record round 1004 changes
+
+commit d01757e423c502bc8a4dd4adf83da9b12b056ae1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:35 2026 +0000
+
+    author: record round 1004 changes
+
+commit d82023fa657da12861d39e5bfcd3aa39da625ce5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:29 2026 +0000
+
+    author: record round 1004 changes
+
+commit dbee4970596603d84947a13f4ebfe111f0ecbe03
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:21 2026 +0000
+
+    author: record round 1004 changes
+
+commit f4cb49060b487f70526ddb9f62ec7b66cd6dff25
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:15 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9fed75ea6ccd5861934b83a57eb4ac8891cb679a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:09 2026 +0000
+
+    author: record round 1004 changes
+
+commit b66bab4d3a0581e60656271fc969fed8883cb55a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:09:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:09:02 2026 +0000
+
+    author: record round 1004 changes
+
+commit a1b51df32ec07e629bd395c3860e6bd021f93b71
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:08:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:08:55 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5b450f93552c8bb9677491e5a572484aab267422
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:08:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:08:48 2026 +0000
+
+    author: record round 1004 changes
+
+commit ea1947e07efbfb36338c8284ab17b945c25149c6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:08:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:08:01 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9077f8c668bae8e0422d074bcf14e22df33ed97c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:02:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:02:53 2026 +0000
+
+    author: record round 1004 changes
+
+commit 2ef09a23e48d24d2265e7d28f3b2673b72b77188
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:01:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:01:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1fbb0e9ce814e68f92d66c427859af01d81c8a7f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:00:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:00:50 2026 +0000
+
+    author: record round 1004 changes
+
+commit 65f597d36e21275f7883149b3b3ebbf868dc26c3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:00:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:00:41 2026 +0000
+
+    author: record round 1004 changes
+
+commit e1992176310fe3be229ca872374b8f7264134a43
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 08:00:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 08:00:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit df7d3b34fcda379864b6b0e795fddafa456a287c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:58 2026 +0000
+
+    author: record round 1004 changes
+
+commit aea2e955c7edef6538c1d6e2574c77e3d69ca395
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:48 2026 +0000
+
+    author: record round 1004 changes
+
+commit b79f6035894c6624437c920f7c923a49a1950961
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:39 2026 +0000
+
+    author: record round 1004 changes
+
+commit ca7dbf2aff8702f17a002943ac3fbd59258f8256
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:29 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6878fc6f205b84f6c7236a861c4e36d69b80edbe
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:20 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7029a3aff727f1dc6708ca06df612f845bd0d31e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:58:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:58:11 2026 +0000
+
+    author: record round 1004 changes
+
+commit b8bb02b1f26e8b26c24651505d1f1eb4c0ba14a9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:55:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:55:57 2026 +0000
+
+    author: record round 1004 changes
+
+commit d9690713447062ed0f2829308d36c93fb618fdc0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:55:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:55:46 2026 +0000
+
+    author: record round 1004 changes
+
+commit ffd4d291b677c7205dc6a215a64af362386e8f91
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:53:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:53:58 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9a8dbf5519b9ebabaa03187ff02213ceb6bba1eb
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:52:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:52:49 2026 +0000
+
+    author: record round 1004 changes
+
+commit 62feb2054bfd72d66cee3c157f4afdac1d908abb
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:52:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:52:41 2026 +0000
+
+    author: record round 1004 changes
+
+commit 65941bf497f64270eacfff68c75805c703645089
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:52:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:52:28 2026 +0000
+
+    author: record round 1004 changes
+
+commit adffa3b9c5a43777617d2301f42d1383dc841d3a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:52:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:52:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit 96cc1b49de7203ead8b65e58dadf83bc75faa2f9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:51:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:51:56 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3903ee49c5fa1952be3a05351c751cea37b02cf8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:51:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:51:19 2026 +0000
+
+    author: record round 1004 changes
+
+commit dfc9350b9d78c629ff296d65aec525b3c5cba6b2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:48:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:48:09 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3d2b2989a66d0abf5186e4fdb9a292e867cc1bb0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:46:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:46:40 2026 +0000
+
+    author: record round 1004 changes
+
+commit 54b5cabe0abcacf55231c1cf63e54518824ae80a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:46:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:46:31 2026 +0000
+
+    author: record round 1004 changes
+
+commit e2bf34c07a2bc08735582237b8fa4209bbca530c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:46:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:46:13 2026 +0000
+
+    author: record round 1004 changes
+
+commit d37297a3f5e74988e45ead7f60bc44f28fb51439
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:45:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:45:26 2026 +0000
+
+    author: record round 1004 changes
+
+commit 459d9cee6d0141d81e67a627af4f25ed1614d650
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:45:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:45:16 2026 +0000
+
+    author: record round 1004 changes
+
+commit 098c53d26746ac581c6c126bad140f0cc372933d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:45:06 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:45:06 2026 +0000
+
+    author: record round 1004 changes
+
+commit af73b6e0fab5ceb8f7712bd8ae4a2fd6870f9f94
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:56 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9211fcf3702c3a8df2186cd23987f2375cad0aed
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:48 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7ac11bf47a3821c6681cc62ac22aa46a83750c13
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:38 2026 +0000
+
+    author: record round 1004 changes
+
+commit 621c7474fce16285163960fdbd289fe2d03f0899
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:31 2026 +0000
+
+    author: record round 1004 changes
+
+commit 2866953662ec0aee09e44c3dfb91ee87e64640d3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:18 2026 +0000
+
+    author: record round 1004 changes
+
+commit e8599f76b8efd509d10096097e6b87ff9823fb0d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:44:04 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:44:04 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0a973cfd5086ff9b0588b693fdf3a70f3e49a28f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:46 2026 +0000
+
+    author: record round 1004 changes
+
+commit 12cda77d7b60bab36252dcd6a63dfd26d8259f79
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:36 2026 +0000
+
+    author: record round 1004 changes
+
+commit 4b645f3a9cac6148e30cb0198cb340192cbf71ac
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0462cf9f3b8997c506d6d91e020bab5ce78935f2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:22 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0467227dfb5ae11eeba72194baea5f2ac701e499
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:16 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7c6951e5d28f664932394e240324ce605c5f7432
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:43:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:43:03 2026 +0000
+
+    author: record round 1004 changes
+
+commit a019cdc918bb416b3bf32f6744de7988f169ccb3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:41:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:41:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit e7573515a298569d586f88e7e6f1b56c5dfdd860
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:41:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:41:11 2026 +0000
+
+    author: record round 1004 changes
+
+commit 28cf207cf18493cf406e12d1adf9c8c07cf84ae9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:41:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:41:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit 558762183b85314a59667008e8e0bd7670986da8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:40:54 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:40:54 2026 +0000
+
+    author: record round 1004 changes
+
+commit 89b658e94237dfd9adf29e0eac46c4d21cafab95
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:40:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:40:49 2026 +0000
+
+    author: record round 1004 changes
+
+commit 259a7636e6b883f6de0b43e28b2b992e5c8342fe
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:39:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:39:15 2026 +0000
+
+    author: record round 1004 changes
+
+commit 634428097655f4164afb08b370de3afa5301981d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:39:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:39:10 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0b24ed6f369f55c078d152bc167cf2e95a1f4ea2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:39:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:39:02 2026 +0000
+
+    author: record round 1004 changes
+
+commit ac1dfaf7db5bbef5ea9ac03bedd0f8cc744b82ad
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:38:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:38:56 2026 +0000
+
+    author: record round 1004 changes
+
+commit 201d35fc9f3e353c9d675d1dc113878c4d5e22e4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:38:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:38:51 2026 +0000
+
+    author: record round 1004 changes
+
+commit 62b00ef584a98e38250685f3d8b550b16b5e5a64
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:38:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:38:44 2026 +0000
+
+    author: record round 1004 changes
+
+commit 504fe33961e34703c6d4a8472c8e5cdc69cb2be8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:36 2026 +0000
+
+    author: record round 1004 changes
+
+commit fcece973e62b8260bd7f4cb827a5ef28c1aa5348
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit f7d73d551b9a942e9c5cd11e231581ddcce8ff59
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:20 2026 +0000
+
+    author: record round 1004 changes
+
+commit 8890a19263b1f1098b1f38c2d728d4a395cd770e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:15 2026 +0000
+
+    author: record round 1004 changes
+
+commit 26cf4d5fd69329805481f97054b1148f1728fd83
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:10 2026 +0000
+
+    author: record round 1004 changes
+
+commit 08d82c555bce6bfa6a5cb643d37733e6b37bb9cd
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:37:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:37:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit c7827b1c606a68acb657940879bf6caab7656b5c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:56 2026 +0000
+
+    author: record round 1004 changes
+
+commit 726ad699f4d9ccb229f60ecb5d6549d604eb80bc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:45 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:45 2026 +0000
+
+    author: record round 1004 changes
+
+commit e3531f1a858cad6c7ef0a9352a2cf90dfe5c1a38
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:36 2026 +0000
+
+    author: record round 1004 changes
+
+commit 2353645be26c1253a5ee5d8095f07cf18be3dc5a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:31 2026 +0000
+
+    author: record round 1004 changes
+
+commit 34bdb67259a57b467eb1667a9bc1262512de264d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:24 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0d8f9121dc1da12b1853305d166f9c9fc606233a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:19 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0b05b7599685c849928ee16ce17ed98f8320b049
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:14 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0414bedf5a0a6dbb393945fa6e87604fef4a815d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:36:06 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:36:06 2026 +0000
+
+    author: record round 1004 changes
+
+commit 750ad36d3425fc7f47eb731231b03f9554491996
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:57 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1c7de6536a9f009138564733465c11118cd91506
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:50 2026 +0000
+
+    author: record round 1004 changes
+
+commit f4fce06cb49ca3c8091ab65801e0344b210ab002
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:44 2026 +0000
+
+    author: record round 1004 changes
+
+commit e118086a0d60ad28e3c29cf93eee48e5e88a0dd3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:39 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7f9b3055bd6f38a2c15200a1856b5ba5329d9d94
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:32 2026 +0000
+
+    author: record round 1004 changes
+
+commit d405132c309a970192e558de96e21365d740c8f5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5dde0713ca127a97cf86e84768adb4b5b6f0d0ff
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:15 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7375d34eaba42cabbfe153ce49abfd91b6b1cddf
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:09 2026 +0000
+
+    author: record round 1004 changes
+
+commit 647d13dc794169f69aaacf0fe486ad58dde7fcc8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:35:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:35:01 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9526de0be7bd94b5d7070732bbcdccf96ed4c214
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:54 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:54 2026 +0000
+
+    author: record round 1004 changes
+
+commit 4f5a04511254bea5c917dc0d9ca178c22e31fb56
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:44 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:44 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5a68ad3cf06080c1687dcd6b0571d74e7f166c1e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:39 2026 +0000
+
+    author: record round 1004 changes
+
+commit 8212376ede0000fecf8806cada8a58e075d0d84c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:34 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6a14a5bd7efe20ec2a3faf0392d1034f8dfca76f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:28 2026 +0000
+
+    author: record round 1004 changes
+
+commit 489eb284800c25cf555e3cacabecb5e7e58b6ac7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:21 2026 +0000
+
+    author: record round 1004 changes
+
+commit ad02debc16dc3198e456d2b76e57a2a32a61660c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:15 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0254d6ebcdb0bd70a69abbf9e2c43ab30d1a11d8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:10 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1b2d1a8f19bb6ba1c78f045056ccaa44ce01a163
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:34:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:34:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit ab327c18c1e84c645574aed78352ab111b56b420
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:59 2026 +0000
+
+    author: record round 1004 changes
+
+commit b5da3d67c1fda660d19c58e3b223587b1b7fbac3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:50 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9ca6b81e8383e40f099fbcf65bc0d4cbcf753fbf
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:40 2026 +0000
+
+    author: record round 1004 changes
+
+commit 97a3fdb2d5463067638cff9ed14482325a51c994
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:28 2026 +0000
+
+    author: record round 1004 changes
+
+commit 18feb7f4a639828ef593f6119bf8fb88f5c61542
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:21 2026 +0000
+
+    author: record round 1004 changes
+
+commit 99cf6b37177c0eda3a043debe7cecc3fba7589af
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:14 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6b9495c39b75fa91041ae12322609e32e99829f6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:09 2026 +0000
+
+    author: record round 1004 changes
+
+commit df7159c576fd3ee30d054f8d540efd694fc63841
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:33:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:33:03 2026 +0000
+
+    author: record round 1004 changes
+
+commit dc3543813767984c68ab9c16adb10c708a85c34b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:57 2026 +0000
+
+    author: record round 1004 changes
+
+commit 36b975dcbb5a8f4746e8d26c9a8a98e3f9229339
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:52 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3f62bbca8d9a15567d3146d732f72c9cce0ac3c5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:46 2026 +0000
+
+    author: record round 1004 changes
+
+commit fce420305dbedbc7e4ed5640386ee19c90ebb694
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:41 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1d4a5c2564c5244575cac1e7a9c25c3c954b219e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:35 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0c08f38c1f749170003e11279fe42eeb6c394281
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:30 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7f491ab1041f896fdc0620709a860453c81c113b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:23 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:23 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7c85538ca15fc6838549f9b1dd763e113731a0c8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:17 2026 +0000
+
+    author: record round 1004 changes
+
+commit fec0ce4d359b95137dbf5fd637503bc72a90d125
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:10 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9219c810737bff14ee06509c87b7e2547afa3ec8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:32:04 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:32:04 2026 +0000
+
+    author: record round 1004 changes
+
+commit a269917a009d3f72e9b4b7b399330a59966f6215
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:58 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1acfb7cca14c892be4a60c8d0ea1fe2cbea8cc9c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:53 2026 +0000
+
+    author: record round 1004 changes
+
+commit b303e3decdeb01d0c5107731ba86e29a0a4b3276
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:46 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5a62424b92de657a4c4dc996009b50c1415244a9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:37 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3838b1957c1830d8525ac47b0a5665e30625f8aa
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:31 2026 +0000
+
+    author: record round 1004 changes
+
+commit 2efdde341b2a4f001436a744e7631ec62654b3ee
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:21 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7b0f4b3fdd29dda719b40768ec0ef380107b7d92
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:13 2026 +0000
+
+    author: record round 1004 changes
+
+commit d5afdb694a974f47d84c702e7c001f04f6252d86
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:07 2026 +0000
+
+    author: record round 1004 changes
+
+commit c2ff5b749972ba67ad18f3722e1e29492ed7e31c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:31:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:31:01 2026 +0000
+
+    author: record round 1004 changes
+
+commit 05818638d51698ccafd2330f2fedbc1a801c44c7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:57 2026 +0000
+
+    author: record round 1004 changes
+
+commit b90c2a192987c57cf9daa891f1786111ad7f41ce
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:52 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6129df28461a438b45b24e8e00531392fe152cb9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:47 2026 +0000
+
+    author: record round 1004 changes
+
+commit bf47583bccde49e24b84412dd28153b9765710f8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:42 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:42 2026 +0000
+
+    author: record round 1004 changes
+
+commit 52c9e50f9e1939712d1d33937e56c7c96fe586b0
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:38 2026 +0000
+
+    author: record round 1004 changes
+
+commit c591d91aac5b0ff8cbc6a46b40dfe1c46e4dcefc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:33 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3a0f8a00055903b657e609cb1396f3f52d6861b6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:28 2026 +0000
+
+    author: record round 1004 changes
+
+commit c6d24bbdfde78da2ce8629e181b8c316c52409d5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:23 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:23 2026 +0000
+
+    author: record round 1004 changes
+
+commit 32f32d23f481277ae899c7fe503d1556569e2e04
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:17 2026 +0000
+
+    author: record round 1004 changes
+
+commit 81ec14422f04cf8bf290ce2a0f35ecf7aba33a5f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:11 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:11 2026 +0000
+
+    author: record round 1004 changes
+
+commit 1c363111be40bc2437c5fa159a4272f1de777d58
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:05 2026 +0000
+
+    author: record round 1004 changes
+
+commit 07a85fb7dc17fd680e02e8daae9000fcee507c64
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:30:00 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:30:00 2026 +0000
+
+    author: record round 1004 changes
+
+commit 0c0fdeedac7755af018c91ef8c0b39ece95d6c3b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:52 2026 +0000
+
+    author: record round 1004 changes
+
+commit df704d091d26a1d5797ae15722bec72ad77c5645
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:47 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:47 2026 +0000
+
+    author: record round 1004 changes
+
+commit 10edfcb994da4e81609b15b04325aa977648305b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:39 2026 +0000
+
+    author: record round 1004 changes
+
+commit adde216fad59c133ca026e373ee896ad42d6b79a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:34 2026 +0000
+
+    author: record round 1004 changes
+
+commit d5b7f7dd1f2f84bda692b61cd883383699f83f55
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:29 2026 +0000
+
+    author: record round 1004 changes
+
+commit 84a080bb99f78e6bfec8835a389552c861e86ec6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:24 2026 +0000
+
+    author: record round 1004 changes
+
+commit e0e8ceacaa1f75c50a13f4802373309dbdb8c821
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:19 2026 +0000
+
+    author: record round 1004 changes
+
+commit c7aa7190cef8c78e5a471cdc7ecfdf0c8c333f6b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:14 2026 +0000
+
+    author: record round 1004 changes
+
+commit 53989658ddf14a46d359bdffe02aa5dbdb84c233
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:06 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:06 2026 +0000
+
+    author: record round 1004 changes
+
+commit 40964181888aceb188a569d93a6d55821cf02492
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:29:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:29:01 2026 +0000
+
+    author: record round 1004 changes
+
+commit b31ae1ecb19c9350b801c85f804b28cfe457ee61
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:56 2026 +0000
+
+    author: record round 1004 changes
+
+commit d1c5464d6fa0c4f4903e455b79100ec950b93e36
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:51 2026 +0000
+
+    author: record round 1004 changes
+
+commit c8e6a3dce9d8e4fdb411149ac78b101da591494c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:46 2026 +0000
+
+    author: record round 1004 changes
+
+commit b838537ab4950ddccc4f2481f368ad53f06e3c86
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:39 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6c41ee81387e8abae3b1541ef6ea40ae2c981319
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:33 2026 +0000
+
+    author: record round 1004 changes
+
+commit 50e61ae7e75f952ebfa1de12a2120593bf4fe5f7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:32 2026 +0000
+
+    author: record round 1004 changes
+
+commit f0e54d484ef8be5cbffaede85864edc06b17a784
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:22 2026 +0000
+
+    author: record round 1004 changes
+
+commit 13d570299e213e737568d6c7439e7a7423f3f20b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:21 2026 +0000
+
+    author: record round 1004 changes
+
+commit 7d53c5b253d0b00ef1c0580bba115107ce695e0b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:08 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:08 2026 +0000
+
+    author: record round 1004 changes
+
+commit a44fb1ec588ade7aa26920180e23cf9aef5094b5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:28:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:28:07 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5e93b706af4998e77bcf824085ffc10fcf67a341
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:59 2026 +0000
+
+    author: record round 1004 changes
+
+commit f563cedc55455647cecd68ae434871c77a3d9b3e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:55 2026 +0000
+
+    author: record round 1004 changes
+
+commit 3094aad0c754ea44b074c72f1ad06e6d8af672bd
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:50 2026 +0000
+
+    author: record round 1004 changes
+
+commit d87b4155eb6f048311f45faf6390ff054a08a003
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:43 2026 +0000
+
+    author: record round 1004 changes
+
+commit 8426eebca145d73623a81daa8fee33930b67d124
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:36 2026 +0000
+
+    author: record round 1004 changes
+
+commit 486c36d1cc76a696cb206fdc58d57341862d6295
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:27:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:27:13 2026 +0000
+
+    author: record round 1004 changes
+
+commit 304288d2593743d06595a62466d36f969727d59f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:26:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:26:48 2026 +0000
+
+    author: record round 1004 changes
+
+commit 55b1c4d024aa2ae923811d9dc8721100dbf64f9c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:26:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:26:43 2026 +0000
+
+    author: record round 1004 changes
+
+commit 4c364b12b522adb6330ac14a8b95bebaef1a26fa
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:26:27 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:26:27 2026 +0000
+
+    author: record round 1004 changes
+
+commit 788ac8940e84bb7579cab369339201fb24e2e9ea
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:26:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:26:13 2026 +0000
+
+    author: record round 1004 changes
+
+commit 98c4eed5931fe040c539b238aff405283cd6920b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:26:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:26:01 2026 +0000
+
+    author: record round 1004 changes
+
+ engine.cpp | 82 ++++++++++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 64 insertions(+), 18 deletions(-)
+
+commit a9c5a31dc3d4a73959446d760d070a17fef54e65
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:25:02 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:25:02 2026 +0000
+
+    author: record round 1004 changes
+
+commit 50b755c55888cc1ce3d8c298e4655703232526a8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:24:53 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:24:53 2026 +0000
+
+    author: record round 1004 changes
+
+commit b2a5050f9349cb584209e94b414b16659ca02c98
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:24:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:24:29 2026 +0000
+
+    author: record round 1004 changes
+
+commit d750f4c2526c3f58d16921aace21977c83988024
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:24:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:24:03 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5c639b230378bf2b9253c3fd943012c45ede88fa
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:23:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:23:41 2026 +0000
+
+    author: record round 1004 changes
+
+ engine.cpp | 101 +++++++++++++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 85 insertions(+), 16 deletions(-)
+
+commit 1de34229a2b161632e239f09fcf120f5df71b6f9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:22:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:22:58 2026 +0000
+
+    author: record round 1004 changes
+
+commit f4385ff49de09348088fd3090f97d1b12fe976cf
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:22:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:22:22 2026 +0000
+
+    author: record round 1004 changes
+
+commit ab17dafc23791e371d0c796c46da9b5162723f1a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:20:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:20:19 2026 +0000
+
+    author: record round 1004 changes
+
+commit c0157a168acd44323e38b153c6eba0cdf0bb0809
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:51 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:51 2026 +0000
+
+    author: record round 1004 changes
+
+commit 714779b7bb23a761acc11851ad825fb9c83e0099
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:40 2026 +0000
+
+    author: record round 1004 changes
+
+commit 80ed4d4ec5514fcf2d32dc5b21a26ba97c31f71d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:37 2026 +0000
+
+    author: record round 1004 changes
+
+commit 9b798e84dcae0d00f55c610102682519a0b9c4e7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:30 2026 +0000
+
+    author: record round 1004 changes
+
+commit 14c21e8a3f3d68f735f19c8742e02c06a8c7515c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:25 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:25 2026 +0000
+
+    author: record round 1004 changes
+
+commit 5b3bcba30b2a568b13ebbefdcb2d49745eff75ff
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:19 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:19 2026 +0000
+
+    author: record round 1004 changes
+
+commit 6cc954452e96cd1a94ef4deeaed2cfd0130faced
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:14 2026 +0000
+
+    author: record round 1004 changes
+
+commit a5974bedbf53710f58df368ee72bb516eb3ab695
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:14 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:14 2026 +0000
+
+    author: record round 1004 changes
+
+commit e280db56048e3c50b03c14d84cee473fb759a562
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:19:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:19:09 2026 +0000
+
+    author: record round 1004 changes
+
+commit 953ab8945fe15f43247d25e2ec8a2330aa3f05f7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:03:18 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:03:18 2026 +0000
+
+    author: record round 1003 changes
+
+commit 38a9acb5208df3428358e461494fa828ed301c39
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:03:07 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:03:07 2026 +0000
+
+    author: record round 1003 changes
+
+commit ecc6f6f5ed690d7cb3162625e0eb8173864eae4c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:03:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:03:05 2026 +0000
+
+    author: record round 1003 changes
+
+ STRATEGY.md | 63 ++++++++++++-------------------------------------------------
+ 1 file changed, 12 insertions(+), 51 deletions(-)
+
+commit 0786124a7d3c41149dca04bd49e5b903d9c655d2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:02:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:02:56 2026 +0000
+
+    author: record round 1003 changes
+
+commit cb1085114a504ca83cb9a9f69c839edc97dad14b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:02:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:02:41 2026 +0000
+
+    author: record round 1003 changes
+
+commit 968c5ed831d58d3a25bf1b57f52b2a03d826a6ac
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:02:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:02:34 2026 +0000
+
+    author: record round 1003 changes
+
+commit d84c86c18c7d389bcef45a138a2f9b37e9757370
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:59 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:59 2026 +0000
+
+    author: record round 1003 changes
+
+commit 8616e44b22a4f920e26acaf2cb765cdbaeb84ed6
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:32 2026 +0000
+
+    author: record round 1003 changes
+
+commit 1ef3181a9ecb4e757eebfda34b1a944e81d93f82
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:32 2026 +0000
+
+    author: record round 1003 changes
+
+commit 6c61c3b20d0fdc5f246d09749d257cf455727228
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:13 2026 +0000
+
+    author: record round 1003 changes
+
+commit 73f886fa0d519b3e2cd4022f750bb161de7c69dc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:08 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:08 2026 +0000
+
+    author: record round 1003 changes
+
+commit 530f3d959f2923bd920517c071539ed8be4c237b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:05 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:05 2026 +0000
+
+    author: record round 1003 changes
+
+ engine.cpp | 412 ++++++++++++++++++++++---------------------------------------
+ 1 file changed, 145 insertions(+), 267 deletions(-)
+
+commit 4724321edfb25378276fbf45607dede4b7050b75
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 07:01:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 07:01:03 2026 +0000
+
+    author: record round 1003 changes
+
+commit 3bc84ce23566d2edaa99a4d4f1f05d18c7dbd38e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:58:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:58:30 2026 +0000
+
+    author: record round 1003 changes
+
+commit b16a40ed787a6c10ba1c20edefee3190c2d138ed
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:57:33 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:57:33 2026 +0000
+
+    author: record round 1003 changes
+
+commit 83d7aca363c0e6d2ebe15658609640a2b43459d7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:57:20 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:57:20 2026 +0000
+
+    author: record round 1003 changes
+
+commit 8c8cadbe9abc7338935bcc39854a633aaf762321
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:55:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:55:22 2026 +0000
+
+    author: record round 1003 changes
+
+commit 042240445ca54ed0f9c749843d3842d75c6d0642
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:55:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:55:16 2026 +0000
+
+    author: record round 1003 changes
+
+commit 1c72a10a845fc0d68198c6989b19bb7bb197e739
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:53:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:53:57 2026 +0000
+
+    author: record round 1003 changes
+
+commit d10f99678052bb975146e7b6067bc75112875091
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:53:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:53:34 2026 +0000
+
+    author: record round 1003 changes
+
+commit 0d0d8671e20c32b76782047bba7ab1cc3a696a0d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:53:30 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:53:30 2026 +0000
+
+    author: record round 1003 changes
+
+commit 2b70f2a468089872c7bc289305d358824692a7a2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:53:26 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:53:26 2026 +0000
+
+    author: record round 1003 changes
+
+commit 482f8bae31f14a40ebddb5dd16d85b17db15be4c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:52:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:52:37 2026 +0000
+
+    author: record round 1003 changes
+
+commit b2017bd971407640b4f851d1211382425af7a379
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:52:31 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:52:31 2026 +0000
+
+    author: record round 1003 changes
+
+commit 9f9972602f9b8a8c41bcfcffa4863c93c752dca8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:52:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:52:28 2026 +0000
+
+    author: record round 1003 changes
+
+commit c347fd5204c5bfe5b1dc007d37f7b1cbe9ad5e0e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:52:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:52:22 2026 +0000
+
+    author: record round 1003 changes
+
+commit 59309c71e854e60bbec01f254a9de1ed4a446761
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 06:52:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 06:52:16 2026 +0000
+
+    author: record round 1003 changes
+
+commit e1d8e26f9db136da882648fdf77bf9cf3e6b9745
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:45:50 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:45:50 2026 +0000
+
+    author: record round 1002 changes
+
+commit 4cc7745d5a376a2409cf6c441d657abbd0cfb6c4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:45:40 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:45:40 2026 +0000
+
+    author: record round 1002 changes
+
+commit a45fd1ea4778a4fe004716f7be802b10b002e3b2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:45:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:45:28 2026 +0000
+
+    author: record round 1002 changes
+
+ STRATEGY.md | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+commit 2cac40085656c1549b889984f5f22cc8e09d6bc4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:45:17 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:45:17 2026 +0000
+
+    author: record round 1002 changes
+
+ engine.cpp | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+commit debba85daf5ffbc2c34afe2131b458f9bb95030a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:44:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:44:49 2026 +0000
+
+    author: record round 1002 changes
+
+commit f13896bbbe9514a58730ece7a17cc4670812df4c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:44:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:44:01 2026 +0000
+
+    author: record round 1002 changes
+
+ engine.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 4cb898df964b135f5e0d8192e295d6f8094187c7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:43:22 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:43:22 2026 +0000
+
+    author: record round 1002 changes
+
+ engine.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit d8bd2ff50ed28196c759203f16c3ce8066f1cd77
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:42:10 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:42:10 2026 +0000
+
+    author: record round 1002 changes
+
+ engine.cpp | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+commit 6f8ccca991dd0a80e42e6c70cd7ec9968f27be62
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:41:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:41:37 2026 +0000
+
+    author: record round 1002 changes
+
+commit 7a2f42a6ee91b71901b37bbd2bf2cb1f87f8d0a9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:41:21 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:41:21 2026 +0000
+
+    author: record round 1002 changes
+
+commit 7451ff4815e1059177dad7209aa0b79cc5aa41a1
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:40:03 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:40:03 2026 +0000
+
+    author: record round 1002 changes
+
+ engine.cpp | 303 ++++++++++++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 260 insertions(+), 43 deletions(-)
+
+commit 83dc5e83f4baf213b732b1c3190e5abb76b0d7c4
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:37:55 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:37:55 2026 +0000
+
+    author: record round 1002 changes
+
+commit 7746580155d11fc640c8190d1436217014c88070
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:37:13 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:37:13 2026 +0000
+
+    author: record round 1002 changes
+
+commit a786c26f884303e00c394b215c75ec9f1c48c506
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:29:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:29:32 2026 +0000
+
+    author: record round 1002 changes
+
+commit e515a9f61f37d10276e3dd57d7496570b21f96de
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:29:15 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:29:15 2026 +0000
+
+    author: record round 1002 changes
+
+commit bd4dda74f15a1b6dcaf35441aa7333f3e32a348a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:29:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:29:01 2026 +0000
+
+    author: record round 1002 changes
+
+commit 8cab2057f3746d3f3d95c0015ff998c2765f0bfe
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:48 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:48 2026 +0000
+
+    author: record round 1002 changes
+
+commit d9bda40e3fac5b4f69917b5043d5426975bcaecb
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:43 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:43 2026 +0000
+
+    author: record round 1002 changes
+
+commit 10244ee811f45d44585f9eed3ea238d4faed523d
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:39 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:39 2026 +0000
+
+    author: record round 1002 changes
+
+commit bb71531e8e350ad2c58e5143383818ecc3c68951
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:35 2026 +0000
+
+    author: record round 1002 changes
+
+commit a459524d8d67456ba485e91289842c6887f6488f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:28 2026 +0000
+
+    author: record round 1002 changes
+
+commit 69c7f3d70c38fb209e4bcfd71efa40cd577e82ac
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:24 2026 +0000
+
+    author: record round 1002 changes
+
+commit 5158acbd32c00dba9265bded1b0d65ebbd36c125
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:28:06 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:28:06 2026 +0000
+
+    author: record round 1002 changes
+
+commit 4dd1977574be5a18c18bd6dd5f1d47dee890ea69
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 03:27:56 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 03:27:56 2026 +0000
+
+    author: record round 1002 changes
+
+commit 82160f3635807e7fb721ea9e6b7fa6c3cb3d2b4b
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:16:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:16:49 2026 +0000
+
+    author: record round 1001 changes
+
+ engine.json | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+commit ca6ead00c866ef39dcc8d6a0dcde014869e0a7d8
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:16:36 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:16:36 2026 +0000
+
+    author: record round 1001 changes
+
+ .gitignore |   2 ++
+ engine     | Bin 130696 -> 0 bytes
+ 2 files changed, 2 insertions(+)
+
+commit 5415be88813f9e2bb300f7a957adedd20d93e3c9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:16:35 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:16:35 2026 +0000
+
+    author: record round 1001 changes
+
+ STRATEGY.md | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+commit 81e2bb45d1b8b76d67e94f853a83951cfae8477e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:16:12 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:16:12 2026 +0000
+
+    author: record round 1001 changes
+
+commit e4747a0cd5f9c6d807f5b877ee0fb57ac7b4f455
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:15:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:15:34 2026 +0000
+
+    author: record round 1001 changes
+
+commit 4b5d4002fd590f5d05f5085b9f32065c6916a236
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:14:58 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:14:58 2026 +0000
+
+    author: record round 1001 changes
+
+ engine     | Bin 130632 -> 130696 bytes
+ engine.cpp |  35 +++++++++++++++++++++++++++++++----
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+
+commit f0f80a8e6860626ec84aa745d08e475d30c1900a
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:14:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:14:41 2026 +0000
+
+    author: record round 1001 changes
+
+commit 16d570d20b5de2949149cee23e669f94035f4330
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:14:09 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:14:09 2026 +0000
+
+    author: record round 1001 changes
+
+commit 1928f3c9acf2e66858b5a47ebfaecabff8655c5c
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:13:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:13:28 2026 +0000
+
+    author: record round 1001 changes
+
+commit 655e4dae290e6a3d61c8c24b1beb9d38ebebc6c2
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:13:16 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:13:16 2026 +0000
+
+    author: record round 1001 changes
+
+commit 6633ea61767af68a459a825b23cc86e7fbf80171
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:12:46 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:12:46 2026 +0000
+
+    author: record round 1001 changes
+
+commit 3adac16e5166b00388acf20aef98fdaa87ecb1cc
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:12:38 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:12:38 2026 +0000
+
+    author: record round 1001 changes
+
+commit ec65051e2d417f9a99d59ec5173ffdfd7166c70e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:11:29 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:11:29 2026 +0000
+
+    author: record round 1001 changes
+
+ engine     | Bin 130504 -> 130632 bytes
+ engine.cpp |  13 +++++++++++++
+ 2 files changed, 13 insertions(+)
+
+commit bb362cd6c95deb73680f66b326e33a8529b8a36e
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:11:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:11:01 2026 +0000
+
+    author: record round 1001 changes
+
+commit 08713e1636cf5821ac92be84a00f1a3f9edb2ef3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:10:24 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:10:24 2026 +0000
+
+    author: record round 1001 changes
+
+ engine | Bin 0 -> 130504 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit f24e448779e8f4d5d3c4d986344e8d779780eab3
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:10:01 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:10:01 2026 +0000
+
+    author: record round 1001 changes
+
+ build.sh | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit b19197d8119c3ae3d36cb1aab3e5fde9226a717f
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:10:00 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:10:00 2026 +0000
+
+    author: record round 1001 changes
+
+ engine.cpp | 1438 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1438 insertions(+)
+
+commit 28ce6b672c412c5c9324529c15f1ae777c3f9126
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 02:05:28 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 02:05:28 2026 +0000
+
+    author: record round 1001 changes
+
+commit dcf81b6744b3fc26cfbe090744df81e9580936d7
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:53:52 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:53:52 2026 +0000
+
+    author: record round 1001 changes
+
+commit 75efeb0b5f0788a030ba3297ca55189d46e86147
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:53:34 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:53:34 2026 +0000
+
+    author: record round 1001 changes
+
+commit 035034da8a471d1cbb25593f6b2e0be758823115
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:57 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:57 2026 +0000
+
+    author: record round 1001 changes
+
+commit 831bdfcdbec3ec4880187815fa639cbb738b11b9
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:49 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:49 2026 +0000
+
+    author: record round 1001 changes
+
+commit 0072b670e0ba0371895c5cf9588effcce88a8124
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:45 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:45 2026 +0000
+
+    author: record round 1001 changes
+
+commit 58e08830c9ba4a6c63e9c71f55b7e21e55cae4a5
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:41 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:41 2026 +0000
+
+    author: record round 1001 changes
+
+commit 621d66e52f59be42e30eb9484cfe8e314c487403
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:37 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:37 2026 +0000
+
+    author: record round 1001 changes
+
+commit 9576f7522faedf01b2bbcbe29c9aa995b7cbba62
+Author:     fable <author@invalid>
+AuthorDate: Sun Nov 29 01:48:32 2026 +0000
+Commit:     fable <author@invalid>
+CommitDate: Sun Nov 29 01:48:32 2026 +0000
+
+    author: record round 1001 changes
