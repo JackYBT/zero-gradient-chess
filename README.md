@@ -8,6 +8,30 @@ parameter, no copied code, nets, books or tablebases, and no engine calls at pla
 > **Status: pre-release draft.** Final numbers come from a 400-game held-out evaluation that has not
 > been played yet. Every result marked `TBD` in this repository and in the paper is a placeholder.
 
+## Provenance: did it just download weights?
+
+No, and you can check it yourself in a few seconds. Details and evidence: [`provenance/`](provenance/README.md).
+
+- **Regenerate.** `sh provenance/reproduce.sh` rebuilds every final entry's weights from the
+  author's own code and compares them tensor by tensor. Neon's generator rebuilds its 2,876,052-value
+  weight file bit-identically; Astra's and Fable's engines build their weights at start-up, and the
+  dumped tensors reproduce the engines' evaluations exactly.
+- **Fingerprint.** Hand-set nets have a few hundred to a few thousand distinct weight values
+  (Neon 507, Fable 267, Astra 2,234); a gradient-trained net of the same small shape has 13,184 and
+  Stockfish 17.1's public small net has 52,349. Apart from simple binary fractions such as ±1/16,
+  which any quantisation grid contains, no hand-set value equals a public-net value. Astra's net,
+  built from a smooth cosine formula, looks closest to a trained net by value distribution alone;
+  for Astra the regeneration is the evidence.
+- **Isolation.** Every command an author could run was confined by an OS sandbox with no network
+  and no reads outside its folder. The model clients themselves ran outside it with their built-in
+  tools switched off by configuration; [`provenance/isolation/`](provenance/isolation/README.md)
+  states the limits.
+- **History.** Full git histories (1,807, 414 and 323 commits) and condensed transcripts of every
+  authoring round: [`provenance/history/`](provenance/history/README.md).
+- **Remembered knowledge is allowed.** Authors may write values they remember, such as classical
+  piece values; some of those public values were tuned by people or tools long ago. No files, nets
+  or code were copied, and no value comes from data or optimisation.
+
 ## Rules
 
 - No training, gradient descent, fitting or automated tuning of any weight or search parameter
@@ -31,6 +55,7 @@ parameter, no copied code, nets, books or tablebases, and no engine calls at pla
 | `authors/<model>/<entry>/` | Each model's best qualifying PURE NET entry: the exact submitted source, its `STRATEGY.md`, its audit record and development rating (`ENTRY.json`) and the rating games (`rating-games/`). |
 | `results/leaderboard/` | Rating history (`progress.csv`), Lichess-anchored fit (`anchored.json`), control references, head-to-head games against each model's own raw play, exclusions. |
 | `results/design-verdicts/` | The PURE NET design audit of every submitted entry, including failed ones, with the weight-swap evidence. |
+| `provenance/` | Regeneration script, weight fingerprints, sandbox isolation evidence, author git histories and transcripts. |
 | `paper/` | The technical paper (LaTeX source, figure script, PDF). |
 | `lichess/` | Running the best engine as a Lichess bot through lichess-bot, hosted on Modal CPU. |
 | `scanner/` | The leak scanner run on this tree before release, and its report. |

@@ -16,6 +16,11 @@ This directory holds checks that anyone can run in a few seconds.
 3. **How the large nets were written.** Every value is either a literal in the source or the
    output of a formula in the source. Nothing is read from data files, and there is no
    optimisation loop. Counts and grep results are below.
+4. **Isolation.** Authors worked in an OS-enforced sandbox with no network and no reads
+   outside the sandbox; the profile, a re-runnable probe and its limits are in
+   [`isolation/`](isolation/README.md).
+5. **History.** Each final entry's full git history and condensed transcripts of every
+   authoring round, so anyone can watch the weights being written: [`history/`](history/README.md).
 
 ```sh
 sh provenance/reproduce.sh                                   # regenerate and check (python3 + numpy, C++17)
