@@ -1,0 +1,69 @@
+# lichess-bot configuration for the PureNet engine.
+#
+# Only the settings that differ from lichess-bot's defaults, or that matter for this engine, are
+# listed here; lichess-bot fills in everything else (see config.yml.default in lichess-bot).
+#
+# The token is NOT stored here. lichess-bot reads it from the LICHESS_BOT_TOKEN environment
+# variable, which the Modal app takes from a Modal Secret.
+token: ""
+url: "https://lichess.org/"
+
+engine:
+  dir: "./engines/purenet/"        # Relative to the lichess-bot checkout; build_engine.sh writes here.
+  name: "engine"
+  working_dir: "./engines/purenet/" # The engine reads weights.npz from its working directory.
+  protocol: "uci"
+  ponder: false                    # The engine does not implement UCI ponder / ponderhit.
+  polyglot:
+    enabled: false                 # No opening book: every move comes from the engine.
+  draw_or_resign:
+    resign_enabled: false
+    offer_draw_enabled: true       # lichess-bot default rule: |score| <= 0 cp for 10 moves with <= 10 pieces.
+  online_moves:                    # No online books, cloud evals or tablebases.
+    chessdb_book:
+      enabled: false
+    lichess_cloud_analysis:
+      enabled: false
+    lichess_opening_explorer:
+      enabled: false
+    online_egtb:
+      enabled: false
+  lichess_bot_tbs:
+    syzygy:
+      enabled: false
+    gaviota:
+      enabled: false
+  uci_options:                     # The engine exposes exactly these two options.
+    Threads: 8                     # The entry was built and measured with 8 search threads.
+    Hash: 256                      # MiB of transposition table (engine maximum 1024).
+
+move_overhead: 1000                # ms kept in reserve for network latency to lichess.org.
+quit_after_all_games_finish: true  # On stop, finish the current game instead of abandoning it.
+
+challenge:
+  concurrency: 1                   # One game at a time: the engine uses all 8 cores.
+  accept_bot: true
+  only_bot: false
+  min_base: 60                     # No 30-second games; the network round trip matters too much.
+  max_base: 1800
+  min_increment: 0
+  max_increment: 20
+  variants:
+    - standard
+  time_controls:                   # Bots cannot play UltraBullet. No correspondence.
+    - bullet
+    - blitz
+    - rapid
+    - classical
+  modes:
+    - casual
+    - rated
+
+greeting:
+  hello: "Hi! I'm {me}. My evaluation is a neural network whose weights were written by hand, not trained. Good luck!"
+  goodbye: "Good game!"
+  hello_spectators: "Hi! I'm {me}. My evaluation is a hand-written neural network."
+  goodbye_spectators: "Thanks for watching!"
+
+matchmaking:
+  allow_matchmaking: false         # Set to true to let the bot challenge other bots when idle.
