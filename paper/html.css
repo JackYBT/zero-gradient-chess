@@ -1,0 +1,11 @@
+body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 17px/1.55 Georgia, "Times New Roman", serif; color: #0b0b0b; background: #fcfcfb; }
+h1, h2, h3 { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.25; }
+h1.title { font-size: 1.9rem; }
+.abstract { border-left: 3px solid #2a78d6; padding-left: 1rem; color: #2b2b2a; }
+figure { margin: 1.5rem 0; } figure img { width: 100%; height: auto; }
+figcaption { font-size: 0.9rem; color: #52514e; }
+table { border-collapse: collapse; margin: 1rem auto; font-size: 0.92rem; }
+th, td { padding: 0.25rem 0.6rem; border-bottom: 1px solid #e4e3df; text-align: left; }
+pre { background: #f3f2ee; padding: 0.6rem; overflow-x: auto; font-size: 0.82rem; }
+code { font-size: 0.9em; }
+a { color: #1d5fae; }

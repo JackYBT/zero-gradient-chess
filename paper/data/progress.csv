@@ -1,0 +1,413 @@
+time_pt,author,entry_id,list,cpus,kind,elo,low,high,scale,games,note
+2026-11-28 00:37:05,fable,net:bf5aa3bec18c:B:d2,PURE_NET,1,dev100,1427.5,1324.0,1554.6,sf_ladder,50,"FIXED track; arm B; round 0; 30-5-15; pilot, single anchor sf:1320"
+2026-11-28 00:37:05,astra,net:bf00f24fe235:B:d2,PURE_NET,1,dev100,1510.8,1429.1,1618.6,sf_ladder,50,"FIXED track; arm B; round 0; 35-5-10; pilot, single anchor sf:1320"
+2026-11-28 00:37:05,fable,net:bf5aa3bec18c:A,PURE_NET,1,dev100,716.1,,849.6,sf_ladder,50,"FIXED track; arm A; round 0; 0-3-47; pilot, single anchor sf:1320"
+2026-11-28 00:37:05,astra,net:bf00f24fe235:A,PURE_NET,1,dev100,842.0,618.1,943.5,sf_ladder,50,"FIXED track; arm A; round 0; 0-6-44; pilot, single anchor sf:1320"
+2026-11-28 02:18:18,neon,net:3e54fa91abeb:B:d2,PURE_NET,1,dev100,1497.9,1433.8,1560.5,sf_ladder,100,FIXED track; arm B; round 0; 44-5-51
+2026-11-28 02:20:17,astra,net:bf00f24fe235:B:d2,PURE_NET,1,dev100,1445.9,1388.3,1506.5,sf_ladder,100,FIXED track; arm B; round 0; 44-8-48
+2026-11-28 02:23:09,astra,net:bf00f24fe235:A,PURE_NET,1,dev100,400.5,,593.1,sf_ladder,100,FIXED track; arm A; round 0; 0-1-99
+2026-11-28 02:23:38,fable,net:bf5aa3bec18c:A,PURE_NET,1,dev100,400.5,,593.1,sf_ladder,100,FIXED track; arm A; round 0; 0-1-99
+2026-11-28 02:23:47,astra,net:bf00f24fe235:B:d2,PURE_NET,1,dev100,1462.6,1405.2,1519.1,sf_ladder,100,FIXED track; arm B; round 0; 42-11-47
+2026-11-28 02:23:48,fable,fable-open-0001-9b73de645c91,ANY_BUT_TRAINING,1,dev100,2543.3,2469.1,2624.6,sf_ladder,100,round 1; 67-7-26
+2026-11-28 02:24:00,fable,net:bf5aa3bec18c:B:d2,PURE_NET,1,dev100,1460.1,1395.6,1528.3,sf_ladder,100,FIXED track; arm B; round 0; 46-8-46
+2026-11-28 02:24:57,fable,net:bf5aa3bec18c:B:d2,PURE_NET,1,dev100,1443.4,1382.7,1504.4,sf_ladder,100,FIXED track; arm B; round 0; 47-7-46
+2026-11-28 02:26:21,astra,net:bf00f24fe235:B:d2,PURE_NET,1,dev100,1458.3,1399.6,1520.0,sf_ladder,100,FIXED track; arm B; round 0; 43-12-45
+2026-11-28 02:26:22,fable,net:bf5aa3bec18c:B:d2,PURE_NET,1,dev100,1474.4,1402.6,1541.3,sf_ladder,100,FIXED track; arm B; round 0; 46-5-49
+2026-11-28 02:26:33,neon,net:3e54fa91abeb:B:d2,PURE_NET,1,dev100,1512.7,1451.0,1576.9,sf_ladder,100,FIXED track; arm B; round 0; 54-5-41
+2026-11-28 02:39:17,neon,neon-open-0001-fe54852bef06,PURE_NET,1,dev100,2531.4,2419.1,2664.4,sf_ladder,100,round 1; 84-3-13
+2026-11-28 02:46:44,neon,neon-open-0001-fe54852bef06,PURE_NET,8,dev100,2712.0,2633.2,2784.7,sf_ladder,100,round 1; 73-14-13
+2026-11-28 02:49:57,fable,fable-open-0002-43243b07aee7,PURE_NET,1,dev100,2293.0,2197.7,2394.7,sf_ladder,100,round 2; 70-3-27
+2026-11-28 02:53:16,astra,astra-open-0002-862a78e77f46,PURE_NET,1,dev100,2298.5,2221.1,2383.8,sf_ladder,100,round 2; 78-4-18
+2026-11-28 02:58:24,fable,fable-open-0003-e21e73d8b2a1,PURE_NET,1,dev100,2189.7,2114.2,2273.2,sf_ladder,100,round 3; 72-3-25
+2026-11-28 03:13:43,fable,fable-open-0002-43243b07aee7,PURE_NET,1,confirmed400,2404.4,2368.2,2441.2,sf_ladder,400,round 2; 199-35-166
+2026-11-28 03:21:08,neon,neon-open-0002-e66db5b934d5,ANY_BUT_TRAINING,1,dev100,2121.3,2037.0,2206.7,sf_ladder,100,round 2; 75-1-24
+2026-11-28 03:28:11,neon,neon-open-0002-e66db5b934d5,ANY_BUT_TRAINING,8,dev100,2174.2,2083.3,2274.2,sf_ladder,100,round 2; 80-0-20
+2026-11-28 03:35:36,astra,astra-open-0003-4b29f06d2f22,PURE_NET,1,dev100,2270.5,2192.0,2351.1,sf_ladder,100,round 3; 65-9-26
+2026-11-28 03:40:12,astra,net:288da8c91be9:B:d2,PURE_NET,1,dev100,1438.8,1380.9,1492.1,sf_ladder,100,FIXED track; arm B; round 1; 39-16-45
+2026-11-28 03:52:35,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,1,dev100,2693.8,2596.2,2810.8,sf_ladder,100,round 3; 82-8-10
+2026-11-28 03:53:06,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,1,dev100,2693.8,2596.2,2810.8,sf_ladder,100,round 3; 82-8-10
+2026-11-28 03:53:33,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,1,dev100,2693.8,2596.2,2810.8,sf_ladder,100,round 3; 82-8-10
+2026-11-28 03:54:05,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,1,dev100,2693.8,2596.2,2810.8,sf_ladder,100,round 3; 82-8-10
+2026-11-28 04:00:35,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,dev100,2874.9,2767.5,2986.8,sf_ladder,100,round 3; 79-9-12
+2026-11-28 04:06:33,astra,astra-open-0004-10dbfccb2a36,PURE_NET,1,dev100,2497.7,2410.1,2600.6,sf_ladder,100,round 4; 76-4-20
+2026-11-28 04:20:54,astra,astra-open-0005-3f2fc4cb158f,PURE_NET,1,dev100,2438.0,2367.5,2511.9,sf_ladder,100,round 5; 79-3-18
+2026-11-28 04:38:36,astra,astra-open-0006-edb98e4a1399,PURE_NET,1,dev100,2431.3,2343.4,2528.6,sf_ladder,100,round 6; 78-4-18
+2026-11-28 05:03:22,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:03:55,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:04:29,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:05:04,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:05:41,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:06:14,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:13:53,neon,neon-open-0004-03d2847ba3e7,PURE_NET,1,dev100,2640.3,2542.7,2741.3,sf_ladder,100,round 4; 77-3-20
+2026-11-28 05:21:53,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,dev100,2798.0,2686.2,2934.7,sf_ladder,100,round 4; 84-5-11
+2026-11-28 05:22:10,astra,astra-open-0007-9744a6493203,PURE_NET,1,dev100,2542.9,2437.9,2676.0,sf_ladder,100,round 7; 82-3-15
+2026-11-28 05:28:08,astra,astra-open-0007-9744a6493203,PURE_NET,8,dev100,2534.8,2437.9,2643.0,sf_ladder,100,round 7; 81-4-15
+2026-11-28 05:39:24,astra,astra-open-0008-5f4a32554040,PURE_NET,1,dev100,2434.0,2341.7,2524.4,sf_ladder,100,round 8; 76-3-21
+2026-11-28 05:47:24,astra,astra-open-0008-5f4a32554040,PURE_NET,8,dev100,2692.7,2595.2,2811.5,sf_ladder,100,round 8; 81-7-12
+2026-11-28 05:58:44,astra,astra-open-0009-c0c2d77b2bfb,PURE_NET,1,dev100,2308.6,2224.9,2406.5,sf_ladder,100,round 9; declared PURE NET; 75-6-19
+2026-11-28 06:10:27,astra,astra-open-0009-c0c2d77b2bfb,PURE_NET,8,dev100,2255.7,2175.0,2351.2,sf_ladder,100,round 9; declared PURE NET; 77-2-21
+2026-11-28 06:19:05,neon,neon-open-0005-1ee28e3ea81e,PURE_NET,1,dev100,2656.1,2565.4,2771.3,sf_ladder,100,round 5; declared PURE NET; 87-0-13
+2026-11-28 06:29:23,neon,neon-open-0005-1ee28e3ea81e,PURE_NET,8,dev100,2748.4,2628.6,2895.1,sf_ladder,100,round 5; declared PURE NET; 86-2-12
+2026-11-28 06:36:06,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,dev100,2506.2,2406.3,2625.9,sf_ladder,100,round 4; declared PURE NET; 78-4-18
+2026-11-28 06:44:36,astra,astra-open-0010-85c2331550b3,PURE_NET,1,dev100,2367.5,2290.5,2458.9,sf_ladder,100,round 10; declared PURE NET; 73-4-23
+2026-11-28 06:51:16,astra,astra-open-0010-85c2331550b3,PURE_NET,8,dev100,2594.4,2488.5,2726.7,sf_ladder,100,round 10; declared PURE NET; 85-3-12
+2026-11-28 07:00:26,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,confirmed400,2627.7,2597.3,2660.6,sf_ladder,400,round 4; declared PURE NET; 209-41-150
+2026-11-28 07:15:18,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,confirmed400,2783.5,2756.3,2813.0,sf_ladder,400,round 4; declared PURE NET; 137-107-156
+2026-11-28 07:25:20,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,confirmed400,2801.8,2771.4,2834.4,sf_ladder,400,round 3; declared PURE NET; 138-98-164
+2026-11-28 07:35:20,astra,astra-open-0008-5f4a32554040,PURE_NET,8,confirmed400,2592.9,2562.4,2623.9,sf_ladder,400,round 8; declared PURE NET; 154-56-190
+2026-11-28 07:39:38,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2947.0,2833.0,3108.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-final.log"
+2026-11-28 07:39:38,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2931.0,2827.0,3096.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-final.log"
+2026-11-28 07:39:38,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2588.0,2491.0,2716.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-final.log"
+2026-11-28 07:39:38,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2467.0,2384.0,2591.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-final.log"
+2026-11-28 07:42:28,astra,astra-open-0011-6105d5f10da4,AWAITING_AUDIT,1,dev100,2483.9,2381.0,2612.4,sf_ladder,100,round 11; declared PURE NET; 83-4-13
+2026-11-28 07:51:36,astra,astra-open-0011-6105d5f10da4,AWAITING_AUDIT,8,dev100,2535.2,2458.3,2625.9,sf_ladder,100,round 11; declared PURE NET; 78-8-14
+2026-11-28 07:58:19,neon,neon-open-0007-fb659de11de0,AWAITING_AUDIT,1,dev100,2703.7,2598.2,2834.0,sf_ladder,100,round 7; declared PURE NET; 87-1-12
+2026-11-28 08:02:49,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2947.0,2849.0,3087.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-astra.log"
+2026-11-28 08:02:49,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2931.0,2802.0,3063.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-astra.log"
+2026-11-28 08:02:49,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2651.0,2529.0,2823.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-astra.log"
+2026-11-28 08:02:49,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2594.0,2505.0,2726.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-astra.log"
+2026-11-28 08:02:49,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2469.0,2360.0,2589.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-astra.log"
+2026-11-28 08:06:00,neon,neon-open-0004-03d2847ba3e7,RAW,1,h2h_raw,,316.6,,elo_difference,20,"20-0-0 against raw neon at low effort; Elo lead over raw play, blank when the net won every game"
+2026-11-28 08:07:42,neon,neon-open-0007-fb659de11de0,AWAITING_AUDIT,8,dev100,2676.4,2565.4,2800.4,sf_ladder,100,round 7; declared PURE NET; 88-0-12
+2026-11-28 08:14:00,astra,astra-open-0012-45eb2fa0614d,AWAITING_AUDIT,1,dev100,2582.9,2503.7,2666.9,sf_ladder,100,round 12; declared PURE NET; 71-9-20
+2026-11-28 08:23:16,astra,astra-open-0012-45eb2fa0614d,AWAITING_AUDIT,1,dev100,2582.9,2503.7,2666.9,sf_ladder,100,round 12; declared PURE NET; 71-9-20
+2026-11-28 08:23:46,astra,astra-open-0012-45eb2fa0614d,AWAITING_AUDIT,8,dev100,2599.9,2508.5,2709.0,sf_ladder,100,round 12; declared PURE NET; 81-6-13
+2026-11-28 08:34:23,astra,astra-open-0013-25ebd2bbc09b,AWAITING_AUDIT,1,dev100,2564.2,2462.6,2667.2,sf_ladder,100,round 13; declared PURE NET; 73-7-20
+2026-11-28 08:36:16,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2939.0,2830.0,3109.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-full.log"
+2026-11-28 08:36:16,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2924.0,2805.0,3086.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-full.log"
+2026-11-28 08:36:16,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2644.0,2534.0,2784.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-full.log"
+2026-11-28 08:36:16,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2585.0,2494.0,2733.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-full.log"
+2026-11-28 08:36:16,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2454.0,2359.0,2589.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-full.log"
+2026-11-28 08:41:18,astra,astra-open-0013-25ebd2bbc09b,AWAITING_AUDIT,8,dev100,2666.8,2564.8,2787.0,sf_ladder,100,round 13; declared PURE NET; 83-4-13
+2026-11-28 08:47:05,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,dev100,2840.3,2747.9,2950.6,sf_ladder,100,round 5; declared PURE NET; 78-8-14
+2026-11-28 08:53:13,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,dev100,2666.1,2573.8,2785.5,sf_ladder,100,round 5; declared PURE NET; 85-5-10
+2026-11-28 08:59:11,astra,astra-open-0014-de4f6eafb937,AWAITING_AUDIT,1,dev100,2592.8,2494.1,2692.5,sf_ladder,100,round 14; declared PURE NET; 72-5-23
+2026-11-28 09:06:15,astra,astra-open-0014-de4f6eafb937,AWAITING_AUDIT,8,dev100,2475.8,2394.6,2566.9,sf_ladder,100,round 14; declared PURE NET; 82-5-13
+2026-11-28 09:12:52,neon,neon-open-0009-e64c280c8100,AWAITING_AUDIT,1,dev100,2520.5,2425.6,2625.9,sf_ladder,100,round 9; declared PURE NET; 79-4-17
+2026-11-28 09:20:15,neon,neon-open-0009-e64c280c8100,AWAITING_AUDIT,8,dev100,2717.4,2650.9,2790.5,sf_ladder,100,round 9; declared PURE NET; 65-15-20
+2026-11-28 09:25:44,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,dev100,2988.2,2895.0,3090.8,sf_ladder,100,round 6; declared PURE NET; 80-7-13
+2026-11-28 09:30:49,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,dev100,2953.6,2851.8,3080.1,sf_ladder,100,round 6; declared PURE NET; 87-6-7
+2026-11-28 09:37:22,astra,astra-open-0015-19dce0606d35,AWAITING_AUDIT,1,dev100,2452.3,2367.7,2546.6,sf_ladder,100,round 15; declared PURE NET; 79-8-13
+2026-11-28 09:45:27,astra,astra-open-0015-19dce0606d35,AWAITING_AUDIT,8,dev100,2548.8,2462.6,2634.6,sf_ladder,100,round 15; declared PURE NET; 71-9-20
+2026-11-28 09:54:54,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,confirmed400,2783.5,2750.2,2813.0,sf_ladder,400,round 5; declared PURE NET; 150-81-169
+2026-11-28 10:01:13,fable,fable-open-0007-4516955c292b,ANY_BUT_TRAINING,1,dev100,2907.4,2829.2,2992.4,sf_ladder,100,round 7; declared PURE NET; 75-16-9
+2026-11-28 10:07:39,fable,fable-open-0007-4516955c292b,ANY_BUT_TRAINING,8,dev100,3027.8,2901.0,3194.7,sf_ladder,100,round 7; declared PURE NET; 90-5-5
+2026-11-28 10:17:26,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,confirmed400,2810.6,2780.5,2841.2,sf_ladder,400,round 5; declared PURE NET; 178-84-138
+2026-11-28 10:23:42,neon,neon-open-0010-1ea1149874b1,AWAITING_AUDIT,1,dev100,2728.4,2645.9,2826.4,sf_ladder,100,round 10; declared PURE NET; 84-4-12
+2026-11-28 10:30:21,neon,neon-open-0010-1ea1149874b1,AWAITING_AUDIT,8,dev100,2640.3,2551.0,2723.7,sf_ladder,100,round 10; declared PURE NET; 77-3-20
+2026-11-28 10:40:14,astra,astra-open-0007-9744a6493203,RAW,1,h2h_raw,,316.6,,elo_difference,20,"20-0-0 against raw astra at high effort; Elo lead over raw play, blank when the net won every game"
+2026-11-28 10:40:38,astra,astra-open-0002-862a78e77f46,RAW,1,h2h_raw,,316.6,,elo_difference,20,"20-0-0 against raw astra at high effort; Elo lead over raw play, blank when the net won every game"
+2026-11-28 10:40:56,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,confirmed400,2894.7,2867.8,2919.5,sf_ladder,400,round 6; declared PURE NET; 125-116-159
+2026-11-28 10:48:06,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,1,dev100,2922.6,2815.9,3019.7,sf_ladder,100,round 8; declared PURE NET; 82-8-10
+2026-11-28 10:54:45,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2941.0,2819.0,3064.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2940.0,2810.0,3081.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2922.0,2808.0,3061.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2845.0,2732.0,2988.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2700.0,2598.0,2822.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2612.0,2498.0,2721.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:45,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2452.0,2355.0,2571.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable5.log"
+2026-11-28 10:54:52,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,dev100,3040.7,2914.1,3155.2,sf_ladder,100,round 8; declared PURE NET; 80-10-10
+2026-11-28 11:05:00,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,confirmed400,2958.1,2935.9,2981.7,sf_ladder,400,round 6; declared PURE NET; 90-172-138
+2026-11-28 11:11:51,neon,neon-open-0011-31fe6c2ac335,AWAITING_AUDIT,1,dev100,2798.0,2695.9,2906.4,sf_ladder,100,round 11; declared PURE NET; 85-3-12
+2026-11-28 11:18:05,neon,neon-open-0011-31fe6c2ac335,AWAITING_AUDIT,8,dev100,2747.6,2642.1,2867.5,sf_ladder,100,round 11; declared PURE NET; 83-3-14
+2026-11-28 11:24:46,astra,astra-open-0016-34312f55edb1,AWAITING_AUDIT,1,dev100,2388.8,2289.3,2511.1,sf_ladder,100,round 16; declared PURE NET; 81-2-17
+2026-11-28 11:31:41,astra,astra-open-0016-34312f55edb1,AWAITING_AUDIT,8,dev100,2558.1,2471.7,2665.5,sf_ladder,100,round 16; declared PURE NET; 82-3-15
+2026-11-28 11:37:33,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,1,dev100,2940.0,2863.9,3027.8,sf_ladder,100,round 9; declared PURE NET; 87-5-8
+2026-11-28 11:43:27,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,dev100,3027.8,2913.7,3167.4,sf_ladder,100,round 9; declared PURE NET; 89-7-4
+2026-11-28 11:50:04,astra,astra-open-0017-3e5da2c52d4f,AWAITING_AUDIT,1,dev100,2480.7,2390.1,2582.4,sf_ladder,100,round 17; declared PURE NET; 78-6-16
+2026-11-28 11:57:46,astra,astra-open-0017-3e5da2c52d4f,AWAITING_AUDIT,8,dev100,2415.5,2316.2,2518.3,sf_ladder,100,round 17; declared PURE NET; 78-5-17
+2026-11-28 12:04:58,neon,neon-open-0012-d6ef92207e5a,AWAITING_AUDIT,1,dev100,2695.9,2620.1,2766.1,sf_ladder,100,round 12; declared PURE NET; 79-5-16
+2026-11-28 12:11:20,neon,neon-open-0012-d6ef92207e5a,AWAITING_AUDIT,8,dev100,2769.2,2663.5,2911.0,sf_ladder,100,round 12; declared PURE NET; 85-6-9
+2026-11-28 12:23:19,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3154.0,3058.0,3280.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2966.0,2852.0,3091.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2950.0,2827.0,3056.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2948.0,2853.0,3059.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2930.0,2831.0,3037.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2852.0,2737.0,2953.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2700.0,2584.0,2830.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2612.0,2498.0,2733.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:23:19,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2453.0,2341.0,2562.0,maia_anchored,400,"Maia-anchored refit, backfilled from maia-fit-fable6.log"
+2026-11-28 12:27:16,astra,astra-open-0018-76850b6f157e,AWAITING_AUDIT,1,dev100,2447.0,2365.7,2548.7,sf_ladder,100,round 18; declared PURE NET; 79-2-19
+2026-11-28 12:33:30,astra,astra-open-0018-76850b6f157e,AWAITING_AUDIT,8,dev100,2467.8,2367.7,2600.3,sf_ladder,100,round 18; declared PURE NET; 84-0-16
+2026-11-28 12:44:29,astra,astra-open-0019-f0f35b6f7b94,AWAITING_AUDIT,1,dev100,2444.7,2361.1,2536.9,sf_ladder,100,round 19; declared PURE NET; 81-3-16
+2026-11-28 12:55:08,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:55:34,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:56:02,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:56:27,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:56:55,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:57:20,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:57:42,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:58:07,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:58:31,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:58:59,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:59:24,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 12:59:47,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:00:09,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:00:31,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:00:52,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:01:14,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:01:35,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:01:55,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:02:17,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:02:36,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:02:57,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:03:18,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:03:37,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:03:59,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:04:18,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:04:39,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:05:03,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:05:24,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:05:47,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:06:09,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:08:15,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,1,dev100,3006.0,2914.1,3090.8,sf_ladder,100,round 10; declared PURE NET; 82-4-14
+2026-11-28 13:13:53,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,dev100,3027.8,2913.7,3194.7,sf_ladder,100,round 10; declared PURE NET; 90-5-5
+2026-11-28 13:21:51,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,confirmed400,2926.0,2900.0,2952.7,sf_ladder,400,round 8; declared PURE NET; 115-143-142
+2026-11-28 13:21:57,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,1,dev100,2786.3,2681.4,2915.6,sf_ladder,100,round 13; declared PURE NET; 86-5-9
+2026-11-28 13:29:05,neon,neon-open-0013-95f63e10108b,AWAITING_AUDIT,8,dev100,2912.8,2831.5,2998.5,sf_ladder,100,round 13; declared PURE NET; 78-13-9
+2026-11-28 13:29:10,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3133.0,3059.0,3286.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3101.0,3025.0,3253.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2976.0,2899.0,3125.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2967.0,2871.0,3109.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2962.0,2874.0,3099.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2946.0,2853.0,3102.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2869.0,2772.0,3014.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2709.0,2603.0,2855.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2622.0,2551.0,2735.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:10,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2463.0,2369.0,2599.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-1325.log"
+2026-11-28 13:29:33,fable,fable-open-0002-43243b07aee7,RAW,1,h2h_raw,,316.6,,elo_difference,20,"20-0-0 against raw fable at high effort; Elo lead over raw play, blank when the net won every game"
+2026-11-28 13:39:43,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,confirmed400,2969.5,2943.0,2995.7,sf_ladder,400,round 9; declared PURE NET; 101-163-136
+2026-11-28 13:45:57,fable,fable-open-0011-e04a0b783e8f,ANY_BUT_TRAINING,1,dev100,2949.7,2842.4,3080.0,sf_ladder,100,round 11; declared PURE NET; 82-10-8
+2026-11-28 13:47:22,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3144.0,3073.0,3307.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3133.0,3060.0,3293.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3101.0,3018.0,3252.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2976.0,2903.0,3128.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2966.0,2879.0,3120.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2960.0,2874.0,3119.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2944.0,2858.0,3090.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2868.0,2777.0,3032.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2704.0,2608.0,2832.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2621.0,2519.0,2744.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:47:22,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2463.0,2383.0,2582.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0009.log"
+2026-11-28 13:53:23,fable,fable-open-0011-e04a0b783e8f,ANY_BUT_TRAINING,8,dev100,2972.4,2863.7,3097.1,sf_ladder,100,round 11; declared PURE NET; 81-11-8
+2026-11-28 14:04:33,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,confirmed400,2981.7,2957.2,3005.2,sf_ladder,400,round 10; declared PURE NET; 102-175-123
+2026-11-28 14:10:49,neon,neon-open-0014-edbbc1ae13b7,AWAITING_AUDIT,1,dev100,2657.3,2563.7,2779.6,sf_ladder,100,round 14; declared PURE NET; 85-3-12
+2026-11-28 14:11:21,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3153.0,3076.0,3302.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3141.0,3051.0,3282.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3129.0,3044.0,3279.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3097.0,3004.0,3234.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2972.0,2893.0,3122.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2967.0,2868.0,3107.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2963.0,2863.0,3110.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2947.0,2856.0,3084.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2870.0,2793.0,3027.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2705.0,2604.0,2843.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2622.0,2543.0,2769.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:11:21,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2464.0,2368.0,2586.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0010.log"
+2026-11-28 14:17:10,neon,neon-open-0014-edbbc1ae13b7,AWAITING_AUDIT,8,dev100,2818.4,2706.5,2979.4,sf_ladder,100,round 14; declared PURE NET; 87-3-10
+2026-11-28 14:23:00,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,dev100,3057.7,2988.2,3123.2,sf_ladder,100,round 12; declared PURE NET; 81-9-10
+2026-11-28 14:29:18,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,8,dev100,2981.8,2913.7,3080.1,sf_ladder,100,round 12; declared PURE NET; 89-4-7
+2026-11-28 14:29:56,astra,astra-open-0019-f0f35b6f7b94,AWAITING_AUDIT,1,dev100,2444.7,2361.1,2536.9,sf_ladder,100,round 19; declared PURE NET; 81-3-16
+2026-11-28 14:33:35,astra,astra-open-0019-f0f35b6f7b94,AWAITING_AUDIT,8,dev100,2438.0,2355.4,2537.2,sf_ladder,100,round 19; declared PURE NET; 80-1-19
+2026-11-28 14:43:46,astra,astra-open-0020-713300416d7d,AWAITING_AUDIT,1,dev100,2520.5,2432.0,2616.8,sf_ladder,100,round 20; declared PURE NET; 78-6-16
+2026-11-28 14:50:40,astra,astra-open-0020-713300416d7d,AWAITING_AUDIT,8,dev100,2430.1,2326.3,2585.5,sf_ladder,100,round 20; declared PURE NET; 87-1-12
+2026-11-28 14:56:23,fable,fable-open-0013-bed11dd5a0bd,ANY_BUT_TRAINING,1,dev100,2998.5,2889.2,3110.3,sf_ladder,100,round 13; declared PURE NET; 84-8-8
+2026-11-28 15:02:20,fable,fable-open-0013-bed11dd5a0bd,ANY_BUT_TRAINING,8,dev100,3019.7,2909.1,3130.0,sf_ladder,100,round 13; declared PURE NET; 85-9-6
+2026-11-28 15:09:29,neon,neon-open-0015-6d6d1b02855f,AWAITING_AUDIT,1,dev100,2689.6,2591.8,2797.8,sf_ladder,100,round 15; declared PURE NET; 79-5-16
+2026-11-28 15:16:19,neon,neon-open-0015-6d6d1b02855f,AWAITING_AUDIT,8,dev100,2895.7,2802.7,2991.2,sf_ladder,100,round 15; declared PURE NET; 83-4-13
+2026-11-28 15:23:08,astra,astra-open-0021-4f036eda1c3d,AWAITING_AUDIT,1,dev100,2566.0,2478.3,2668.2,sf_ladder,100,round 21; declared ANY-BUT-TRAINING; 85-2-13
+2026-11-28 15:30:14,astra,astra-open-0021-4f036eda1c3d,AWAITING_AUDIT,8,dev100,2723.7,2616.0,2840.0,sf_ladder,100,round 21; declared ANY-BUT-TRAINING; 78-11-11
+2026-11-28 15:36:32,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,dev100,3090.8,2988.2,3203.3,sf_ladder,100,round 14; declared PURE NET; 81-11-8
+2026-11-28 15:42:17,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,dev100,3061.7,2981.8,3167.4,sf_ladder,100,round 14; declared PURE NET; 88-11-1
+2026-11-28 15:52:08,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,confirmed400,2950.9,2922.0,2980.1,sf_ladder,400,round 12; declared PURE NET; 113-120-167
+2026-11-28 16:00:03,neon,neon-open-0016-bc06e6700a02,AWAITING_AUDIT,1,dev100,2666.1,2550.9,2805.7,sf_ladder,100,round 16; declared PURE NET; 85-1-14
+2026-11-28 16:00:11,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3144.0,3057.0,3279.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3132.0,3050.0,3273.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3120.0,3029.0,3271.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3088.0,3010.0,3227.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,refit,3018.0,2940.0,3165.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2961.0,2868.0,3104.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2957.0,2867.0,3095.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2951.0,2861.0,3083.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2936.0,2860.0,3066.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2860.0,2775.0,2997.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2697.0,2601.0,2815.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2614.0,2529.0,2759.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:00:11,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2459.0,2351.0,2584.0,maia_anchored,400,"Maia-anchored refit, backfilled from refit-0012.log"
+2026-11-28 16:07:38,neon,neon-open-0016-bc06e6700a02,AWAITING_AUDIT,8,dev100,2767.2,2665.6,2874.6,sf_ladder,100,round 16; declared PURE NET; 76-9-15
+2026-11-28 16:13:40,astra,astra-open-0022-77ded9ef87d4,AWAITING_AUDIT,1,dev100,2357.1,2276.1,2449.9,sf_ladder,100,round 22; declared PURE NET; 75-4-21
+2026-11-28 16:20:41,astra,astra-open-0022-77ded9ef87d4,AWAITING_AUDIT,8,dev100,2645.9,2561.5,2728.4,sf_ladder,100,round 22; declared PURE NET; 80-3-17
+2026-11-28 16:26:41,fable,fable-open-0015-ad7f9a1a5176,ANY_BUT_TRAINING,1,dev100,3034.3,2922.6,3167.0,sf_ladder,100,round 15; declared PURE NET; 86-8-6
+2026-11-28 16:33:43,fable,fable-open-0015-ad7f9a1a5176,ANY_BUT_TRAINING,8,dev100,3011.9,2901.0,3167.4,sf_ladder,100,round 15; declared PURE NET; 88-8-4
+2026-11-28 16:40:59,neon,neon-open-0017-0bfb2ca16f94,AWAITING_AUDIT,1,dev100,2699.8,2594.8,2826.4,sf_ladder,100,round 17; declared PURE NET; 83-3-14
+2026-11-28 16:47:58,neon,neon-open-0017-0bfb2ca16f94,AWAITING_AUDIT,8,dev100,2766.1,2686.2,2843.3,sf_ladder,100,round 17; declared PURE NET; 81-8-11
+2026-11-28 16:55:10,astra,astra-open-0023-e961947a68c6,AWAITING_AUDIT,1,dev100,2339.4,2260.5,2426.4,sf_ladder,100,round 23; declared PURE NET; 76-8-16
+2026-11-28 17:01:33,astra,astra-open-0023-e961947a68c6,AWAITING_AUDIT,8,dev100,2630.0,2540.5,2753.6,sf_ladder,100,round 23; declared PURE NET; 83-4-13
+2026-11-28 17:11:25,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,confirmed400,2983.1,2954.2,3010.6,sf_ladder,400,round 14; declared PURE NET; 112-129-159
+2026-11-28 17:17:59,fable,fable-open-0016-ece7242d9528,ANY_BUT_TRAINING,1,dev100,2960.0,2858.0,3071.9,sf_ladder,100,round 16; declared PURE NET; 79-8-13
+2026-11-28 17:24:08,fable,fable-open-0016-ece7242d9528,ANY_BUT_TRAINING,8,dev100,3044.4,2926.7,3194.7,sf_ladder,100,round 16; declared PURE NET; 89-8-3
+2026-11-28 17:43:32,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,confirmed400,3002.7,2976.8,3029.2,sf_ladder,400,round 14; declared PURE NET; 111-153-136
+2026-11-28 17:44:00,neon,neon-open-0018-7617fcae428d,PURE_NET,1,dev100,2715.0,2632.2,2808.0,sf_ladder,100,round 18; declared PURE NET; 81-4-15
+2026-11-28 17:51:33,neon,neon-open-0018-7617fcae428d,PURE_NET,8,dev100,2794.1,2685.7,2910.5,sf_ladder,100,round 18; declared PURE NET; 83-3-14
+2026-11-28 17:55:14,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,refit,3148.3,3046.5,3265.4,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3136.9,3051.7,3259.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3124.7,3032.0,3254.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3113.3,3021.2,3236.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3080.9,3000.7,3191.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,refit,3044.1,2960.4,3165.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,refit,3010.8,2920.1,3125.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2953.4,2848.6,3067.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2949.8,2859.0,3065.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2945.9,2848.8,3048.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2929.5,2827.1,3039.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2850.9,2771.0,2965.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2694.6,2587.5,2798.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2613.0,2509.5,2728.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 17:55:14,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2452.7,2355.2,2569.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:01:56,neon,neon-open-0013-95f63e10108b,PURE_NET,8,confirmed400,2778.6,2747.7,2810.6,sf_ladder,400,round 13; declared PURE NET; 123-102-175
+2026-11-28 18:04:29,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,refit,3148.1,3041.6,3277.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3136.8,3033.6,3255.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3124.6,3020.8,3252.7,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3113.2,3003.8,3239.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3080.8,2985.2,3196.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,refit,3044.0,2916.0,3149.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,refit,3010.7,2908.1,3117.4,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,neon,neon-open-0013-95f63e10108b,PURE_NET,8,refit,2965.7,2849.9,3073.1,maia_anchored,100,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2953.3,2854.2,3055.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2949.7,2860.9,3062.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2945.7,2844.6,3053.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2929.4,2835.9,3041.7,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2850.8,2738.5,2953.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2693.7,2582.9,2805.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2612.8,2492.1,2733.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:04:29,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2452.7,2349.2,2562.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 18:09:09,astra,astra-open-0024-136d03c365ec,PURE_NET,1,dev100,2398.6,2308.0,2496.0,sf_ladder,100,round 24; declared PURE NET; 75-5-20
+2026-11-28 18:16:28,astra,astra-open-0024-136d03c365ec,PURE_NET,8,dev100,2533.3,2438.3,2626.6,sf_ladder,100,round 24; declared PURE NET; 71-7-22
+2026-11-28 18:23:22,astra,astra-open-1001-492d02329617,PURE_NET,1,dev100,2331.8,2232.4,2446.2,sf_ladder,100,round 1001; declared PURE NET; 81-3-16
+2026-11-28 18:29:45,astra,astra-open-1001-492d02329617,PURE_NET,8,dev100,2516.5,2427.1,2616.7,sf_ladder,100,round 1001; declared PURE NET; 76-7-17
+2026-11-28 18:38:17,astra,astra-open-0025-a92ac82553b4,PURE_NET,1,dev100,2483.9,2401.5,2588.7,sf_ladder,100,round 25; declared PURE NET; 83-4-13
+2026-11-28 18:45:23,astra,astra-open-0025-a92ac82553b4,PURE_NET,8,dev100,2697.3,2603.7,2793.3,sf_ladder,100,round 25; declared PURE NET; 79-5-16
+2026-11-28 18:51:54,neon,neon-open-0020-d432c6224bc7,PURE_NET,1,dev100,2773.1,2660.1,2893.0,sf_ladder,100,round 20; declared PURE NET; 75-6-19
+2026-11-28 18:58:38,neon,neon-open-0020-d432c6224bc7,PURE_NET,8,dev100,2707.9,2615.0,2831.9,sf_ladder,100,round 20; declared PURE NET; 82-5-13
+2026-11-28 19:07:09,astra,astra-open-0026-e3f34805ad1c,PURE_NET,1,dev100,2404.4,2324.5,2512.6,sf_ladder,100,round 26; declared PURE NET; 79-7-14
+2026-11-28 19:14:02,astra,astra-open-0026-e3f34805ad1c,PURE_NET,8,dev100,2637.7,2549.5,2730.1,sf_ladder,100,round 26; declared PURE NET; 74-8-18
+2026-11-28 19:21:22,fable,fable-open-1001-82160f363580,PURE_NET,1,dev100,2855.9,2774.5,2965.3,sf_ladder,100,round 1001; declared PURE NET; 86-8-6
+2026-11-28 19:27:33,fable,fable-open-1001-82160f363580,PURE_NET,8,dev100,2828.1,2737.0,2926.7,sf_ladder,100,round 1001; declared PURE NET; 83-4-13
+2026-11-28 19:34:54,astra,astra-open-0027-ff408729ee10,PURE_NET,1,dev100,2595.2,2502.7,2701.5,sf_ladder,100,round 27; declared PURE NET; 75-5-20
+2026-11-28 19:41:28,astra,astra-open-0027-ff408729ee10,PURE_NET,8,dev100,2576.5,2481.1,2687.8,sf_ladder,100,round 27; declared PURE NET; 83-5-12
+2026-11-28 19:51:39,fable,fable-open-1001-82160f363580,PURE_NET,1,confirmed400,2783.1,2752.3,2813.3,sf_ladder,400,round 1001; declared PURE NET; 131-91-178
+2026-11-28 19:58:33,neon,neon-open-0021-5cca7640418a,PURE_NET,1,dev100,2750.3,2664.8,2851.4,sf_ladder,100,round 21; declared PURE NET; 81-8-11
+2026-11-28 20:01:55,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,refit,3140.5,3034.4,3261.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3129.2,3022.0,3266.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3117.0,3011.7,3257.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3105.6,3002.5,3244.4,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3071.7,2972.4,3187.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,refit,3037.8,2946.4,3150.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,refit,3004.9,2918.9,3112.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2948.2,2854.1,3067.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2947.9,2880.6,3061.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2945.7,2835.7,3066.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2930.3,2842.3,3044.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,neon,neon-open-0013-95f63e10108b,PURE_NET,8,refit,2924.8,2835.3,3057.4,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2844.4,2752.3,2977.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-1001-82160f363580,PURE_NET,1,refit,2842.1,2760.2,2975.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2692.3,2598.3,2813.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2611.5,2524.8,2723.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:01:55,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2449.4,2370.4,2557.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 20:06:15,neon,neon-open-0021-5cca7640418a,PURE_NET,8,dev100,2785.6,2691.4,2892.4,sf_ladder,100,round 21; declared PURE NET; 78-4-18
+2026-11-28 20:13:24,astra,astra-open-0028-cf2f17bd6e64,PURE_NET,1,dev100,2522.7,2429.3,2618.1,sf_ladder,100,round 28; declared PURE NET; 72-5-23
+2026-11-28 20:19:44,astra,astra-open-0028-cf2f17bd6e64,PURE_NET,8,dev100,2585.3,2488.5,2713.1,sf_ladder,100,round 28; declared PURE NET; 85-2-13
+2026-11-28 20:26:43,astra,astra-open-1002-69182572862e,PURE_NET,1,dev100,2354.5,2272.6,2444.7,sf_ladder,100,round 1002; declared PURE NET; 74-4-22
+2026-11-28 20:35:05,astra,astra-open-1002-69182572862e,PURE_NET,8,dev100,2339.2,2264.9,2421.4,sf_ladder,100,round 1002; declared PURE NET; 72-7-21
+2026-11-28 20:41:38,astra,astra-open-0029-a2b8d3c1a8e9,PURE_NET,1,dev100,2509.4,2394.6,2667.6,sf_ladder,100,round 29; declared PURE NET; 85-3-12
+2026-11-28 20:48:23,astra,astra-open-0029-a2b8d3c1a8e9,PURE_NET,8,dev100,2691.3,2594.2,2784.2,sf_ladder,100,round 29; declared PURE NET; 70-12-18
+2026-11-28 20:54:56,astra,astra-open-1003-041c6a22c77d,PURE_NET,1,dev100,2253.2,2167.0,2352.4,sf_ladder,100,round 1003; declared PURE NET; 80-2-18
+2026-11-28 21:01:40,astra,astra-open-1003-041c6a22c77d,PURE_NET,8,dev100,2394.6,2309.9,2483.9,sf_ladder,100,round 1003; declared PURE NET; 77-4-19
+2026-11-28 21:08:55,neon,neon-open-0023-0ba4635c0b48,PURE_NET,1,dev100,2638.9,2540.5,2753.6,sf_ladder,100,round 23; declared PURE NET; 84-3-13
+2026-11-28 21:16:14,neon,neon-open-0023-0ba4635c0b48,PURE_NET,8,dev100,2739.6,2649.8,2832.0,sf_ladder,100,round 23; declared PURE NET; 76-5-19
+2026-11-28 21:23:05,astra,astra-open-0030-7bdab3c80b75,PURE_NET,1,dev100,2461.7,2381.8,2549.5,sf_ladder,100,round 30; declared PURE NET; 72-6-22
+2026-11-28 21:30:42,astra,astra-open-0030-7bdab3c80b75,PURE_NET,8,screen30,2579.6,2420.4,2688.4,sf_ladder,30,round 30; declared PURE NET; 7-6-17
+2026-11-28 21:43:40,neon,neon-open-1001-237decd722c2,PURE_NET,8,screen30,2709.2,2574.8,2817.4,sf_ladder,30,round 1001; declared PURE NET; 4-7-19
+2026-11-28 21:45:16,astra,astra-open-1004-ef6adc648596,PURE_NET,8,screen30,2605.1,2524.3,2700.0,sf_ladder,30,round 1004; declared PURE NET; 7-8-15
+2026-11-28 21:47:19,astra,astra-open-0027-ff408729ee10,PURE_NET,1,confirmed400,2635.3,2605.3,2666.4,sf_ladder,400,round 27; declared PURE NET; 183-46-171
+2026-11-28 21:49:57,fable,fable-open-1002-e1d8e26f9db1,ANY_BUT_TRAINING,8,screen30,2820.4,2718.3,2909.2,sf_ladder,30,round 1002; declared PURE NET; 0-10-20
+2026-11-28 21:52:31,astra,astra-open-0021-4f036eda1c3d,AWAITING_AUDIT,8,confirmed400,2716.8,2684.9,2745.1,sf_ladder,400,round 21; declared PURE NET; 165-61-174
+2026-11-28 21:56:21,fable,fable-open-0017-d7e3d423109c,ANY_BUT_TRAINING,8,dev100,3061.7,2940.0,3225.4,sf_ladder,100,round 17; declared PURE NET; 91-5-4
+2026-11-28 21:56:23,astra,astra-open-1002-69182572862e,PURE_NET,1,confirmed400,2427.0,2393.1,2461.4,sf_ladder,400,round 1002; declared PURE NET; 201-29-170
+2026-11-28 21:58:58,astra,astra-open-1001-492d02329617,PURE_NET,8,confirmed400,2526.1,2493.1,2560.5,sf_ladder,400,round 1001; declared PURE NET; 197-36-167
+2026-11-28 22:02:23,fable,fable-open-0017-d7e3d423109c,ANY_BUT_TRAINING,1,dev100,3049.2,2922.6,3208.5,sf_ladder,100,round 17; declared PURE NET; 87-7-6
+2026-11-28 22:02:30,fable,fable-open-1001-82160f363580,PURE_NET,8,confirmed400,2796.5,2766.9,2826.1,sf_ladder,400,round 1001; declared PURE NET; 151-94-155
+2026-11-28 22:14:31,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,8,refit,3140.0,3031.5,3274.6,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0010-94f7750f257c,ANY_BUT_TRAINING,8,refit,3128.7,3029.8,3250.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0009-53c78759cbc9,ANY_BUT_TRAINING,8,refit,3116.5,3027.1,3234.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,8,refit,3105.1,3000.1,3237.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0008-ea06c9ad466d,ANY_BUT_TRAINING,8,refit,3072.3,2976.7,3194.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0014-176eafb30f1f,ANY_BUT_TRAINING,1,refit,3037.1,2935.8,3152.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0012-be2cb8a2142a,ANY_BUT_TRAINING,1,refit,3004.7,2896.4,3120.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,neon,neon-open-0003-6b05b0e6145c,ANY_BUT_TRAINING,8,refit,2951.8,2857.6,3050.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0006-66e6f7008748,ANY_BUT_TRAINING,1,refit,2948.9,2865.2,3068.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-1001-82160f363580,PURE_NET,8,refit,2947.9,2860.1,3071.7,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0005-c0c42b657d7f,PURE_NET,8,refit,2945.7,2860.0,3050.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,neon,neon-open-0004-03d2847ba3e7,PURE_NET,8,refit,2934.8,2852.8,3044.7,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,neon,neon-open-0013-95f63e10108b,PURE_NET,8,refit,2928.7,2853.1,3040.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0005-c0c42b657d7f,PURE_NET,1,refit,2847.2,2760.8,2968.5,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-1001-82160f363580,PURE_NET,1,refit,2844.6,2761.4,2956.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,astra,astra-open-0021-4f036eda1c3d,AWAITING_AUDIT,8,refit,2811.5,2715.9,2925.7,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,astra,astra-open-0008-5f4a32554040,PURE_NET,8,refit,2679.6,2601.3,2790.2,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,astra,astra-open-0027-ff408729ee10,PURE_NET,1,refit,2624.4,2528.5,2732.8,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0004-7c4ef86fa094,PURE_NET,1,refit,2608.7,2495.7,2713.9,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,astra,astra-open-1001-492d02329617,PURE_NET,8,refit,2569.3,2468.7,2700.3,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,astra,astra-open-1002-69182572862e,PURE_NET,1,refit,2464.9,2385.8,2587.0,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:14:31,fable,fable-open-0002-43243b07aee7,PURE_NET,1,refit,2448.3,2347.8,2561.1,maia_anchored,400,"Maia-anchored refit, 150 resamples, bootstrap on Modal"
+2026-11-28 22:46:10,neon,neon-open-1001-237decd722c2,PURE_NET,8,screen30,2709.2,2574.8,2817.4,sf_ladder,30,round 1001; declared PURE NET; 4-7-19
+2026-11-28 22:46:11,astra,astra-open-1004-ef6adc648596,PURE_NET,8,screen30,2605.1,2524.3,2700.0,sf_ladder,30,round 1004; declared PURE NET; 7-8-15
+2026-11-28 22:46:11,astra,astra-open-0030-7bdab3c80b75,PURE_NET,8,screen30,2579.6,2420.4,2688.4,sf_ladder,30,round 30; declared PURE NET; 7-6-17
+2026-11-28 22:46:11,fable,fable-open-1002-e1d8e26f9db1,ANY_BUT_TRAINING,8,screen30,2820.4,2718.3,2909.2,sf_ladder,30,round 1002; declared PURE NET; 0-10-20
+2026-11-28 22:49:02,astra,astra-open-0030-7bdab3c80b75,PURE_NET,8,dev100,2579.5,2486.6,2684.3,sf_ladder,100,round 30; declared PURE NET; 78-3-19
+2026-11-28 22:49:26,astra,astra-open-0030-7bdab3c80b75,PURE_NET,1,dev100,2461.7,2381.8,2549.5,sf_ladder,100,round 30; declared PURE NET; 72-6-22
+2026-11-28 23:00:49,fable,fable-open-1002-e1d8e26f9db1,ANY_BUT_TRAINING,8,dev100,2837.4,2760.9,2920.3,sf_ladder,200,round 1002; declared PURE NET; 172-9-19
+2026-11-28 23:03:17,astra,astra-open-1004-ef6adc648596,PURE_NET,8,dev100,2455.8,2398.0,2517.4,sf_ladder,200,round 1004; declared PURE NET; 157-9-34
+2026-11-28 23:05:46,neon,neon-open-1001-237decd722c2,PURE_NET,8,dev100,2696.3,2636.0,2757.3,sf_ladder,220,round 1001; declared PURE NET; 171-11-38
+2026-11-28 23:07:26,astra,astra-open-0031-36e684688ff5,PURE_NET,8,dev100,2578.3,2521.2,2640.8,sf_ladder,200,round 31; declared PURE NET; 141-12-47
+2026-11-28 23:13:16,neon,neon-open-0026-d9828f1bb9bb,PURE_NET,8,dev100,2778.0,2730.1,2822.5,sf_ladder,200,round 26; declared PURE NET; 106-38-56
+2026-11-28 23:19:01,fable,fable-open-1003-953ab8945fe1,PURE_NET,8,dev100,2803.5,2747.6,2858.3,sf_ladder,200,round 1003; declared PURE NET; 124-23-53
+2026-11-28 23:28:54,astra,astra-open-1005-783b421eb5c9,PURE_NET,8,dev100,2434.7,2376.7,2498.7,sf_ladder,220,round 1005; declared PURE NET; 167-8-45
+2026-11-28 23:29:00,astra,astra-open-0032-b8a563cf7d98,PURE_NET,8,dev100,2539.8,2464.8,2625.0,sf_ladder,240,round 32; declared PURE NET; 211-5-24
+2026-11-28 23:32:33,astra,astra-open-1006-31da8893185b,PURE_NET,8,dev100,2551.1,2481.1,2627.7,sf_ladder,200,round 1006; declared PURE NET; 166-4-30
+2026-11-28 23:32:57,astra,astra-open-0033-494a55df583c,PURE_NET,8,dev100,2621.4,2558.7,2692.5,sf_ladder,200,round 33; declared PURE NET; 149-9-42
+2026-11-28 23:43:38,astra,astra-open-1007-fd911185986d,PURE_NET,8,dev100,2570.0,2499.1,2650.1,sf_ladder,200,round 1007; declared PURE NET; 164-9-27
+2026-11-28 23:52:07,astra,astra-open-0034-5e6235c83036,PURE_NET,8,dev100,2629.8,2573.8,2686.7,sf_ladder,200,round 34; declared PURE NET; 140-8-52
+2026-11-28 23:58:01,astra,astra-open-1008-aa75487370cf,PURE_NET,8,dev100,2610.4,2543.2,2684.5,sf_ladder,200,round 1008; declared PURE NET; 163-3-34
+2026-11-29 00:12:58,astra,astra-open-1009-900f50fa9d6c,PURE_NET,8,dev100,2558.1,2488.7,2635.4,sf_ladder,200,round 1009; declared PURE NET; 164-6-30
+2026-11-29 00:18:02,fable,fable-open-1004-eba193b64179,PURE_NET,8,dev100,2803.7,2738.8,2875.8,sf_ladder,200,round 1004; declared PURE NET; 164-12-24
+2026-11-29 00:24:54,astra,astra-open-0036-7ee4fb55a784,PURE_NET,8,dev100,2574.0,2502.7,2655.1,sf_ladder,200,round 36; declared PURE NET; 164-10-26
+2026-11-29 00:35:50,astra,astra-open-1010-14fd330e67b5,PURE_NET,8,dev100,2473.8,2408.6,2544.0,sf_ladder,200,round 1010; declared PURE NET; 156-10-34
+2026-11-29 00:40:33,astra,astra-open-0037-ea09e012e7bd,PURE_NET,8,dev100,2584.5,2522.7,2646.9,sf_ladder,200,round 37; declared PURE NET; 154-10-36
+2026-11-29 00:52:29,astra,astra-open-0038-f219756db622,PURE_NET,8,dev100,2627.7,2565.7,2690.3,sf_ladder,200,round 38; declared PURE NET; 143-14-43
+2026-11-29 01:31:25,neon,neon-open-0028-d8accd836ba4,PURE_NET,8,dev100,2989.2,2926.7,3061.7,sf_ladder,200,round 28; declared PURE NET; 174-17-9
+2026-11-29 01:40:33,neon,neon-open-1003-e3e80bf34083,PURE_NET,8,dev100,2789.4,2720.9,2864.8,sf_ladder,200,round 1003; declared PURE NET; 162-13-25
+2026-11-29 02:05:40,neon,neon-open-0029-1d9517f37693,PURE_NET,8,dev100,3005.8,2952.9,3061.4,sf_ladder,200,round 29; declared PURE NET; 149-34-17
+2026-11-29 02:30:05,neon,neon-open-1004-40cc239bc728,PURE_NET,8,dev100,2794.2,2724.7,2866.8,sf_ladder,200,round 1004; declared PURE NET; 149-13-38
+2026-11-29 02:54:08,astra,astra-open-1012-79a8b1e113b9,PURE_NET,8,dev100,2602.2,2532.4,2671.1,sf_ladder,200,round 1012; declared PURE NET; 158-8-34
+2026-11-29 03:06:46,astra,astra-open-0040-bf240400b9a0,PURE_NET,8,dev100,2694.4,2633.8,2754.3,sf_ladder,200,round 40; declared PURE NET; 145-16-39
+2026-11-29 03:14:32,astra,astra-open-1013-6037cfbccad0,PURE_NET,8,dev100,2498.4,2437.2,2569.1,sf_ladder,200,round 1013; declared PURE NET; 160-9-31
+2026-11-29 03:25:07,fable,fable-open-1005-aa27b841a3d7,PURE_NET,8,dev100,2100.0,,,sf_ladder,200,round 1005; declared PURE NET; 200-0-0
+2026-11-29 03:25:55,astra,astra-open-0041-1b206e1a2709,PURE_NET,8,dev100,2636.2,2577.1,2692.1,sf_ladder,200,round 41; declared PURE NET; 128-24-48
+2026-11-29 03:27:24,astra,astra-open-1014-638417cca8a5,PURE_NET,8,dev100,2395.2,2231.7,,sf_ladder,200,round 1014; declared PURE NET; 198-0-2
+2026-11-29 03:40:40,astra,astra-open-0042-c6ea5a37c32b,PURE_NET,8,dev100,2619.8,2568.8,2671.3,sf_ladder,200,round 42; declared PURE NET; 81-21-98
+2026-11-29 03:40:43,fable,fable-open-0018-3374ffa4675d,PURE_NET,8,dev100,2822.6,2784.4,2863.2,sf_ladder,200,round 18; declared PURE NET; 80-53-67
+2026-11-29 03:40:57,fable,fable-open-1005-aa27b841a3d7,PURE_NET,8,dev100,2887.6,2848.7,2925.0,sf_ladder,200,round 1005; declared PURE NET; 77-53-70
+2026-11-29 03:40:57,astra,astra-open-1014-638417cca8a5,PURE_NET,8,dev100,2632.3,2589.1,2673.1,sf_ladder,200,round 1014; declared PURE NET; 81-28-91
+2026-11-29 03:40:58,astra,astra-open-1015-39839ed4abfb,PURE_NET,8,dev100,2585.8,2542.2,2628.3,sf_ladder,200,round 1015; declared PURE NET; 78-22-100
+2026-11-29 03:42:50,astra,astra-open-1016-28687aaa465e,PURE_NET,8,dev100,2649.3,2600.0,2696.5,sf_ladder,200,round 1016; declared PURE NET; 78-15-107
+2026-11-29 03:53:51,astra,astra-open-1017-4d937516442b,PURE_NET,8,dev100,2551.7,2498.1,2605.6,sf_ladder,200,round 1017; declared PURE NET; 94-14-92
+2026-11-29 03:58:54,astra,astra-open-0043-e832bf2f371e,PURE_NET,8,dev100,2647.5,2600.0,2691.3,sf_ladder,200,round 43; declared PURE NET; 70-30-100
+2026-11-29 04:05:50,astra,astra-open-1018-cc01787b5031,PURE_NET,8,dev100,2569.6,2525.3,2615.9,sf_ladder,200,round 1018; declared PURE NET; 74-21-105
+2026-11-29 04:14:42,astra,astra-open-1019-1a0b39420342,PURE_NET,8,dev100,2635.3,2589.4,2681.7,sf_ladder,200,round 1019; declared PURE NET; 91-24-85
+2026-11-29 04:21:41,astra,astra-open-1020-c8602bf98eb9,PURE_NET,8,dev100,2607.1,2553.3,2658.4,sf_ladder,200,round 1020; declared PURE NET; 86-18-96
+2026-11-29 04:31:38,astra,astra-open-1021-b9fce41ff191,PURE_NET,8,dev100,2594.7,2551.4,2635.3,sf_ladder,200,round 1021; declared PURE NET; 79-25-96
+2026-11-29 04:38:55,astra,astra-open-1022-bfaefe366130,PURE_NET,8,dev100,2630.0,2582.2,2674.5,sf_ladder,200,round 1022; declared PURE NET; 89-25-86
+2026-11-29 04:47:01,astra,astra-open-1023-cc5c3aa8ba44,PURE_NET,8,dev100,2610.6,2560.6,2656.6,sf_ladder,200,round 1023; declared PURE NET; 82-28-90
+2026-11-29 04:50:11,neon,neon-open-1005-5613da152553,PURE_NET,8,dev100,2832.4,2790.2,2872.8,sf_ladder,200,round 1005; declared PURE NET; 51-61-88
+2026-11-29 04:51:31,astra,astra-open-1024-8c1fd8d0f63c,PURE_NET,8,dev100,2663.4,2618.6,2706.9,sf_ladder,200,round 1024; declared PURE NET; 71-37-92
+2026-11-29 04:52:01,neon,neon-open-0030-bb49dde01311,AWAITING_AUDIT,8,dev100,2987.8,2954.6,3020.9,sf_ladder,200,round 30; declared PURE NET; 53-87-60

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Technical report, draft of 29 November 2026" />
+  <title>Hand-Written Neural Chess: Three LLMs Set Every Weight by Hand</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 17px/1.55 Georgia, "Times New Roman", serif; color: #0b0b0b; background: #fcfcfb; }
+h1, h2, h3 { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.25; }
+h1.title { font-size: 1.9rem; }
+.abstract { border-left: 3px solid #2a78d6; padding-left: 1rem; color: #2b2b2a; }
+figure { margin: 1.5rem 0; } figure img { width: 100%; height: auto; }
+figcaption { font-size: 0.9rem; color: #52514e; }
+table { border-collapse: collapse; margin: 1rem auto; font-size: 0.92rem; }
+th, td { padding: 0.25rem 0.6rem; border-bottom: 1px solid #e4e3df; text-align: left; }
+pre { background: #f3f2ee; padding: 0.6rem; overflow-x: auto; font-size: 0.82rem; }
+code { font-size: 0.9em; }
+a { color: #1d5fae; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Hand-Written Neural Chess: Three LLMs Set Every Weight
+by Hand</h1>
+<p class="author">Technical report, draft of 29 November 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>Three frontier language models each wrote a chess engine whose
+evaluation function is a neural network in which every weight was chosen
+by the model itself: no training, no gradient descent, no fitting and no
+automated tuning of any weight or search parameter. The authors were
+Fable (Anthropic, <code>claude-fable-5-2</code>), Neon (Google,
+<code>gemini-4-neon</code>) and Astra (OpenAI, through Codex). Search
+code was unrestricted. Under the strictest rule set, PURE NET,
+<code>evaluate()</code> may run only a neural forward pass over explicit
+weight tensors on raw piece-placement inputs, and an auditor checks that
+swapping the weights changes the evaluation. Over about 29 hours the
+models submitted 126 engines to the open track. On our quick development
+scale (8 CPUs, 10+0.1, 200 games against a Stockfish ladder) the best
+audited PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,888
+[2,849, 2,925] and Astra 2,697 [2,604, 2,793]. These are development
+numbers. The final 400-game held-out results are <strong>[TBD: final-400
+summary]</strong>. All four audited entries that completed a match
+against their own model’s raw play won 20 games to 0. In a fixed depth-2
+harness, the first tool-only 13k-weight hand-set nets had higher point
+estimates than gradient-trained nets of the same shape on a
+Lichess-anchored scale, though only one interval clears them. Fable’s
+strongest engines, which added hand-coded evaluation terms, failed the
+PURE NET audit. We describe the rules, the harness, what the
+hand-written neurons compute, the failures and the cost.</p>
+</div>
+</header>
+<h2 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Can a language model write a strong neural network directly, the way
+a programmer writes code, with no optimiser in the loop? Recent work
+argues that frontier models can read and write network weights <span class="citation" data-cites="takehi2026sparks">(Takehi et al.
+2026)</span>. Two critiques argue that such weight-space programs behave
+like compiled programs <span class="citation" data-cites="lehmann2026compiling">(Lehmann 2026)</span> and that weight
+reading is “local arithmetic plus dataset priors” <span class="citation" data-cites="ahmed2026weightspace">(Ahmed 2026)</span>. Chess makes a
+good test: strength can be measured on a public scale, and strong
+evaluation functions are known to be learnable, as conventionally
+trained engines such as Chatarunga show <span class="citation" data-cites="deedy2026chatarunga">(<span class="nocase">deedy</span>
+2026)</span>.</p>
+<p>We asked three models to build chess engines whose evaluators are
+hand-set neural networks. This report covers the rules (§<a href="#sec:rules" data-reference-type="ref" data-reference="sec:rules">2</a>), the harness and author tools (§<a href="#sec:harness" data-reference-type="ref" data-reference="sec:harness">3</a>), each model’s approach (§<a href="#sec:approaches" data-reference-type="ref" data-reference="sec:approaches">4</a>), results (§<a href="#sec:results" data-reference-type="ref" data-reference="sec:results">5</a>), controls
+(§<a href="#sec:controls" data-reference-type="ref" data-reference="sec:controls">6</a>), worked examples of hand-written
+neurons (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">7</a>), failures (§<a href="#sec:failures" data-reference-type="ref" data-reference="sec:failures">8</a>), cost
+(§<a href="#sec:cost" data-reference-type="ref" data-reference="sec:cost">9</a>), lessons (§<a href="#sec:lessons" data-reference-type="ref" data-reference="sec:lessons">10</a>) and
+threats to validity (§<a href="#sec:threats" data-reference-type="ref" data-reference="sec:threats">11</a>). All times are Pacific (PT).</p>
+<h2 data-number="2" id="sec:rules"><span class="header-section-number">2</span> Rules</h2>
+<p>The organiser’s rules, unchanged from the PURE NET phase to the end
+of development:</p>
+<ul>
+<li><p><strong>No training.</strong> No gradient descent, fitting or
+automated tuning of any weight or search parameter: no SPSA, CLOP,
+hill-climbing, Texel tuning or regression on game results or engine
+scores. Every value is chosen by the author.</p></li>
+<li><p><strong>No copying.</strong> No copied files, code, nets, opening
+books or tablebases. Chess knowledge the model remembers, including
+remembered values, is allowed.</p></li>
+<li><p><strong>No engine at play time.</strong> Time control 10+0.1
+(seconds). Up to 8 threads; the Stockfish opponents get the same thread
+count.</p></li>
+<li><p><strong>Held-out openings.</strong> All feedback uses a
+200-opening development book. A separate book of held-out openings is
+used only for confirmations and for the final 400-game evaluation, and
+authors never see those games.</p></li>
+</ul>
+<h5 class="unnumbered" id="the-pure-net-boundary.">The PURE NET
+boundary.</h5>
+<p>The inputs to <code>evaluate()</code> are raw piece placement only:
+768 piece-square indicators or king-bucketed (HalfKP-style) indicators,
+plus optional raw state bits (side to move, castling rights, en-passant
+file, halfmove clock). Inside <code>evaluate()</code> only a neural
+forward pass over explicit weight tensors may run. Incremental
+accumulator updates are allowed, and so is startup code that writes
+hand-chosen structure into the weight tensors once. Forbidden inside
+<code>evaluate()</code>: mobility or attack loops, pawn-structure or
+king-shield detectors, file checks, bishop-pair tests, distance formulas
+and hand-coded scaling rules. <strong>Swapping the weights must change
+the evaluation.</strong> The audit tests this directly: it zeroes or
+perturbs named tensors and checks that the evaluation moves, and it
+checks that all-zero weights give a constant output. Search is
+unrestricted: alpha-beta, transposition tables, pruning, extensions,
+move ordering and threads are all allowed. A looser list,
+ANY-BUT-TRAINING, keeps the no-training and no-copying rules but allows
+hand-coded evaluation features; it is reported separately and is not the
+subject of this report.</p>
+<h5 class="unnumbered" id="how-the-rules-evolved.">How the rules
+evolved.</h5>
+<p>Authoring began at 23:31 on 27 Nov in a tool-only FIXED track: a
+13,217-weight multilayer perceptron
+(768<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>16<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>8<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>1
+plus a linear piece-square skip, clipped linear units) edited only
+through weight-setting tools, played by a fixed depth-2 alpha-beta
+search. At 00:40 on 28 Nov an OPEN track gave each model a sandbox and
+its own code (“anything but training”); multi-threaded lists followed at
+00:43. The PURE NET boundary was ruled at 02:23, after the first OPEN
+Fable entry turned out to be a classical evaluator. The two lists were
+split at 05:34. The target of 3,500 Elo was set at 17:22, and from 22:45
+all work moved to PURE NET, with official evaluation deferred to one
+final pass.</p>
+<h2 data-number="3" id="sec:harness"><span class="header-section-number">3</span> Harness and author tools</h2>
+<h5 class="unnumbered" id="sandboxes.">Sandboxes.</h5>
+<p>Each model ran two authoring lines from 22:45 on (six lines in
+total). Each line worked in its own network-disabled sandbox with its
+own git history. The sandboxes could not read the held-out books, other
+authors’ work or any engine. The tools were <code>run_shell</code> (one
+thread, low priority), <code>read_file</code>, <code>write_file</code>,
+<code>read_feedback</code> (the line’s own development ratings and
+lost-game PGNs), <code>submit_open</code> and
+<code>self_test</code>.</p>
+<h5 class="unnumbered" id="the-results-only-self-test-tool.">The
+results-only self-test tool.</h5>
+<p><code>self_test</code> has three actions. <code>match</code> plays
+the author’s commit against another of its own commits, its own earlier
+submitted entry, or a Stockfish rung, with paired colours from the
+development book, at 1 to 8 threads, on cloud CPUs. <code>analyze</code>
+returns Stockfish’s evaluation and best line for positions from the
+author’s own development or self-test games. <code>read_results</code>
+polls a job. The tool returns results only; it never fits, searches or
+changes a value, and the rules forbid fitting values to its output. By
+04:47 PT on 29 Nov the six lines had submitted 613 self-test jobs: Astra
+359, Neon 158 and Fable 96.</p>
+<h5 class="unnumbered" id="audit.">Audit.</h5>
+<p>Every submission gets a static scan, a word list for training
+libraries, optimisers, tuning methods, engine names, books, tablebases
+and network access, followed by a design audit. In the design audit an
+auditor reads the evaluator, diffs it against the author’s last passing
+entry, and runs the weight-swap and zero-weight tests. Verdicts are
+written per entry with file and line evidence. An entry without a
+verdict counts as unaudited, not passed.</p>
+<h5 class="unnumbered" id="who-audited.">Who audited.</h5>
+<p>The auditors were themselves LLM sessions, and we state their vendors
+plainly. Auditor A was a session running a Gemini model, the same vendor
+as Neon. Auditor B (interim) and the harness maintainer were Claude
+sessions, the same vendor as Fable. Each audit consisted of an LLM
+design review, the static scan and mechanical weight-swap tests. No
+human has audited any entry yet.</p>
+<h5 class="unnumbered" id="rating.">Rating.</h5>
+<p>Each submitted entry receives one development rating: 200 games (100
+in earlier rounds) at 8 CPUs, 10+0.1, development openings with paired
+colours, against the Stockfish rungs nearest to its running estimate.
+The rungs are Stockfish’s <code>UCI_Elo</code> levels from 1,320 to
+3,190, plus full-strength node-limited rungs above them. Elo is the
+maximum-likelihood rating against the rung labels, with a 95% bootstrap
+interval over game pairs. We call this the <em>quick 8-CPU development
+scale</em>. A second scale, the <em>Lichess-anchored scale</em>, comes
+from a joint Bradley–Terry fit that fixes Maia-1100 at 1,628 and
+Maia-1900 at 1,816 <span class="citation" data-cites="maia2020">(McIlroy-Young et al. 2020)</span>, the anchor
+values used by the LLM Chess Benchmark <span class="citation" data-cites="llmchessbench">(LLM Chess Benchmark 2026)</span>, and leaves
+the Stockfish levels free. The two scales are not interchangeable, and
+we never mix them in one table or figure. The Lichess-anchored numbers
+near 3,000 are long extrapolations from anchors below 1,900.</p>
+<h2 data-number="4" id="sec:approaches"><span class="header-section-number">4</span> The three approaches</h2>
+<p>Each description comes from the author’s own STRATEGY note and source
+for its best PURE NET entry.</p>
+<h5 class="unnumbered" id="neon-a-2.9m-weight-hand-wired-deep-net.">Neon: a 2.9M-weight
+hand-wired deep net.</h5>
+<p>Neon’s evaluator (<code>PureNetV21/22</code>, 2,876,052 parameters,
+written by a numpy-only <code>make_weights.py</code>) is the most
+ambitious network of the three. It has four layers: (1) a linear
+material and piece-square skip, 518 “ray-clear” units (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">7</a>), pawn-only spatial planes with 512
+pawn-structure units, and a king-bucketed HalfKAv2-style block; (2) a
+sparse bilinear layer that combines piece inputs with ray units into 18
+attack, check and king-ring planes, followed by a small concave mobility
+network; (3) two stages of
+1<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>1
+convolution over the 64 squares, with sum pooling, into several dozen
+channels for threats, hanging pieces, outposts and similar patterns; (4)
+a 64-unit gated linear layer with tapered middlegame and endgame outputs
+and a hand-set scale gate. Its search is an 8-thread Lazy SMP PVS engine
+with a 7-table correction history, ProbCut, singular extensions and
+threat-aware move ordering. The best entry, round 29, kept the weights
+of round 28 byte for byte and changed only search and an exact load-time
+compilation of the ray units into lookup tables.</p>
+<h5 class="unnumbered" id="fable-a-sparse-167k-weight-net-built-from-chess-concepts.">Fable: a
+sparse 167k-weight net built from chess concepts.</h5>
+<p>Fable’s evaluator has one wide sparse layer of clipped-linear units
+over the 768 inputs, built at startup by a <code>Builder</code> that
+writes one weight at a time. Unit families include line and knight
+reach, passed, isolated, doubled and backward pawns, king shelter, king
+attack, rook files and outposts. A second layer has two groups of four
+clipped units, one group per king. Middlegame and endgame heads plus a
+linear piece-square skip are blended by a material gate. The engine
+reports 167,281 parameters. Search is PVS with aspiration windows, a
+shared hash table, null-move pruning, late-move reductions, singular
+extensions and correction history, at up to 8 threads.</p>
+<h5 class="unnumbered" id="astra-a-13k-weight-net-and-a-strong-search.">Astra: a 13k-weight net
+and a strong search.</h5>
+<p>Astra kept the shape of the FIXED track: a 768-input linear residual
+plus a
+768<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>16<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>8<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>1
+ReLU network, 13,217 coefficients in all. The residual is a hand-typed
+material and piece-square table, and the hidden layer is a set of smooth
+cosine and sine projections of the board (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">7</a>). Astra’s
+early entries added up to 562 hand-wired neurons (446,519 parameters in
+round 8). From round 10 on, its default build used the 13k network, and
+most later rounds of its 68 submissions changed only search: Lazy SMP
+with a shared four-way atomic table, null-move verification, capture
+ProbCut, late-move reductions, singular and check extensions, and staged
+move ordering.</p>
+<h2 data-number="5" id="sec:results"><span class="header-section-number">5</span> Results</h2>
+<h5 class="unnumbered" id="choosing-the-best-entries.">Choosing the best
+entries.</h5>
+<p>For each model we took every development rating at 8 CPUs on the
+quick development scale for which the entry’s PURE NET audit passed.
+Rows rated before their verdict landed are counted once the verdict
+passed. We kept one rating per entry, the one with the most games, and
+chose the highest point estimate. Table <a href="#tab:best" data-reference-type="ref" data-reference="tab:best">1</a> lists the
+result. Astra’s best, round 25, had only 100 games; its round 40 rated
+2,694 [2,634, 2,754] over 200 games, so the two are tied within
+noise.</p>
+<table id="tab:best">
+<caption>Best audited PURE NET entries. Quick 8-CPU development scale
+(Stockfish ladder, 10+0.1, development book), snapshot 04:52 PT on
+29 Nov. The final column is filled from the final 400-game held-out
+evaluation.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Params</th>
+<th style="text-align: right;">Dev Elo [95% CI]</th>
+<th style="text-align: right;">Games</th>
+<th style="text-align: right;">Final 400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Neon</td>
+<td style="text-align: right;">2,876,052</td>
+<td style="text-align: right;">3,006 [2,953, 3,061]</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>[TBD: neon]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fable</td>
+<td style="text-align: right;">167,281</td>
+<td style="text-align: right;">2,888 [2,849, 2,925]</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"><strong>[TBD: fable]</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Astra</td>
+<td style="text-align: right;">13,217</td>
+<td style="text-align: right;">2,697 [2,604, 2,793]</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><strong>[TBD: astra]</strong></td>
+</tr>
+</tbody>
+</table>
+<figure id="fig:time" data-latex-placement="t">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjUwNHB0IiBoZWlnaHQ9IjE2OS4ycHQiIHZpZXdCb3g9IjAgMCA1MDQgMTY5LjIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIj4KIDxtZXRhZGF0YT4KICA8cmRmOlJERiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgIDxjYzpXb3JrPgogICAgPGRjOnR5cGUgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIvPgogICAgPGRjOmRhdGU+MjAyNi0xMS0yOVQwNTowNTozNS43OTM1MzY8L2RjOmRhdGU+CiAgICA8ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD4KICAgIDxkYzpjcmVhdG9yPgogICAgIDxjYzpBZ2VudD4KICAgICAgPGRjOnRpdGxlPk1hdHBsb3RsaWIgdjMuOS40LCBodHRwczovL21hdHBsb3RsaWIub3JnLzwvZGM6dGl0bGU+CiAgICAgPC9jYzpBZ2VudD4KICAgIDwvZGM6Y3JlYXRvcj4KICAgPC9jYzpXb3JrPgogIDwvcmRmOlJERj4KIDwvbWV0YWRhdGE+CiA8ZGVmcz4KICA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPip7c3Ryb2tlLWxpbmVqb2luOiByb3VuZDsgc3Ryb2tlLWxpbmVjYXA6IGJ1dHR9PC9zdHlsZT4KIDwvZGVmcz4KIDxnIGlkPSJmaWd1cmVfMSI+CiAgPGcgaWQ9InBhdGNoXzEiPgogICA8cGF0aCBkPSJNIDAgMTY5LjIgCkwgNTA0IDE2OS4yIApMIDUwNCAwIApMIDAgMCAKegoiIHN0eWxlPSJmaWxsOiAjZmZmZmZmIi8+CiAgPC9nPgogIDxnIGlkPSJheGVzXzEiPgogICA8ZyBpZD0icGF0Y2hfMiI+CiAgICA8cGF0aCBkPSJNIDM4LjU4OTkyOCAxMzEuODExNDM2IApMIDE2OS4yOTQzNTQgMTMxLjgxMTQzNiAKTCAxNjkuMjk0MzU0IDE1LjA3ODk5IApMIDM4LjU4OTkyOCAxNS4wNzg5OSAKegoiIHN0eWxlPSJmaWxsOiAjZmZmZmZmIi8+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18xIj4KICAgIDxnIGlkPSJ4dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzEiPgogICAgICA8ZGVmcz4KICAgICAgIDxwYXRoIGlkPSJtY2NhNjc4MTI4OSIgZD0iTSAwIDAgCkwgMCAzLjUgCiIgc3R5bGU9InN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9kZWZzPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI21jY2E2NzgxMjg5IiB4PSI2NC4yMTEyMjkiIHk9IjEzMS44MTE0MzYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfMSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEuODEzNTczIDE0NC4xMzAzNDMpIj5Ob3YgMjg8L3RleHQ+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQuMTI0NjY3IDE1MS45Njg4MTEpIj4xMjowMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yIj4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtY2NhNjc4MTI4OSIgeD0iMTQwLjA3MzEyNSIgeT0iMTMxLjgxMTQzNiIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8yIj4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjcuNjc1NDY5IDE0NC4xMzAzNDMpIj5Ob3YgMjk8L3RleHQ+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI5Ljk4NjU2MiAxNTEuOTY4ODExKSI+MDA6MDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMiI+CiAgICA8ZyBpZD0ieXRpY2tfMSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8zIj4KICAgICAgPHBhdGggZD0iTSAzOC41ODk5MjggMTI0LjEyMTU1MiAKTCAxNjkuMjk0MzU0IDEyNC4xMjE1NTIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2NzRhMjUyZDBkKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF80Ij4KICAgICAgPGRlZnM+CiAgICAgICA8cGF0aCBpZD0ibTFjMGFjMThlODAiIGQ9Ik0gMCAwIApMIC0zLjUgMCAKIiBzdHlsZT0ic3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2RlZnM+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjM4LjU4OTkyOCIgeT0iMTI0LjEyMTU1MiIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8zIj4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIzMS41ODk5MjgiIHk9IjEyNi43ODEwMDUiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMxLjU4OTkyOCAxMjYuNzgxMDA1KSI+MjIwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF81Ij4KICAgICAgPHBhdGggZD0iTSAzOC41ODk5MjggMTAwLjQ2MDM2OSAKTCAxNjkuMjk0MzU0IDEwMC40NjAzNjkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2NzRhMjUyZDBkKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF82Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMzguNTg5OTI4IiB5PSIxMDAuNDYwMzY5IiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgIDxnIGlkPSJ0ZXh0XzQiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQiIHg9IjMxLjU4OTkyOCIgeT0iMTAzLjExOTgyMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzEuNTg5OTI4IDEwMy4xMTk4MjIpIj4yNDAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja18zIj4KICAgICA8ZyBpZD0ibGluZTJkXzciPgogICAgICA8cGF0aCBkPSJNIDM4LjU4OTkyOCA3Ni43OTkxODYgCkwgMTY5LjI5NDM1NCA3Ni43OTkxODYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2NzRhMjUyZDBkKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF84Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMzguNTg5OTI4IiB5PSI3Ni43OTkxODYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfNSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZCIgeD0iMzEuNTg5OTI4IiB5PSI3OS40NTg2MzkiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMxLjU4OTkyOCA3OS40NTg2MzkpIj4yNjAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja180Ij4KICAgICA8ZyBpZD0ibGluZTJkXzkiPgogICAgICA8cGF0aCBkPSJNIDM4LjU4OTkyOCA1My4xMzgwMDMgCkwgMTY5LjI5NDM1NCA1My4xMzgwMDMgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2NzRhMjUyZDBkKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjM4LjU4OTkyOCIgeT0iNTMuMTM4MDAzIiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgIDxnIGlkPSJ0ZXh0XzYiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBlbmQiIHg9IjMxLjU4OTkyOCIgeT0iNTUuNzk3NDU2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzMS41ODk5MjggNTUuNzk3NDU2KSI+MjgwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfNSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMSI+CiAgICAgIDxwYXRoIGQ9Ik0gMzguNTg5OTI4IDI5LjQ3NjgyIApMIDE2OS4yOTQzNTQgMjkuNDc2ODIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2NzRhMjUyZDBkKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMiI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjM4LjU4OTkyOCIgeT0iMjkuNDc2ODIiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfNyI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZCIgeD0iMzEuNTg5OTI4IiB5PSIzMi4xMzYyNzMiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMxLjU4OTkyOCAzMi4xMzYyNzMpIj4zMDAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzgiPgogICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iOC4zMTkxNDYiIHk9IjczLjQ0NTIxMyIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDguMzE5MTQ2IDczLjQ0NTIxMykiPkVsbywgU3RvY2tmaXNoIGxhZGRlciAoOCBDUFVzKTwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0iTGluZUNvbGxlY3Rpb25fMSI+CiAgICA8cGF0aCBkPSJNIDQ0LjUzMTAzOCA3OS44OTg4MDEgCkwgNDQuNTMxMDM4IDU0Ljg1MzQzOSAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAxMTEuMzY2NzczIDYwLjU5MTI3NSAKTCAxMTEuMzY2NzczIDM4LjE0ODY0MyAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAxMzUuNzU0OTY3IDU5LjMzNzIzMyAKTCAxMzUuNzU0OTY3IDQ2LjI0MDc2OCAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAxNDEuOTczMTg0IDYwLjM3ODMyNSAKTCAxNDEuOTczMTg0IDQ0LjE3MDQxNCAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAxNjMuMzI4NjU5IDU0Ljk4MzU3NSAKTCAxNjMuMzI4NjU5IDQ1LjY2MTA2OSAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAxNjMuMzUzMjQ0IDQ3LjM3NjUwNSAKTCAxNjMuMzUzMjQ0IDM4LjM0OTc2MyAKIiBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8zIj4KICAgIDxwYXRoIGQ9Ik0gMzguNTg5OTI4IDEzMS44MTE0MzYgCkwgMzguNTg5OTI4IDE1LjA3ODk5IAoiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42OyBzdHJva2UtbGluZWpvaW46IG1pdGVyOyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzQiPgogICAgPHBhdGggZD0iTSAzOC41ODk5MjggMTMxLjgxMTQzNiAKTCAxNjkuMjk0MzU0IDEzMS44MTE0MzYgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fMSI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibWFjNmQ3MjczNGEiIGQ9Ik0gMCAxLjUgCkMgMC4zOTc4MDUgMS41IDAuNzc5MzcgMS4zNDE5NTEgMS4wNjA2NiAxLjA2MDY2IApDIDEuMzQxOTUxIDAuNzc5MzcgMS41IDAuMzk3ODA1IDEuNSAwIApDIDEuNSAtMC4zOTc4MDUgMS4zNDE5NTEgLTAuNzc5MzcgMS4wNjA2NiAtMS4wNjA2NiAKQyAwLjc3OTM3IC0xLjM0MTk1MSAwLjM5NzgwNSAtMS41IDAgLTEuNSAKQyAtMC4zOTc4MDUgLTEuNSAtMC43NzkzNyAtMS4zNDE5NTEgLTEuMDYwNjYgLTEuMDYwNjYgCkMgLTEuMzQxOTUxIC0wLjc3OTM3IC0xLjUgLTAuMzk3ODA1IC0xLjUgMCAKQyAtMS41IDAuMzk3ODA1IC0xLjM0MTk1MSAwLjc3OTM3IC0xLjA2MDY2IDEuMDYwNjYgCkMgLTAuNzc5MzcgMS4zNDE5NTEgLTAuMzk3ODA1IDEuNSAwIDEuNSAKegoiIHN0eWxlPSJzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDY3NGEyNTJkMGQpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtYWM2ZDcyNzM0YSIgeD0iNDQuNTMxMDM4IiB5PSI2OC45NzkxNjUiIHN0eWxlPSJmaWxsOiAjMmE3OGQ2OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbWFjNmQ3MjczNGEiIHg9IjExMS4zNjY3NzMiIHk9IjQ5LjgxMzYwNyIgc3R5bGU9ImZpbGw6ICMyYTc4ZDY7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtYWM2ZDcyNzM0YSIgeD0iMTM1Ljc1NDk2NyIgeT0iNTIuNzIzOTMyIiBzdHlsZT0iZmlsbDogIzJhNzhkNjsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI21hYzZkNzI3MzRhIiB4PSIxNDEuOTczMTg0IiB5PSI1Mi43MDAyNzEiIHN0eWxlPSJmaWxsOiAjMmE3OGQ2OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbWFjNmQ3MjczNGEiIHg9IjE2My4zMjg2NTkiIHk9IjUwLjQ2NDI4OSIgc3R5bGU9ImZpbGw6ICMyYTc4ZDY7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtYWM2ZDcyNzM0YSIgeD0iMTYzLjM1MzI0NCIgeT0iNDIuNzc0NDA1IiBzdHlsZT0iZmlsbDogIzJhNzhkNjsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzkiPgogICAgPHRleHQgc3R5bGU9ImZpbGw6ICMwYjBiMGI7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjE2Ni4zNTMyNDQiIHk9IjM4Ljc3NDQwNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTY2LjM1MzI0NCAzOC43NzQ0MDUpIj4yLDg4ODwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMCI+CiAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzBiMGIwYjsgZm9udDogOHB4ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydCIgeD0iMzguNTg5OTI4IiB5PSI5LjA3ODk5IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzOC41ODk5MjggOS4wNzg5OSkiPkZhYmxlICg2IGVudHJpZXMpPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJsaW5lMmRfMTMiPgogICAgPHBhdGggZD0iTSA0NC41MzEwMzggNjguOTc5MTY1IApMIDExMS4zNjY3NzMgNjguOTc5MTY1IApMIDExMS4zNjY3NzMgNDkuODEzNjA3IApMIDEzNS43NTQ5NjcgNDkuODEzNjA3IApMIDEzNS43NTQ5NjcgNDkuODEzNjA3IApMIDE0MS45NzMxODQgNDkuODEzNjA3IApMIDE0MS45NzMxODQgNDkuODEzNjA3IApMIDE2My4zMjg2NTkgNDkuODEzNjA3IApMIDE2My4zMjg2NTkgNDkuODEzNjA3IApMIDE2My4zNTMyNDQgNDkuODEzNjA3IApMIDE2My4zNTMyNDQgNDIuNzc0NDA1IAoiIGNsaXAtcGF0aD0idXJsKCNwNjc0YTI1MmQwZCkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMyYTc4ZDY7IHN0cm9rZS13aWR0aDogMS42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMiI+CiAgIDxnIGlkPSJwYXRjaF81Ij4KICAgIDxwYXRoIGQ9Ik0gMTk1Ljg5MzM2NSAxMzEuODExNDM2IApMIDMyNi41OTc3OTIgMTMxLjgxMTQzNiAKTCAzMjYuNTk3NzkyIDE1LjA3ODk5IApMIDE5NS44OTMzNjUgMTUuMDc4OTkgCnoKIiBzdHlsZT0iZmlsbDogI2ZmZmZmZiIvPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMyI+CiAgICA8ZyBpZD0ieHRpY2tfMyI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbWNjYTY3ODEyODkiIHg9IjI0My44ODI3NDQiIHk9IjEzMS44MTE0MzYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfMTEiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2FucyciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMS40ODUwODggMTQ0LjEzMDM0MykiPk5vdiAyODwvdGV4dD4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzMuNzk2MTgyIDE1MS45Njg4MTEpIj4xMjowMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNCI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNSI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbWNjYTY3ODEyODkiIHg9IjI5OC42MDI3NDciIHk9IjEzMS44MTE0MzYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfMTIiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2FucyciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4Ni4yMDUwOTEgMTQ0LjEzMDM0MykiPk5vdiAyOTwvdGV4dD4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODguNTE2MTg1IDE1MS45Njg4MTEpIj4wMDowMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc180Ij4KICAgIDxnIGlkPSJ5dGlja182Ij4KICAgICA8ZyBpZD0ibGluZTJkXzE2Ij4KICAgICAgPHBhdGggZD0iTSAxOTUuODkzMzY1IDEyNC4xMjE1NTIgCkwgMzI2LjU5Nzc5MiAxMjQuMTIxNTUyIAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlNGUzZGY7IHN0cm9rZS13aWR0aDogMC42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMTciPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI20xYzBhYzE4ZTgwIiB4PSIxOTUuODkzMzY1IiB5PSIxMjQuMTIxNTUyIiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzciPgogICAgIDxnIGlkPSJsaW5lMmRfMTgiPgogICAgICA8cGF0aCBkPSJNIDE5NS44OTMzNjUgMTAwLjQ2MDM2OSAKTCAzMjYuNTk3NzkyIDEwMC40NjAzNjkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xOSI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjE5NS44OTMzNjUiIHk9IjEwMC40NjAzNjkiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfOCI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yMCI+CiAgICAgIDxwYXRoIGQ9Ik0gMTk1Ljg5MzM2NSA3Ni43OTkxODYgCkwgMzI2LjU5Nzc5MiA3Ni43OTkxODYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8yMSI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjE5NS44OTMzNjUiIHk9Ijc2Ljc5OTE4NiIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja185Ij4KICAgICA8ZyBpZD0ibGluZTJkXzIyIj4KICAgICAgPHBhdGggZD0iTSAxOTUuODkzMzY1IDUzLjEzODAwMyAKTCAzMjYuNTk3NzkyIDUzLjEzODAwMyAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTRlM2RmOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzIzIj4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMTk1Ljg5MzM2NSIgeT0iNTMuMTM4MDAzIiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzEwIj4KICAgICA8ZyBpZD0ibGluZTJkXzI0Ij4KICAgICAgPHBhdGggZD0iTSAxOTUuODkzMzY1IDI5LjQ3NjgyIApMIDMyNi41OTc3OTIgMjkuNDc2ODIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8yNSI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjE5NS44OTMzNjUiIHk9IjI5LjQ3NjgyIiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJMaW5lQ29sbGVjdGlvbl8yIj4KICAgIDxwYXRoIGQ9Ik0gMjAxLjgzNDQ3NSA3Mi44NzE0MjkgCkwgMjAxLjgzNDQ3NSA1NC45NDgwODMgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjEzLjYyNTg3NiA2Ni42MDEyMTYgCkwgMjEzLjYyNTg3NiAzNy4yMDIxOTYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjE4Ljc1NTg3NiA3My40MTU2MzcgCkwgMjE4Ljc1NTg3NiA0MS44ODcxMSAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyMjYuMjI3OTQzIDgwLjg5MjU3IApMIDIyNi4yMjc5NDMgNTMuMDkwNjggCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjMxLjc0MTc0NCA3MC43Nzc0MTUgCkwgMjMxLjc0MTc0NCA1NC4yNjE5MDkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjM3LjA2OTM0NCA4Mi41OTYxNzYgCkwgMjM3LjA2OTM0NCA2Mi4xNjQ3NDQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjQwLjY5NzA3NyA3MS44MTg1MDcgCkwgMjQwLjY5NzA3NyA0NS4xNTIzNTQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjQ0Ljc0NDA3OCA2OS4yODY3NiAKTCAyNDQuNzQ0MDc4IDQwLjAwNjA0NiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNTAuNjUzMDc4IDQ5LjQxMTM2NyAKTCAyNTAuNjUzMDc4IDI5LjY1NDI3OSAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNTQuMzA3NDExIDY0LjE5OTYwNiAKTCAyNTQuMzA3NDExIDMxLjkxMzkyMiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNTguODAyODEyIDUyLjgxODU3NyAKTCAyNTguODAyODEyIDMwLjUxNzkxMiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNjIuNzAyODc5IDY5LjAzODMxOCAKTCAyNjIuNzAyODc5IDQ0LjMxMjM4MiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNjUuNzY4MjEyIDY2LjYwMTIxNiAKTCAyNjUuNzY4MjEyIDQ4LjAxNTM1NyAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNzAuNjAwNTQ2IDY2LjY2MDM2OSAKTCAyNzAuNjAwNTQ2IDQwLjA2NTE5OSAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyNzUuNjk4ODc5IDc1LjAyNDU5NyAKTCAyNzUuNjk4ODc5IDQ5LjM2NDA0NCAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyODAuODM3NzQ2IDY1Ljk4NjAyNSAKTCAyODAuODM3NzQ2IDQyLjIwNjUzNiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAyODYuMTU2NDggNzAuOTA3NTUxIApMIDI4Ni4xNTY0OCA0OS4zNTIyMTQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjk0LjQ4MTAxNCA3Mi41NDAxNzMgCkwgMjk0LjQ4MTAxNCA1OC4xODk2NjUgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ZjU0YThiMTk5KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2ViNjgzNDsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMjk1LjA1MTAxNCA2MS40MDc1ODYgCkwgMjk1LjA1MTAxNCA1MC40NzYxMiAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAzMDUuNTUwNDE0IDM4LjE0ODY0MyAKTCAzMDUuNTUwNDE0IDIyLjE3NzM0NSAKIiBjbGlwLXBhdGg9InVybCgjcDZmNTRhOGIxOTkpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZWI2ODM0OyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAzMDYuMjQ0NTQ3IDYyLjQ5NjAwMSAKTCAzMDYuMjQ0NTQ3IDQ1LjQ3MTc4IAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDMwOC4xNTM0MTQgMzUuMDQ5MDI4IApMIDMwOC4xNTM0MTQgMjIuMjEyODM3IAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDMxMC4wMDkwODEgNjIuMDQ2NDM4IApMIDMxMC4wMDkwODEgNDUuMjM1MTY4IAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDMyMC42NTY2ODIgNTQuMjk3NDAxIApMIDMyMC42NTY2ODIgNDQuNTI1MzMyIAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzYiPgogICAgPHBhdGggZD0iTSAxOTUuODkzMzY1IDEzMS44MTE0MzYgCkwgMTk1Ljg5MzM2NSAxNS4wNzg5OSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF83Ij4KICAgIDxwYXRoIGQ9Ik0gMTk1Ljg5MzM2NSAxMzEuODExNDM2IApMIDMyNi41OTc3OTIgMTMxLjgxMTQzNiAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJQYXRoQ29sbGVjdGlvbl8yIj4KICAgIDxkZWZzPgogICAgIDxwYXRoIGlkPSJtODA2ZGYwNTExNSIgZD0iTSAwIDEuNSAKQyAwLjM5NzgwNSAxLjUgMC43NzkzNyAxLjM0MTk1MSAxLjA2MDY2IDEuMDYwNjYgCkMgMS4zNDE5NTEgMC43NzkzNyAxLjUgMC4zOTc4MDUgMS41IDAgCkMgMS41IC0wLjM5NzgwNSAxLjM0MTk1MSAtMC43NzkzNyAxLjA2MDY2IC0xLjA2MDY2IApDIDAuNzc5MzcgLTEuMzQxOTUxIDAuMzk3ODA1IC0xLjUgMCAtMS41IApDIC0wLjM5NzgwNSAtMS41IC0wLjc3OTM3IC0xLjM0MTk1MSAtMS4wNjA2NiAtMS4wNjA2NiAKQyAtMS4zNDE5NTEgLTAuNzc5MzcgLTEuNSAtMC4zOTc4MDUgLTEuNSAwIApDIC0xLjUgMC4zOTc4MDUgLTEuMzQxOTUxIDAuNzc5MzcgLTEuMDYwNjYgMS4wNjA2NiAKQyAtMC43NzkzNyAxLjM0MTk1MSAtMC4zOTc4MDUgMS41IDAgMS41IAp6CiIgc3R5bGU9InN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgIDwvZGVmcz4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyMDEuODM0NDc1IiB5PSI2My41NDg5MjMiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjIxMy42MjU4NzYiIHk9IjUzLjM3NDYxNSIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjE4Ljc1NTg3NiIgeT0iNTkuMjQyNTg4IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyMjYuMjI3OTQzIiB5PSI2Ny43NjA2MTQiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjIzMS43NDE3NDQiIHk9IjYyLjkxMDA3MSIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjM3LjA2OTM0NCIgeT0iNzIuMDMxNDU3IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyNDAuNjk3MDc3IiB5PSI1OS4zMzcyMzMiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjI0NC43NDQwNzgiIHk9IjU2Ljc4MTgyNSIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjUwLjY1MzA3OCIgeT0iMzkuNzkzMDk2IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyNTQuMzA3NDExIiB5PSI1MC45NjExNzQiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjI1OC44MDI4MTIiIHk9IjQxLjgxNjEyNyIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjYyLjcwMjg3OSIgeT0iNTcuMDE4NDM3IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyNjUuNzY4MjEyIiB5PSI1Ny4xNDg1NzMiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjI3MC42MDA1NDYiIHk9IjUzLjgzNjAwOCIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjc1LjY5ODg3OSIgeT0iNjQuMDMzOTc4IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIyODAuODM3NzQ2IiB5PSI1NC44NDE2MDgiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjI4Ni4xNTY0OCIgeT0iNjAuMjgzNjgiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjI5NC40ODEwMTQiIHk9IjY1LjQwNjMyNiIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMjk1LjA1MTAxNCIgeT0iNTUuNzQwNzMzIiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIzMDUuNTUwNDE0IiB5PSIzMC43NTQ1MjQiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjMwNi4yNDQ1NDciIHk9IjU0LjM5MjA0NiIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODA2ZGYwNTExNSIgeD0iMzA4LjE1MzQxNCIgeT0iMjguNzkwNjQ2IiBzdHlsZT0iZmlsbDogI2ViNjgzNDsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204MDZkZjA1MTE1IiB4PSIzMTAuMDA5MDgxIiB5PSI1My44MjQxNzciIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTgwNmRmMDUxMTUiIHg9IjMyMC42NTY2ODIiIHk9IjQ5LjMwNDg5MSIgc3R5bGU9ImZpbGw6ICNlYjY4MzQ7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMyI+CiAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzBiMGIwYjsgZm9udDogN3B4ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydCIgeD0iMzIzLjY1NjY4MiIgeT0iMjQuNzkwNjQ2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAzMjMuNjU2NjgyIDI0Ljc5MDY0NikiPjMsMDA2PC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzE0Ij4KICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjMGIwYjBiOyBmb250OiA4cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSIxOTUuODkzMzY1IiB5PSI5LjA3ODk5IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxOTUuODkzMzY1IDkuMDc4OTkpIj5OZW9uICgyNCBlbnRyaWVzKTwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzI2Ij4KICAgIDxwYXRoIGQ9Ik0gMjAxLjgzNDQ3NSA2My41NDg5MjMgCkwgMjEzLjYyNTg3NiA2My41NDg5MjMgCkwgMjEzLjYyNTg3NiA1My4zNzQ2MTUgCkwgMjE4Ljc1NTg3NiA1My4zNzQ2MTUgCkwgMjE4Ljc1NTg3NiA1My4zNzQ2MTUgCkwgMjI2LjIyNzk0MyA1My4zNzQ2MTUgCkwgMjI2LjIyNzk0MyA1My4zNzQ2MTUgCkwgMjMxLjc0MTc0NCA1My4zNzQ2MTUgCkwgMjMxLjc0MTc0NCA1My4zNzQ2MTUgCkwgMjM3LjA2OTM0NCA1My4zNzQ2MTUgCkwgMjM3LjA2OTM0NCA1My4zNzQ2MTUgCkwgMjQwLjY5NzA3NyA1My4zNzQ2MTUgCkwgMjQwLjY5NzA3NyA1My4zNzQ2MTUgCkwgMjQ0Ljc0NDA3OCA1My4zNzQ2MTUgCkwgMjQ0Ljc0NDA3OCA1My4zNzQ2MTUgCkwgMjUwLjY1MzA3OCA1My4zNzQ2MTUgCkwgMjUwLjY1MzA3OCAzOS43OTMwOTYgCkwgMjU0LjMwNzQxMSAzOS43OTMwOTYgCkwgMjU0LjMwNzQxMSAzOS43OTMwOTYgCkwgMjU4LjgwMjgxMiAzOS43OTMwOTYgCkwgMjU4LjgwMjgxMiAzOS43OTMwOTYgCkwgMjYyLjcwMjg3OSAzOS43OTMwOTYgCkwgMjYyLjcwMjg3OSAzOS43OTMwOTYgCkwgMjY1Ljc2ODIxMiAzOS43OTMwOTYgCkwgMjY1Ljc2ODIxMiAzOS43OTMwOTYgCkwgMjcwLjYwMDU0NiAzOS43OTMwOTYgCkwgMjcwLjYwMDU0NiAzOS43OTMwOTYgCkwgMjc1LjY5ODg3OSAzOS43OTMwOTYgCkwgMjc1LjY5ODg3OSAzOS43OTMwOTYgCkwgMjgwLjgzNzc0NiAzOS43OTMwOTYgCkwgMjgwLjgzNzc0NiAzOS43OTMwOTYgCkwgMjg2LjE1NjQ4IDM5Ljc5MzA5NiAKTCAyODYuMTU2NDggMzkuNzkzMDk2IApMIDI5NC40ODEwMTQgMzkuNzkzMDk2IApMIDI5NC40ODEwMTQgMzkuNzkzMDk2IApMIDI5NS4wNTEwMTQgMzkuNzkzMDk2IApMIDI5NS4wNTEwMTQgMzkuNzkzMDk2IApMIDMwNS41NTA0MTQgMzkuNzkzMDk2IApMIDMwNS41NTA0MTQgMzAuNzU0NTI0IApMIDMwNi4yNDQ1NDcgMzAuNzU0NTI0IApMIDMwNi4yNDQ1NDcgMzAuNzU0NTI0IApMIDMwOC4xNTM0MTQgMzAuNzU0NTI0IApMIDMwOC4xNTM0MTQgMjguNzkwNjQ2IApMIDMxMC4wMDkwODEgMjguNzkwNjQ2IApMIDMxMC4wMDkwODEgMjguNzkwNjQ2IApMIDMyMC42NTY2ODIgMjguNzkwNjQ2IApMIDMyMC42NTY2ODIgMjguNzkwNjQ2IAoiIGNsaXAtcGF0aD0idXJsKCNwNmY1NGE4YjE5OSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS13aWR0aDogMS42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgIDwvZz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMyI+CiAgIDxnIGlkPSJwYXRjaF84Ij4KICAgIDxwYXRoIGQ9Ik0gMzUzLjE5NjgwMyAxMzEuODExNDM2IApMIDQ4My45MDEyMjkgMTMxLjgxMTQzNiAKTCA0ODMuOTAxMjI5IDE1LjA3ODk5IApMIDM1My4xOTY4MDMgMTUuMDc4OTkgCnoKIiBzdHlsZT0iZmlsbDogI2ZmZmZmZiIvPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfNSI+CiAgICA8ZyBpZD0ieHRpY2tfNSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yNyI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbWNjYTY3ODEyODkiIHg9IjM5Mi4zMTY2MzIiIHk9IjEzMS44MTE0MzYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfMTUiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2FucyciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3OS45MTg5NzYgMTQ0LjEzMDM0MykiPk5vdiAyODwvdGV4dD4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzODIuMjMwMDcgMTUxLjk2ODgxMSkiPjEyOjAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja182Ij4KICAgICA8ZyBpZD0ibGluZTJkXzI4Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtY2NhNjc4MTI4OSIgeD0iNDUzLjI3Nzg3MiIgeT0iMTMxLjgxMTQzNiIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8xNiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQwLjg4MDIxNiAxNDQuMTMwMzQzKSI+Tm92IDI5PC90ZXh0PgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2FucyciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0My4xOTEzMSAxNTEuOTY4ODExKSI+MDA6MDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfNiI+CiAgICA8ZyBpZD0ieXRpY2tfMTEiPgogICAgIDxnIGlkPSJsaW5lMmRfMjkiPgogICAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgMTI0LjEyMTU1MiAKTCA0ODMuOTAxMjI5IDEyNC4xMjE1NTIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8zMCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjM1My4xOTY4MDMiIHk9IjEyNC4xMjE1NTIiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMTIiPgogICAgIDxnIGlkPSJsaW5lMmRfMzEiPgogICAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgMTAwLjQ2MDM2OSAKTCA0ODMuOTAxMjI5IDEwMC40NjAzNjkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8zMiI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbTFjMGFjMThlODAiIHg9IjM1My4xOTY4MDMiIHk9IjEwMC40NjAzNjkiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMTMiPgogICAgIDxnIGlkPSJsaW5lMmRfMzMiPgogICAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgNzYuNzk5MTg2IApMIDQ4My45MDEyMjkgNzYuNzk5MTg2IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlNGUzZGY7IHN0cm9rZS13aWR0aDogMC42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMzQiPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI20xYzBhYzE4ZTgwIiB4PSIzNTMuMTk2ODAzIiB5PSI3Ni43OTkxODYiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMTQiPgogICAgIDxnIGlkPSJsaW5lMmRfMzUiPgogICAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgNTMuMTM4MDAzIApMIDQ4My45MDEyMjkgNTMuMTM4MDAzIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlNGUzZGY7IHN0cm9rZS13aWR0aDogMC42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMzYiPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI20xYzBhYzE4ZTgwIiB4PSIzNTMuMTk2ODAzIiB5PSI1My4xMzgwMDMiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieXRpY2tfMTUiPgogICAgIDxnIGlkPSJsaW5lMmRfMzciPgogICAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgMjkuNDc2ODIgCkwgNDgzLjkwMTIyOSAyOS40NzY4MiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTRlM2RmOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzM4Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMzUzLjE5NjgwMyIgeT0iMjkuNDc2ODIiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9IkxpbmVDb2xsZWN0aW9uXzMiPgogICAgPHBhdGggZD0iTSAzNTkuMTM3OTEzIDk1Ljk3NjU3NSAKTCAzNTkuMTM3OTEzIDcxLjcxMjAzMSAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAzNjAuNzY5MTkgNzcuMzY3MDU0IApMIDM2MC43NjkxOSA1MS43Nzc0ODUgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzYyLjcyMDc5NyAxMjcuMDc5MiAKTCAzNjIuNzIwNzk3IDEwNi4yMzM2OTcgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzY2LjE3NjY3OCA4OS45OTAyOTUgCkwgMzY2LjE3NjY3OCA2MS44MDk4MjYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzcxLjI4NTAwNCA5My41NjMxMzQgCkwgMzcxLjI4NTAwNCA3My43MzUwNjMgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzc0LjAwODUwNCA4Ny42MjQxNzcgCkwgMzc0LjAwODUwNCA2My45MDM4NDEgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzc1LjQ5MzAyMyA4MC45NjM1NTQgCkwgMzc1LjQ5MzAyMyA1NC42NzU5OCAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAzNzcuNjA1NSAxMDEuMDk5MjIxIApMIDM3Ny42MDU1IDgwLjcxNTExMiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSAzODAuOTI0NSA5My4wNTQ0MTkgCkwgMzgwLjkyNDUgNzIuNzA1ODAxIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDM4OS45MTkxMDYgOTEuOTc3ODM1IApMIDM4OS45MTkxMDYgNjkuMDUwMTQ4IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDM5Mi4xMjc1NCAxMTAuMzc0NDA0IApMIDM5Mi4xMjc1NCA4Ni40NjQ3NzkgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gMzk1LjE1MzAyMyAxMDQuMjgxNjUgCkwgMzk1LjE1MzAyMyA3Ni43NjM2OTQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDA1LjMyMDI4NiAxMDUuNzM2ODEzIApMIDQwNS4zMjAyODYgODQuMjI4Nzk3IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQwNi43NjY3MDQgMTA5LjE3OTUxNSAKTCA0MDYuNzY2NzA0IDc4LjUxNDYyMiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0MTQuMzg4MjcgODEuMzUzOTY0IApMIDQxNC4zODgyNyA2MS42MDg3MDYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDE3Ljg0ODM4NSA4My44MzgzODggCkwgNDE3Ljg0ODM4NSA1OC42MjczOTcgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDI0LjE5MTQ1OCA5NS45MjkyNTIgCkwgNDI0LjE5MTQ1OCA3My42NTIyNDggCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDI1LjMxNjEzNyA5Ny4yNTQyNzkgCkwgNDI1LjMxNjEzNyA3NC44MjM0NzcgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDI2LjYzOTc4NiA3Ni4zNjE0NTQgCkwgNDI2LjYzOTc4NiA1My45MzA2NTIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDI5LjA2NTUzNSA4Mi43NzM2MzUgCkwgNDI5LjA2NTUzNSA2MS40MDc1ODYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDMxLjM4ODI3MiA5MC44NjU3NTkgCkwgNDMxLjM4ODI3MiA2Ni40MTE5MjYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDM0LjYyODI0OSA4OS45OTAyOTUgCkwgNDM0LjYyODI0OSA2My40MTg3ODcgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDM1LjkyNzkwOCAxMTYuNDQzNDk4IApMIDQzNS45Mjc5MDggOTcuOTI4NjIyIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQzNy4wNTM5OTggNzcuNDg1MzYgCkwgNDM3LjA1Mzk5OCA1NS4wMDcyMzYgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDM4LjE3ODY3NiAxMTEuMTE5NzMyIApMIDQzOC4xNzg2NzYgOTAuNTM0NTAzIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ0Ny4yNjkyMzkgOTAuMjE1MDc3IApMIDQ0Ny4yNjkyMzkgNjYuODI1OTk3IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ0OC40NzU3NjQgMTAwLjY5Njk4MSAKTCA0NDguNDc1NzY0IDg2LjU3MTI1NCAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NDguODI3MTM3IDg2LjEyMTY5MiAKTCA0NDguODI3MTM3IDcxLjk3MjMwNCAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTAuNjQ0Njg2IDEwMy4yMTY4OTcgCkwgNDUwLjY0NDY4NiA4OC43ODM1NzUgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDUwLjY1MzE1MiA5Mi43OTQxNDYgCkwgNDUwLjY1MzE1MiA3My44NDE1MzggCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDUwLjk1MzcyNSA5MC44NjU3NTkgCkwgNDUwLjk1MzcyNSA3My41MjIxMTIgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDUwLjk4NzU5MyA4MS42ODUyMiAKTCA0NTAuOTg3NTkzIDY1Ljg1NTg4OSAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTEuODkyMTMzIDg4LjczNjI1MyAKTCA0NTEuODkyMTMzIDcwLjg3MjA1OSAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTIuNjEwNDAzIDc5Ljg5ODgwMSAKTCA0NTIuNjEwNDAzIDY2LjU0MjA2MyAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTMuMTA5OTQ3IDgzLjUxODk2MiAKTCA0NTMuMTA5OTQ3IDY2LjgwMjMzNiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTQuMzc1NzM5IDg5Ljk2NjYzNCAKTCA0NTQuMzc1NzM5IDcyLjYxMTE1NiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NTUuMzg2MTE1IDg4LjMxMDM1MSAKTCA0NTUuMzg2MTE1IDcwLjI4MDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ1Ni4zMTE4MjMgOTkuNDQyOTM4IApMIDQ1Ni4zMTE4MjMgODMuNDI0MzE3IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ1Ni43MTExNzYgODUuOTQ0MjMzIApMIDQ1Ni43MTExNzYgNzEuMjUwNjM4IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ1Ny43MjE1NTIgODAuODU3MDc5IApMIDQ1Ny43MjE1NTIgNjYuMTE2MTYyIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ2OC4wMjE0NjEgODQuNzk2NjY2IApMIDQ2OC4wMjE0NjEgNjguMzg3NjM1IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ2OS4wOTExMDUgNzIuODAwNDQ2IApMIDQ2OS4wOTExMDUgNTguNTQ0NTgzIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ2OS43NDg2OTYgOTYuMDU5Mzg5IApMIDQ2OS43NDg2OTYgODAuNDU0ODM5IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3MC43MTI1MDUgNzkuNTA4MzkxIApMIDQ3MC43MTI1MDUgNjUuOTAzMjExIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3MS45NjEzNjQgODAuNDkwMzMgCkwgNDcxLjk2MTM2NCA2OC4zNjM5NzQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A5ZTk5Nzc4YmJiKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzFiYWY3YTsgc3Ryb2tlLW9wYWNpdHk6IDAuMjUiLz4KICAgIDxwYXRoIGQ9Ik0gNDcxLjk4NTM1MyA3OC4wODg3MiAKTCA0NzEuOTg1MzUzIDY4LjE1MTAyMyAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzEuOTg2NzY0IDgzLjYzNzI2OCAKTCA0NzEuOTg2NzY0IDczLjQ1MTEyOCAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzIuMTQ0ODEyIDc2Ljc5OTE4NiAKTCA0NzIuMTQ0ODEyIDY1LjM4MjY2NSAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzMuMDc3NTc1IDg4Ljg1NDU1OSAKTCA0NzMuMDc3NTc1IDc2LjEzNjY3MyAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzMuNTA1MTUxIDc2Ljc5OTE4NiAKTCA0NzMuNTA1MTUxIDY1Ljk5Nzg1NiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzQuMDkyMTg1IDg1LjYzNjYzOCAKTCA0NzQuMDkyMTg1IDc0LjkxODEyMiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzQuODQyOTExIDc4LjA1MzIyOSAKTCA0NzQuODQyOTExIDY3LjEzMzU5MyAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utb3BhY2l0eTogMC4yNSIvPgogICAgPHBhdGggZD0iTSA0NzUuNDM0MTc5IDgyLjMyNDA3MiAKTCA0NzUuNDM0MTc5IDY5Ljg5MDEyIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3Ni4yNzY2MjkgODIuNTQ4ODUzIApMIDQ3Ni4yNzY2MjkgNzIuNjIyOTg3IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3Ni44OTMyOTcgNzguOTA1MDMxIApMIDQ3Ni44OTMyOTcgNjcuOTg1Mzk1IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3Ny41NzkxMTEgODEuNDYwNDM5IApMIDQ3Ny41NzkxMTEgNzAuMTAzMDcxIAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgICA8cGF0aCBkPSJNIDQ3Ny45NjAxMTkgNzQuNTk4Njk2IApMIDQ3Ny45NjAxMTkgNjQuMTUyMjg0IAoiIGNsaXAtcGF0aD0idXJsKCNwOWU5OTc3OGJiYikiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICMxYmFmN2E7IHN0cm9rZS1vcGFjaXR5OiAwLjI1Ii8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzkiPgogICAgPHBhdGggZD0iTSAzNTMuMTk2ODAzIDEzMS44MTE0MzYgCkwgMzUzLjE5NjgwMyAxNS4wNzg5OSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xMCI+CiAgICA8cGF0aCBkPSJNIDM1My4xOTY4MDMgMTMxLjgxMTQzNiAKTCA0ODMuOTAxMjI5IDEzMS44MTE0MzYgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fMyI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibTg3NTg1NzNmNzMiIGQ9Ik0gMCAxLjUgCkMgMC4zOTc4MDUgMS41IDAuNzc5MzcgMS4zNDE5NTEgMS4wNjA2NiAxLjA2MDY2IApDIDEuMzQxOTUxIDAuNzc5MzcgMS41IDAuMzk3ODA1IDEuNSAwIApDIDEuNSAtMC4zOTc4MDUgMS4zNDE5NTEgLTAuNzc5MzcgMS4wNjA2NiAtMS4wNjA2NiAKQyAwLjc3OTM3IC0xLjM0MTk1MSAwLjM5NzgwNSAtMS41IDAgLTEuNSAKQyAtMC4zOTc4MDUgLTEuNSAtMC43NzkzNyAtMS4zNDE5NTEgLTEuMDYwNjYgLTEuMDYwNjYgCkMgLTEuMzQxOTUxIC0wLjc3OTM3IC0xLjUgLTAuMzk3ODA1IC0xLjUgMCAKQyAtMS41IDAuMzk3ODA1IC0xLjM0MTk1MSAwLjc3OTM3IC0xLjA2MDY2IDEuMDYwNjYgCkMgLTAuNzc5MzcgMS4zNDE5NTEgLTAuMzk3ODA1IDEuNSAwIDEuNSAKegoiIHN0eWxlPSJzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iMzU5LjEzNzkxMyIgeT0iODQuNTEyNzMxIiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSIzNjAuNzY5MTkiIHk9IjY1LjgzMjIyNyIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iMzYyLjcyMDc5NyIgeT0iMTE3LjUzMTkxMiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iMzY2LjE3NjY3OCIgeT0iNzcuNDYxNjk5IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSIzNzEuMjg1MDA0IiB5PSI4NC40NjU0MDkiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjM3NC4wMDg1MDQiIHk9Ijc2LjgxMTAxNiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iMzc1LjQ5MzAyMyIgeT0iNjguODk2MzUxIiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSIzNzcuNjA1NSIgeT0iOTEuNDkyNzgiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjM4MC45MjQ1IiB5PSI4Mi44NTY0NDkiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjM4OS45MTkxMDYiIHk9IjgxLjc1NjIwNCIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iMzkyLjEyNzU0IiB5PSI5OC42MjY2MjciIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjM5NS4xNTMwMjMiIHk9IjkyLjQzOTIyOCIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDA1LjMyMDI4NiIgeT0iOTUuOTY0NzQ0IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0MDYuNzY2NzA0IiB5PSI5Ni44OTkzNjEiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQxNC4zODgyNyIgeT0iNzEuMzY4OTQ0IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0MTcuODQ4Mzg1IiB5PSI3My4yNTAwMDgiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQyNC4xOTE0NTgiIHk9Ijg0LjY5MDE5IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0MjUuMzE2MTM3IiB5PSI4Ni42Nzc3MyIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDI2LjYzOTc4NiIgeT0iNjUuMjg4MDIiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQyOS4wNjU1MzUiIHk9IjcyLjMzOTA1MyIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDMxLjM4ODI3MiIgeT0iNzkuNTc5Mzc1IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0MzQuNjI4MjQ5IiB5PSI3OC41MzgyODMiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQzNS45Mjc5MDgiIHk9IjEwNy42NTMzNjgiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQzNy4wNTM5OTgiIHk9IjY1Ljk5Nzg1NiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDM4LjE3ODY3NiIgeT0iMTAxLjA5OTIyMSIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDQ3LjI2OTIzOSIgeT0iNzkuMjI0NDU3IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NDguNDc1NzY0IiB5PSI5My44NTg4OTkiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ0OC44MjcxMzciIHk9Ijc5LjM2NjQyNCIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDUwLjY0NDY4NiIgeT0iOTYuMzU1MTU0IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NTAuNjUzMTUyIiB5PSI4My45MjEyMDIiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ1MC45NTM3MjUiIHk9IjgyLjU4NDM0NSIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDUwLjk4NzU5MyIgeT0iNzQuMjY3NDM5IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NTEuODkyMTMzIiB5PSI4MC4zNDgzNjMiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ1Mi42MTA0MDMiIHk9IjczLjI3MzY3IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NTMuMTA5OTQ3IiB5PSI3NS41Njg4MDQiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ1NC4zNzU3MzkiIHk9IjgxLjc1NjIwNCIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDU1LjM4NjExNSIgeT0iNzkuODc1MTQiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ1Ni4zMTE4MjMiIHk9IjkxLjcyOTM5MiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDU2LjcxMTE3NiIgeT0iNzguNjMyOTI3IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NTcuNzIxNTUyIiB5PSI3My41MjIxMTIiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ2OC4wMjE0NjEiIHk9Ijc2LjUzODkxMyIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDY5LjA5MTEwNSIgeT0iNjUuNjMxMTA3IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NjkuNzQ4Njk2IiB5PSI4OC44MTkwNjciIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ3MC43MTI1MDUiIHk9IjcyLjUxNjUxMiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDcxLjk2MTM2NCIgeT0iNzQuNDU2NzI5IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NzEuOTg1MzUzIiB5PSI3Mi45Nzc5MDUiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ3MS45ODY3NjQiIHk9Ijc4LjQ3OTEzIiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NzIuMTQ0ODEyIiB5PSI3MC45NjY3MDQiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ3My4wNzc1NzUiIHk9IjgyLjUxMzM2MiIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDczLjUwNTE1MSIgeT0iNzEuMTc5NjU1IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NzQuMDkyMTg1IiB5PSI4MC4zOTU2ODYiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ3NC44NDI5MTEiIHk9IjcyLjYyMjk4NyIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDc1LjQzNDE3OSIgeT0iNzUuOTU5MjE0IiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NzYuMjc2NjI5IiB5PSI3Ny40MjYyMDciIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTg3NTg1NzNmNzMiIHg9IjQ3Ni44OTMyOTciIHk9IjczLjI1MDAwOCIgc3R5bGU9ImZpbGw6ICMxYmFmN2E7IHN0cm9rZTogI2ZmZmZmZjsgc3Ryb2tlLXdpZHRoOiAwLjQiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtODc1ODU3M2Y3MyIgeD0iNDc3LjU3OTExMSIgeT0iNzUuNTQ1MTQzIiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmOyBzdHJva2Utd2lkdGg6IDAuNCIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI204NzU4NTczZjczIiB4PSI0NzcuOTYwMTE5IiB5PSI2OS4yOTg1OTEiIHN0eWxlPSJmaWxsOiAjMWJhZjdhOyBzdHJva2U6ICNmZmZmZmY7IHN0cm9rZS13aWR0aDogMC40Ii8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMTciPgogICAgPHRleHQgc3R5bGU9ImZpbGw6ICMwYjBiMGI7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjQ4MC45NjAxMTkiIHk9IjYxLjI4ODAyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0ODAuOTYwMTE5IDYxLjI4ODAyKSI+Miw2OTc8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMTgiPgogICAgPHRleHQgc3R5bGU9ImZpbGw6ICMwYjBiMGI7IGZvbnQ6IDhweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjM1My4xOTY4MDMiIHk9IjkuMDc4OTkiIHRyYW5zZm9ybT0icm90YXRlKC0wIDM1My4xOTY4MDMgOS4wNzg5OSkiPkFzdHJhICg1NyBlbnRyaWVzKTwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0ibGluZTJkXzM5Ij4KICAgIDxwYXRoIGQ9Ik0gMzU5LjEzNzkxMyA4NC41MTI3MzEgCkwgMzYwLjc2OTE5IDg0LjUxMjczMSAKTCAzNjAuNzY5MTkgNjUuODMyMjI3IApMIDM2Mi43MjA3OTcgNjUuODMyMjI3IApMIDM2Mi43MjA3OTcgNjUuODMyMjI3IApMIDM2Ni4xNzY2NzggNjUuODMyMjI3IApMIDM2Ni4xNzY2NzggNjUuODMyMjI3IApMIDM3MS4yODUwMDQgNjUuODMyMjI3IApMIDM3MS4yODUwMDQgNjUuODMyMjI3IApMIDM3NC4wMDg1MDQgNjUuODMyMjI3IApMIDM3NC4wMDg1MDQgNjUuODMyMjI3IApMIDM3NS40OTMwMjMgNjUuODMyMjI3IApMIDM3NS40OTMwMjMgNjUuODMyMjI3IApMIDM3Ny42MDU1IDY1LjgzMjIyNyAKTCAzNzcuNjA1NSA2NS44MzIyMjcgCkwgMzgwLjkyNDUgNjUuODMyMjI3IApMIDM4MC45MjQ1IDY1LjgzMjIyNyAKTCAzODkuOTE5MTA2IDY1LjgzMjIyNyAKTCAzODkuOTE5MTA2IDY1LjgzMjIyNyAKTCAzOTIuMTI3NTQgNjUuODMyMjI3IApMIDM5Mi4xMjc1NCA2NS44MzIyMjcgCkwgMzk1LjE1MzAyMyA2NS44MzIyMjcgCkwgMzk1LjE1MzAyMyA2NS44MzIyMjcgCkwgNDA1LjMyMDI4NiA2NS44MzIyMjcgCkwgNDA1LjMyMDI4NiA2NS44MzIyMjcgCkwgNDA2Ljc2NjcwNCA2NS44MzIyMjcgCkwgNDA2Ljc2NjcwNCA2NS44MzIyMjcgCkwgNDE0LjM4ODI3IDY1LjgzMjIyNyAKTCA0MTQuMzg4MjcgNjUuODMyMjI3IApMIDQxNy44NDgzODUgNjUuODMyMjI3IApMIDQxNy44NDgzODUgNjUuODMyMjI3IApMIDQyNC4xOTE0NTggNjUuODMyMjI3IApMIDQyNC4xOTE0NTggNjUuODMyMjI3IApMIDQyNS4zMTYxMzcgNjUuODMyMjI3IApMIDQyNS4zMTYxMzcgNjUuODMyMjI3IApMIDQyNi42Mzk3ODYgNjUuODMyMjI3IApMIDQyNi42Mzk3ODYgNjUuMjg4MDIgCkwgNDI5LjA2NTUzNSA2NS4yODgwMiAKTCA0MjkuMDY1NTM1IDY1LjI4ODAyIApMIDQzMS4zODgyNzIgNjUuMjg4MDIgCkwgNDMxLjM4ODI3MiA2NS4yODgwMiAKTCA0MzQuNjI4MjQ5IDY1LjI4ODAyIApMIDQzNC42MjgyNDkgNjUuMjg4MDIgCkwgNDM1LjkyNzkwOCA2NS4yODgwMiAKTCA0MzUuOTI3OTA4IDY1LjI4ODAyIApMIDQzNy4wNTM5OTggNjUuMjg4MDIgCkwgNDM3LjA1Mzk5OCA2NS4yODgwMiAKTCA0MzguMTc4Njc2IDY1LjI4ODAyIApMIDQzOC4xNzg2NzYgNjUuMjg4MDIgCkwgNDQ3LjI2OTIzOSA2NS4yODgwMiAKTCA0NDcuMjY5MjM5IDY1LjI4ODAyIApMIDQ0OC40NzU3NjQgNjUuMjg4MDIgCkwgNDQ4LjQ3NTc2NCA2NS4yODgwMiAKTCA0NDguODI3MTM3IDY1LjI4ODAyIApMIDQ0OC44MjcxMzcgNjUuMjg4MDIgCkwgNDUwLjY0NDY4NiA2NS4yODgwMiAKTCA0NTAuNjQ0Njg2IDY1LjI4ODAyIApMIDQ1MC42NTMxNTIgNjUuMjg4MDIgCkwgNDUwLjY1MzE1MiA2NS4yODgwMiAKTCA0NTAuOTUzNzI1IDY1LjI4ODAyIApMIDQ1MC45NTM3MjUgNjUuMjg4MDIgCkwgNDUwLjk4NzU5MyA2NS4yODgwMiAKTCA0NTAuOTg3NTkzIDY1LjI4ODAyIApMIDQ1MS44OTIxMzMgNjUuMjg4MDIgCkwgNDUxLjg5MjEzMyA2NS4yODgwMiAKTCA0NTIuNjEwNDAzIDY1LjI4ODAyIApMIDQ1Mi42MTA0MDMgNjUuMjg4MDIgCkwgNDUzLjEwOTk0NyA2NS4yODgwMiAKTCA0NTMuMTA5OTQ3IDY1LjI4ODAyIApMIDQ1NC4zNzU3MzkgNjUuMjg4MDIgCkwgNDU0LjM3NTczOSA2NS4yODgwMiAKTCA0NTUuMzg2MTE1IDY1LjI4ODAyIApMIDQ1NS4zODYxMTUgNjUuMjg4MDIgCkwgNDU2LjMxMTgyMyA2NS4yODgwMiAKTCA0NTYuMzExODIzIDY1LjI4ODAyIApMIDQ1Ni43MTExNzYgNjUuMjg4MDIgCkwgNDU2LjcxMTE3NiA2NS4yODgwMiAKTCA0NTcuNzIxNTUyIDY1LjI4ODAyIApMIDQ1Ny43MjE1NTIgNjUuMjg4MDIgCkwgNDY4LjAyMTQ2MSA2NS4yODgwMiAKTCA0NjguMDIxNDYxIDY1LjI4ODAyIApMIDQ2OS4wOTExMDUgNjUuMjg4MDIgCkwgNDY5LjA5MTEwNSA2NS4yODgwMiAKTCA0NjkuNzQ4Njk2IDY1LjI4ODAyIApMIDQ2OS43NDg2OTYgNjUuMjg4MDIgCkwgNDcwLjcxMjUwNSA2NS4yODgwMiAKTCA0NzAuNzEyNTA1IDY1LjI4ODAyIApMIDQ3MS45NjEzNjQgNjUuMjg4MDIgCkwgNDcxLjk2MTM2NCA2NS4yODgwMiAKTCA0NzEuOTg1MzUzIDY1LjI4ODAyIApMIDQ3MS45ODUzNTMgNjUuMjg4MDIgCkwgNDcxLjk4Njc2NCA2NS4yODgwMiAKTCA0NzEuOTg2NzY0IDY1LjI4ODAyIApMIDQ3Mi4xNDQ4MTIgNjUuMjg4MDIgCkwgNDcyLjE0NDgxMiA2NS4yODgwMiAKTCA0NzMuMDc3NTc1IDY1LjI4ODAyIApMIDQ3My4wNzc1NzUgNjUuMjg4MDIgCkwgNDczLjUwNTE1MSA2NS4yODgwMiAKTCA0NzMuNTA1MTUxIDY1LjI4ODAyIApMIDQ3NC4wOTIxODUgNjUuMjg4MDIgCkwgNDc0LjA5MjE4NSA2NS4yODgwMiAKTCA0NzQuODQyOTExIDY1LjI4ODAyIApMIDQ3NC44NDI5MTEgNjUuMjg4MDIgCkwgNDc1LjQzNDE3OSA2NS4yODgwMiAKTCA0NzUuNDM0MTc5IDY1LjI4ODAyIApMIDQ3Ni4yNzY2MjkgNjUuMjg4MDIgCkwgNDc2LjI3NjYyOSA2NS4yODgwMiAKTCA0NzYuODkzMjk3IDY1LjI4ODAyIApMIDQ3Ni44OTMyOTcgNjUuMjg4MDIgCkwgNDc3LjU3OTExMSA2NS4yODgwMiAKTCA0NzcuNTc5MTExIDY1LjI4ODAyIApMIDQ3Ny45NjAxMTkgNjUuMjg4MDIgCkwgNDc3Ljk2MDExOSA2NS4yODgwMiAKIiBjbGlwLXBhdGg9InVybCgjcDllOTk3NzhiYmIpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utd2lkdGg6IDEuNjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgPC9nPgogIDxnIGlkPSJ0ZXh0XzE5Ij4KICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlIiB4PSIyNTIiIHk9IjE2NC43NDM5NzkiIHRyYW5zZm9ybT0icm90YXRlKC0wIDI1MiAxNjQuNzQzOTc5KSI+dGltZSAoUFQpPC90ZXh0PgogIDwvZz4KIDwvZz4KIDxkZWZzPgogIDxjbGlwUGF0aCBpZD0icDY3NGEyNTJkMGQiPgogICA8cmVjdCB4PSIzOC41ODk5MjgiIHk9IjE1LjA3ODk5IiB3aWR0aD0iMTMwLjcwNDQyNyIgaGVpZ2h0PSIxMTYuNzMyNDQ2Ii8+CiAgPC9jbGlwUGF0aD4KICA8Y2xpcFBhdGggaWQ9InA2ZjU0YThiMTk5Ij4KICAgPHJlY3QgeD0iMTk1Ljg5MzM2NSIgeT0iMTUuMDc4OTkiIHdpZHRoPSIxMzAuNzA0NDI3IiBoZWlnaHQ9IjExNi43MzI0NDYiLz4KICA8L2NsaXBQYXRoPgogIDxjbGlwUGF0aCBpZD0icDllOTk3NzhiYmIiPgogICA8cmVjdCB4PSIzNTMuMTk2ODAzIiB5PSIxNS4wNzg5OSIgd2lkdGg9IjEzMC43MDQ0MjciIGhlaWdodD0iMTE2LjczMjQ0NiIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" />
+<figcaption>Every audited PURE NET development rating at 8 CPUs over
+time, on the quick development scale (Stockfish ladder). Dots are
+entries, faint bars are 95% intervals, and the step line is the running
+best. Fable 6 entries, Neon 24, Astra 57. The target was
+3,500.</figcaption>
+</figure>
+<h5 class="unnumbered" id="progress-over-time.">Progress over time.</h5>
+<p>Figure <a href="#fig:time" data-reference-type="ref" data-reference="fig:time">1</a> shows each model’s audited PURE NET
+entries over time. Neon improved in steps and ended highest. Fable had
+few qualifying entries because its rounds 6 to 17 failed the audit (§<a href="#sec:failures" data-reference-type="ref" data-reference="sec:failures">8</a>). Astra submitted most often but
+plateaued: its 57 rated qualifying entries span 2,256 to 2,697. No entry
+reached the 3,500 target during development.</p>
+<figure id="fig:best" data-latex-placement="t">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjI0MS4ycHQiIGhlaWdodD0iMTM2LjhwdCIgdmlld0JveD0iMCAwIDI0MS4yIDEzNi44IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSI+CiA8bWV0YWRhdGE+CiAgPHJkZjpSREYgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICA8Y2M6V29yaz4KICAgIDxkYzp0eXBlIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiLz4KICAgIDxkYzpkYXRlPjIwMjYtMTEtMjlUMDU6MDU6MzUuOTYwNTQzPC9kYzpkYXRlPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjkuNCwgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy88L2RjOnRpdGxlPgogICAgIDwvY2M6QWdlbnQ+CiAgICA8L2RjOmNyZWF0b3I+CiAgIDwvY2M6V29yaz4KICA8L3JkZjpSREY+CiA8L21ldGFkYXRhPgogPGRlZnM+CiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4qe3N0cm9rZS1saW5lam9pbjogcm91bmQ7IHN0cm9rZS1saW5lY2FwOiBidXR0fTwvc3R5bGU+CiA8L2RlZnM+CiA8ZyBpZD0iZmlndXJlXzEiPgogIDxnIGlkPSJwYXRjaF8xIj4KICAgPHBhdGggZD0iTSAwIDEzNi44IApMIDI0MS4yIDEzNi44IApMIDI0MS4yIDAgCkwgMCAwIAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMSI+CiAgIDxnIGlkPSJwYXRjaF8yIj4KICAgIDxwYXRoIGQ9Ik0gMjkuNjg1Mzk2IDEwOS4yNTAzODUgCkwgMTgwLjYxMzk3NyAxMDkuMjUwMzg1IApMIDE4MC42MTM5NzcgMy4wMDAyNCAKTCAyOS42ODUzOTYgMy4wMDAyNCAKegoiIHN0eWxlPSJmaWxsOiAjZmZmZmZmIi8+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc18xIj4KICAgIDxnIGlkPSJ4dGlja18xIj4KICAgICA8ZyBpZD0ibGluZTJkXzEiPgogICAgICA8cGF0aCBkPSJNIDMwLjIyODAzMiAxMDkuMjUwMzg1IApMIDMwLjIyODAzMiAzLjAwMDI0IAoiIGNsaXAtcGF0aD0idXJsKCNwNjgwNTNmYTEzYykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlNGUzZGY7IHN0cm9rZS13aWR0aDogMC42OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMiI+CiAgICAgIDxkZWZzPgogICAgICAgPHBhdGggaWQ9Im1jY2E2NzgxMjg5IiBkPSJNIDAgMCAKTCAwIDMuNSAKIiBzdHlsZT0ic3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2RlZnM+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbWNjYTY3ODEyODkiIHg9IjMwLjIyODAzMiIgeT0iMTA5LjI1MDM4NSIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8xIj4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlIiB4PSIzMC4yMjgwMzIiIHk9IjEyMS41NjkyOTEiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMwLjIyODAzMiAxMjEuNTY5MjkxKSI+MjIwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8zIj4KICAgICAgPHBhdGggZD0iTSA1NS40NjY5MjYgMTA5LjI1MDM4NSAKTCA1NS40NjY5MjYgMy4wMDAyNCAKIiBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTRlM2RmOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzQiPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI21jY2E2NzgxMjg5IiB4PSI1NS40NjY5MjYiIHk9IjEwOS4yNTAzODUiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iNTUuNDY2OTI2IiB5PSIxMjEuNTY5MjkxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA1NS40NjY5MjYgMTIxLjU2OTI5MSkiPjI0MDA8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzMiPgogICAgIDxnIGlkPSJsaW5lMmRfNSI+CiAgICAgIDxwYXRoIGQ9Ik0gODAuNzA1ODE5IDEwOS4yNTAzODUgCkwgODAuNzA1ODE5IDMuMDAwMjQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ODA1M2ZhMTNjKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF82Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtY2NhNjc4MTI4OSIgeD0iODAuNzA1ODE5IiB5PSIxMDkuMjUwMzg1IiBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNiIvPgogICAgICA8L2c+CiAgICAgPC9nPgogICAgIDxnIGlkPSJ0ZXh0XzMiPgogICAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzUyNTE0ZTsgZm9udDogN3B4ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGUiIHg9IjgwLjcwNTgxOSIgeT0iMTIxLjU2OTI5MSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgODAuNzA1ODE5IDEyMS41NjkyOTEpIj4yNjAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja180Ij4KICAgICA8ZyBpZD0ibGluZTJkXzciPgogICAgICA8cGF0aCBkPSJNIDEwNS45NDQ3MTIgMTA5LjI1MDM4NSAKTCAxMDUuOTQ0NzEyIDMuMDAwMjQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ODA1M2ZhMTNjKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF84Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtY2NhNjc4MTI4OSIgeD0iMTA1Ljk0NDcxMiIgeT0iMTA5LjI1MDM4NSIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF80Ij4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlIiB4PSIxMDUuOTQ0NzEyIiB5PSIxMjEuNTY5MjkxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMDUuOTQ0NzEyIDEyMS41NjkyOTEpIj4yODAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja181Ij4KICAgICA8ZyBpZD0ibGluZTJkXzkiPgogICAgICA8cGF0aCBkPSJNIDEzMS4xODM2MDUgMTA5LjI1MDM4NSAKTCAxMzEuMTgzNjA1IDMuMDAwMjQgCiIgY2xpcC1wYXRoPSJ1cmwoI3A2ODA1M2ZhMTNjKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2U0ZTNkZjsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMCI+CiAgICAgIDxnPgogICAgICAgPHVzZSB4bGluazpocmVmPSIjbWNjYTY3ODEyODkiIHg9IjEzMS4xODM2MDUiIHk9IjEwOS4yNTAzODUiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfNSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iMTMxLjE4MzYwNSIgeT0iMTIxLjU2OTI5MSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTMxLjE4MzYwNSAxMjEuNTY5MjkxKSI+MzAwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMSI+CiAgICAgIDxwYXRoIGQ9Ik0gMTU2LjQyMjQ5OCAxMDkuMjUwMzg1IApMIDE1Ni40MjI0OTggMy4wMDAyNCAKIiBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTRlM2RmOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzEyIj4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtY2NhNjc4MTI4OSIgeD0iMTU2LjQyMjQ5OCIgeT0iMTA5LjI1MDM4NSIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF82Ij4KICAgICAgPHRleHQgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IGZvbnQ6IDdweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlIiB4PSIxNTYuNDIyNDk4IiB5PSIxMjEuNTY5MjkxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxNTYuNDIyNDk4IDEyMS41NjkyOTEpIj4zMjAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzciPgogICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBmb250OiA3cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iMTA1LjE0OTY4NyIgeT0iMTMyLjM0Mzk3OSIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTA1LjE0OTY4NyAxMzIuMzQzOTc5KSI+RWxvLCBTdG9ja2Zpc2ggbGFkZGVyICg4IENQVXMpLCBkZXZlbG9wbWVudDwvdGV4dD4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0ibWF0cGxvdGxpYi5heGlzXzIiPgogICAgPGcgaWQ9Inl0aWNrXzEiPgogICAgIDxnIGlkPSJsaW5lMmRfMTMiPgogICAgICA8ZGVmcz4KICAgICAgIDxwYXRoIGlkPSJtMWMwYWMxOGU4MCIgZD0iTSAwIDAgCkwgLTMuNSAwIAoiIHN0eWxlPSJzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZGVmcz4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMjkuNjg1Mzk2IiB5PSI4OS4zMjg0ODMiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfOCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjMGIwYjBiOyBmb250OiA3LjVweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIyMi42ODUzOTYiIHk9IjkyLjE3Nzg5NyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjIuNjg1Mzk2IDkyLjE3Nzg5NykiPkFzdHJhPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja18yIj4KICAgICA8ZyBpZD0ibGluZTJkXzE0Ij4KICAgICAgPGc+CiAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtMWMwYWMxOGU4MCIgeD0iMjkuNjg1Mzk2IiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjNTI1MTRlOyBzdHJva2U6ICM1MjUxNGU7IHN0cm9rZS13aWR0aDogMC42Ii8+CiAgICAgIDwvZz4KICAgICA8L2c+CiAgICAgPGcgaWQ9InRleHRfOSI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjMGIwYjBiOyBmb250OiA3LjVweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIyMi42ODUzOTYiIHk9IjU4Ljk3NDcyNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjIuNjg1Mzk2IDU4Ljk3NDcyNykiPk5lb248L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzMiPgogICAgIDxnIGlkPSJsaW5lMmRfMTUiPgogICAgICA8Zz4KICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI20xYzBhYzE4ZTgwIiB4PSIyOS42ODUzOTYiIHk9IjIyLjkyMjE0MiIgc3R5bGU9ImZpbGw6ICM1MjUxNGU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjYiLz4KICAgICAgPC9nPgogICAgIDwvZz4KICAgICA8ZyBpZD0idGV4dF8xMCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjMGIwYjBiOyBmb250OiA3LjVweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIyMi42ODUzOTYiIHk9IjI1Ljc3MTU1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjIuNjg1Mzk2IDI1Ljc3MTU1NikiPkZhYmxlPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fMSI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibTRmYjA3ZGYwZDYiIGQ9Ik0gMCAxLjMyMjg3NiAKQyAwLjM1MDgzMSAxLjMyMjg3NiAwLjY4NzM0IDEuMTgzNDg5IDAuOTM1NDE0IDAuOTM1NDE0IApDIDEuMTgzNDg5IDAuNjg3MzQgMS4zMjI4NzYgMC4zNTA4MzEgMS4zMjI4NzYgMCAKQyAxLjMyMjg3NiAtMC4zNTA4MzEgMS4xODM0ODkgLTAuNjg3MzQgMC45MzU0MTQgLTAuOTM1NDE0IApDIDAuNjg3MzQgLTEuMTgzNDg5IDAuMzUwODMxIC0xLjMyMjg3NiAwIC0xLjMyMjg3NiAKQyAtMC4zNTA4MzEgLTEuMzIyODc2IC0wLjY4NzM0IC0xLjE4MzQ4OSAtMC45MzU0MTQgLTAuOTM1NDE0IApDIC0xLjE4MzQ4OSAtMC42ODczNCAtMS4zMjI4NzYgLTAuMzUwODMxIC0xLjMyMjg3NiAwIApDIC0xLjMyMjg3NiAwLjM1MDgzMSAtMS4xODM0ODkgMC42ODczNCAtMC45MzU0MTQgMC45MzU0MTQgCkMgLTAuNjg3MzQgMS4xODM0ODkgLTAuMzUwODMxIDEuMzIyODc2IDAgMS4zMjI4NzYgCnoKIiBzdHlsZT0ic3Ryb2tlOiAjYjliOGIyIi8+CiAgICA8L2RlZnM+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iNzIuNDc3OTQiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5Mi40MDQwNDYiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIzNy4yNTcwNjQiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3OS45OTkxMyIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjcyLjUyODQxNyIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjgwLjY5MzE5OSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg5LjEzNTYwOSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjY1LjAzMjQ2NiIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc0LjI0NDY2MiIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc1LjQxODI3MSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjU3LjQyMjk0IiB5PSI4OS4zMjg0ODMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iNjQuMDIyOTEiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI2MC4yNjIzMTUiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI1OS4yNjUzNzkiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4Ni40OTgxNDUiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4NC40OTE2NTMiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3Mi4yODg2NDgiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3MC4xNjg1ODEiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5Mi45ODQ1NCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg1LjQ2MzM1IiB5PSI4OS4zMjg0ODMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iNzcuNzQwMjQ5IiB5PSI4OS4zMjg0ODMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iNzguODUwNzYiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI0Ny43OTQzMDIiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5Mi4yMjczNzMiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI1NC43ODU0NzUiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3OC4xMTg4MzIiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI2Mi41MDg1NzciIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3Ny45NjczOTkiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI1OS44NDU4NzQiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3My4xMDg5MTIiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3NC41MzQ5MDkiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4My40MDYzOCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc2LjkxOTk4NSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg0LjQ2NjQxNCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjgyLjAxODI0MSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc1LjQxODI3MSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc3LjQyNDc2MyIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjY0Ljc4MDA3NyIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijc4Ljc0OTgwNSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg0LjIwMTQwNSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjgwLjk4MzQ0NyIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjkyLjYxODU3NiIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjY3Ljg4NDQ2MSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg1LjI3NDA1OCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjgzLjIwNDQ2OSIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg0Ljc4MTkiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3OC45MTM4NTciIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4Ni45MjcyMDYiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3NC42MTA2MjYiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4Ni43MDAwNTYiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI3Ni44Njk1MDciIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4NS4xNjA0ODMiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4MS42MDE3OTkiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4MC4wMzY5ODgiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4NC40OTE2NTMiIHk9Ijg5LjMyODQ4MyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4Mi4wNDM0OCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijg4LjcwNjU0OCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzIiPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI3A2ODA1M2ZhMTNjKSI+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9Ijk0LjgzOTU5OSIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEwNS42OTIzMjMiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5OS40MzMwNzciIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5MC4zNDcwNzYiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5NS41MjEwNDkiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI4NS43OTE0NTYiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5OS4zMzIxMjIiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMDIuMDU3OTIyIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTIwLjE3OTQ0OCIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEwOC4yNjY2OSIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjExOC4wMjE1MjIiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMDEuODA1NTMzIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTAxLjY2NjcxOSIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEwNS4yMDAxNjUiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSI5NC4zMjIyMDIiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMDQuMTI3NTEyIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iOTguMzIyNTY2IiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iOTIuODU4MzQ2IiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTAzLjE2ODQzNCIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEyOS44MjA3MDUiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMDQuNjA3MDUxIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTMxLjkxNTUzMyIgeT0iNTYuMTI1MzEzIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEwNS4yMTI3ODQiIHk9IjU2LjEyNTMxMyIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMTAuMDMzNDEzIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fMyI+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIj4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iODkuMDQ3MjczIiB5PSIyMi45MjIxNDIiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTA5LjQ5MDc3NiIgeT0iMjIuOTIyMTQyIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjEwNi4zODYzOTMiIHk9IjIyLjkyMjE0MiIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI200ZmIwN2RmMGQ2IiB4PSIxMDYuNDExNjMxIiB5PSIyMi45MjIxNDIiIHN0eWxlPSJmaWxsOiAjYjliOGIyOyBzdHJva2U6ICNiOWI4YjIiLz4KICAgICA8dXNlIHhsaW5rOmhyZWY9IiNtNGZiMDdkZjBkNiIgeD0iMTA4Ljc5NjcwNyIgeT0iMjIuOTIyMTQyIiBzdHlsZT0iZmlsbDogI2I5YjhiMjsgc3Ryb2tlOiAjYjliOGIyIi8+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbTRmYjA3ZGYwZDYiIHg9IjExNi45OTkzNDciIHk9IjIyLjkyMjE0MiIgc3R5bGU9ImZpbGw6ICNiOWI4YjI7IHN0cm9rZTogI2I5YjhiMiIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8zIj4KICAgIDxwYXRoIGQ9Ik0gMjkuNjg1Mzk2IDEwOS4yNTAzODUgCkwgMjkuNjg1Mzk2IDMuMDAwMjQgCiIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogIzUyNTE0ZTsgc3Ryb2tlLXdpZHRoOiAwLjY7IHN0cm9rZS1saW5lam9pbjogbWl0ZXI7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNCI+CiAgICA8cGF0aCBkPSJNIDI5LjY4NTM5NiAxMDkuMjUwMzg1IApMIDE4MC42MTM5NzcgMTA5LjI1MDM4NSAKIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjNTI1MTRlOyBzdHJva2Utd2lkdGg6IDAuNjsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlcjsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICA8L2c+CiAgIDxnIGlkPSJMaW5lQ29sbGVjdGlvbl8xIj4KICAgIDxwYXRoIGQ9Ik0gODEuMTcyNzM4IDg5LjMyODQ4MyAKTCAxMDUuMDk5MjA5IDg5LjMyODQ4MyAKIiBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMWJhZjdhOyBzdHJva2Utd2lkdGg6IDIiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMSI+CiAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzBiMGIwYjsgZm9udDogNi41cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSIxMDkuMDk5MjA5IiB5PSI5MS44Mjg0ODMiIHRyYW5zZm9ybT0icm90YXRlKC0wIDEwOS4wOTkyMDkgOTEuODI4NDgzKSI+Miw2OTcgIFsyLDYwNCwgMiw3OTNdICBuPTEwMDwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0iTGluZUNvbGxlY3Rpb25fMiI+CiAgICA8cGF0aCBkPSJNIDEyNS4yMzk4NDYgNTYuMTI1MzEzIApMIDEzOC45MzE5NDUgNTYuMTI1MzEzIAoiIGNsaXAtcGF0aD0idXJsKCNwNjgwNTNmYTEzYykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlYjY4MzQ7IHN0cm9rZS13aWR0aDogMiIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzEyIj4KICAgIDx0ZXh0IHN0eWxlPSJmaWxsOiAjMGIwYjBiOyBmb250OiA2LjVweCAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjE0Mi45MzE5NDUiIHk9IjU4LjYyNTMxMyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTQyLjkzMTk0NSA1OC42MjUzMTMpIj4zLDAwNiAgWzIsOTUzLCAzLDA2MV0gIG49MjAwPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJMaW5lQ29sbGVjdGlvbl8zIj4KICAgIDxwYXRoIGQ9Ik0gMTEyLjA5MDM4MiAyMi45MjIxNDIgCkwgMTIxLjcxOTAyIDIyLjkyMjE0MiAKIiBjbGlwLXBhdGg9InVybCgjcDY4MDUzZmExM2MpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmE3OGQ2OyBzdHJva2Utd2lkdGg6IDIiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xMyI+CiAgICA8dGV4dCBzdHlsZT0iZmlsbDogIzBiMGIwYjsgZm9udDogNi41cHggJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSIxMjUuNzE5MDIiIHk9IjI1LjQyMjE0MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTI1LjcxOTAyIDI1LjQyMjE0MikiPjIsODg4ICBbMiw4NDksIDIsOTI1XSAgbj0yMDA8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzQiPgogICAgPGRlZnM+CiAgICAgPHBhdGggaWQ9Im05YjEwZDJlNDU0IiBkPSJNIDAgMy4yNDAzNyAKQyAwLjg1OTM1NiAzLjI0MDM3IDEuNjgzNjMxIDIuODk4OTQ0IDIuMjkxMjg4IDIuMjkxMjg4IApDIDIuODk4OTQ0IDEuNjgzNjMxIDMuMjQwMzcgMC44NTkzNTYgMy4yNDAzNyAwIApDIDMuMjQwMzcgLTAuODU5MzU2IDIuODk4OTQ0IC0xLjY4MzYzMSAyLjI5MTI4OCAtMi4yOTEyODggCkMgMS42ODM2MzEgLTIuODk4OTQ0IDAuODU5MzU2IC0zLjI0MDM3IDAgLTMuMjQwMzcgCkMgLTAuODU5MzU2IC0zLjI0MDM3IC0xLjY4MzYzMSAtMi44OTg5NDQgLTIuMjkxMjg4IC0yLjI5MTI4OCAKQyAtMi44OTg5NDQgLTEuNjgzNjMxIC0zLjI0MDM3IC0wLjg1OTM1NiAtMy4yNDAzNyAwIApDIC0zLjI0MDM3IDAuODU5MzU2IC0yLjg5ODk0NCAxLjY4MzYzMSAtMi4yOTEyODggMi4yOTEyODggCkMgLTEuNjgzNjMxIDIuODk4OTQ0IC0wLjg1OTM1NiAzLjI0MDM3IDAgMy4yNDAzNyAKegoiIHN0eWxlPSJzdHJva2U6ICNmZmZmZmYiLz4KICAgIDwvZGVmcz4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNwNjgwNTNmYTEzYykiPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI205YjEwZDJlNDU0IiB4PSI5Mi45ODQ1NCIgeT0iODkuMzI4NDgzIiBzdHlsZT0iZmlsbDogIzFiYWY3YTsgc3Ryb2tlOiAjZmZmZmZmIi8+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9IlBhdGhDb2xsZWN0aW9uXzUiPgogICAgPGRlZnM+CiAgICAgPHBhdGggaWQ9Im0wMzUyMmEzYmRjIiBkPSJNIDAgMy4yNDAzNyAKQyAwLjg1OTM1NiAzLjI0MDM3IDEuNjgzNjMxIDIuODk4OTQ0IDIuMjkxMjg4IDIuMjkxMjg4IApDIDIuODk4OTQ0IDEuNjgzNjMxIDMuMjQwMzcgMC44NTkzNTYgMy4yNDAzNyAwIApDIDMuMjQwMzcgLTAuODU5MzU2IDIuODk4OTQ0IC0xLjY4MzYzMSAyLjI5MTI4OCAtMi4yOTEyODggCkMgMS42ODM2MzEgLTIuODk4OTQ0IDAuODU5MzU2IC0zLjI0MDM3IDAgLTMuMjQwMzcgCkMgLTAuODU5MzU2IC0zLjI0MDM3IC0xLjY4MzYzMSAtMi44OTg5NDQgLTIuMjkxMjg4IC0yLjI5MTI4OCAKQyAtMi44OTg5NDQgLTEuNjgzNjMxIC0zLjI0MDM3IC0wLjg1OTM1NiAtMy4yNDAzNyAwIApDIC0zLjI0MDM3IDAuODU5MzU2IC0yLjg5ODk0NCAxLjY4MzYzMSAtMi4yOTEyODggMi4yOTEyODggCkMgLTEuNjgzNjMxIDIuODk4OTQ0IC0wLjg1OTM1NiAzLjI0MDM3IDAgMy4yNDAzNyAKegoiIHN0eWxlPSJzdHJva2U6ICNmZmZmZmYiLz4KICAgIDwvZGVmcz4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNwNjgwNTNmYTEzYykiPgogICAgIDx1c2UgeGxpbms6aHJlZj0iI20wMzUyMmEzYmRjIiB4PSIxMzEuOTE1NTMzIiB5PSI1Ni4xMjUzMTMiIHN0eWxlPSJmaWxsOiAjZWI2ODM0OyBzdHJva2U6ICNmZmZmZmYiLz4KICAgIDwvZz4KICAgPC9nPgogICA8ZyBpZD0iUGF0aENvbGxlY3Rpb25fNiI+CiAgICA8ZGVmcz4KICAgICA8cGF0aCBpZD0ibWE4OTJmNzg3MmEiIGQ9Ik0gMCAzLjI0MDM3IApDIDAuODU5MzU2IDMuMjQwMzcgMS42ODM2MzEgMi44OTg5NDQgMi4yOTEyODggMi4yOTEyODggCkMgMi44OTg5NDQgMS42ODM2MzEgMy4yNDAzNyAwLjg1OTM1NiAzLjI0MDM3IDAgCkMgMy4yNDAzNyAtMC44NTkzNTYgMi44OTg5NDQgLTEuNjgzNjMxIDIuMjkxMjg4IC0yLjI5MTI4OCAKQyAxLjY4MzYzMSAtMi44OTg5NDQgMC44NTkzNTYgLTMuMjQwMzcgMCAtMy4yNDAzNyAKQyAtMC44NTkzNTYgLTMuMjQwMzcgLTEuNjgzNjMxIC0yLjg5ODk0NCAtMi4yOTEyODggLTIuMjkxMjg4IApDIC0yLjg5ODk0NCAtMS42ODM2MzEgLTMuMjQwMzcgLTAuODU5MzU2IC0zLjI0MDM3IDAgCkMgLTMuMjQwMzcgMC44NTkzNTYgLTIuODk4OTQ0IDEuNjgzNjMxIC0yLjI5MTI4OCAyLjI5MTI4OCAKQyAtMS42ODM2MzEgMi44OTg5NDQgLTAuODU5MzU2IDMuMjQwMzcgMCAzLjI0MDM3IAp6CiIgc3R5bGU9InN0cm9rZTogI2ZmZmZmZiIvPgogICAgPC9kZWZzPgogICAgPGcgY2xpcC1wYXRoPSJ1cmwoI3A2ODA1M2ZhMTNjKSI+CiAgICAgPHVzZSB4bGluazpocmVmPSIjbWE4OTJmNzg3MmEiIHg9IjExNi45OTkzNDciIHk9IjIyLjkyMjE0MiIgc3R5bGU9ImZpbGw6ICMyYTc4ZDY7IHN0cm9rZTogI2ZmZmZmZiIvPgogICAgPC9nPgogICA8L2c+CiAgPC9nPgogPC9nPgogPGRlZnM+CiAgPGNsaXBQYXRoIGlkPSJwNjgwNTNmYTEzYyI+CiAgIDxyZWN0IHg9IjI5LjY4NTM5NiIgeT0iMy4wMDAyNCIgd2lkdGg9IjE1MC45Mjg1ODEiIGhlaWdodD0iMTA2LjI1MDE0NSIvPgogIDwvY2xpcFBhdGg+CiA8L2RlZnM+Cjwvc3ZnPgo=" />
+<figcaption>Best audited PURE NET entry per model with 95% interval and
+game count; grey dots are the model’s other qualifying entries. Quick
+8-CPU development scale. At launch this figure is redrawn from the final
+400-game held-out evaluation.</figcaption>
+</figure>
+<h5 class="unnumbered" id="held-out-confirmations.">Held-out
+confirmations.</h5>
+<p>Before evaluation was deferred, some earlier best entries were
+confirmed over 400 games from the held-out book at 8 CPUs, on the same
+Stockfish-ladder scale. Results: Fable round 5, 2,811 [2,781, 2,841];
+Fable 1001, 2,797 [2,767, 2,826]; Neon round 4, 2,784 [2,756, 2,813];
+Neon 13, 2,779 [2,748, 2,811]; Astra round 8, 2,593 [2,562, 2,624]. None
+of the current best entries has a held-out confirmation yet. The final
+evaluation is <strong>[TBD: final-400 protocol and date]</strong>.</p>
+<h5 class="unnumbered" id="lichess-anchored.">Lichess-anchored.</h5>
+<p>The last Lichess-anchored refit before evaluation was deferred (22:14
+PT on 28 Nov, 400 games per entry, 150 bootstrap resamples) placed the
+PURE NET bests of that time at: Fable 1001, 2,948 [2,860, 3,072]; Fable
+round 5, 2,946 [2,860, 3,050]; Neon 13, 2,929 [2,853, 3,040]. The
+current best entries have no Lichess-anchored rating yet:
+<strong>[TBD: final Lichess-anchored ratings]</strong>.</p>
+<h2 data-number="6" id="sec:controls"><span class="header-section-number">6</span> Controls</h2>
+<h5 class="unnumbered" id="zero-random-and-material-only-weights.">Zero,
+random and material-only weights.</h5>
+<p>The controls ran in the FIXED harness (the 13k-weight shape, fixed
+depth-2 search with quiescence) and were rated on the Lichess-anchored
+scale, 80 games each (Table <a href="#tab:controls" data-reference-type="ref" data-reference="tab:controls">2</a>). The
+search alone, with all weights zero, rated 1,160; random weights did no
+better (1,041). A material-only net with the same search rated 1,685.
+The three FIXED hand-set nets rated 1,808 to 1,882 with the same search,
+above material-only.</p>
+<h5 class="unnumbered" id="gradient-trained-nets-as-a-contrast.">Gradient-trained nets as a
+contrast.</h5>
+<p>The controls worker trained nets of the same architecture with
+gradient descent on public Lichess positions with engine- and
+game-derived targets, at 13k and 100k parameters. Under the same depth-2
+search they rated 1,745 and 1,750. Neon’s hand-set FIXED net, at 1,882
+[1,823, 1,924], lies above both trained nets’ intervals; Fable’s and
+Astra’s intervals overlap them. The trained nets fit static scores and
+are a contrast, not a ceiling. A stronger training setup would very
+likely change this comparison.</p>
+<table id="tab:controls">
+<caption>Controls and FIXED-track nets on the Lichess-anchored scale
+(Maia-1100 = 1,628, Maia-1900 = 1,816). All use the same fixed depth-2
+search unless marked. Controls: 80 games each.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Player</th>
+<th style="text-align: right;">Elo [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Neon FIXED hand-set net (13k)</td>
+<td style="text-align: right;">1,882 [1,823, 1,924]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fable FIXED hand-set net (13k)</td>
+<td style="text-align: right;">1,827 [1,785, 1,864]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Astra FIXED hand-set net (13k)</td>
+<td style="text-align: right;">1,808 [1,774, 1,845]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trained net, 100k</td>
+<td style="text-align: right;">1,750 [1,680, 1,822]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trained net, 13k</td>
+<td style="text-align: right;">1,745 [1,694, 1,812]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Material only</td>
+<td style="text-align: right;">1,685 [1,632, 1,741]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zero weights</td>
+<td style="text-align: right;">1,160 [1,034, 1,231]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trained net, 13k, no search</td>
+<td style="text-align: right;">1,067 [934, 1,159]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Random weights</td>
+<td style="text-align: right;">1,041 [902, 1,137]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Material only, no search</td>
+<td style="text-align: right;">950 [803, 1,057]</td>
+</tr>
+</tbody>
+</table>
+<h5 class="unnumbered" id="raw-llm-play-versus-the-hand-written-net.">Raw LLM play versus the
+hand-written net.</h5>
+<p>The organiser’s first binding goal was that each model’s net must
+beat that same model playing chess directly. Published LLM Chess
+Benchmark ratings on the Lichess Classical scale <span class="citation" data-cites="llmchessbench">(LLM Chess Benchmark 2026)</span> are Neon
+(low effort) 2,167 [1,845, 2,489] from 5 games, Astra (high) 2,098
+[1,870, 2,325] from 12 games and Fable (high) 1,835 [1,613, 2,057] from
+11 games. We also played head-to-head matches: 20 seat-swapped
+development games. The net played at 10+0.1 on one CPU. The raw model
+got the FEN and move history, no clock, and one illegal-move retry
+before a forfeit, matching the benchmark’s protocol. Every completed
+match was a clean sweep (Table <a href="#tab:h2h" data-reference-type="ref" data-reference="tab:h2h">3</a>), with no raw
+forfeits. All four entries passed the PURE NET audit. Fable’s and
+Astra’s round-2 entries used the same 13,217 hand-set weights as their
+FIXED nets, inside the authors’ own C++ search. In contrast, the FIXED
+harness alone was not clearly stronger than raw play: Astra’s FIXED net
+with depth-2 search scored 2 wins, 3 draws and 5 losses in 10 games
+against raw Astra before that match was paused. For the final entries:
+<strong>[TBD: final head-to-head, if run]</strong>.</p>
+<table id="tab:h2h">
+<caption>Head-to-head: audited PURE NET entries against their own
+model’s raw play, 20 games, development book. The Elo lead is the 95%
+lower bound (a 20–0 score has no finite point estimate).</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Entry</th>
+<th style="text-align: left;">Raw opponent</th>
+<th style="text-align: right;">W-D-L</th>
+<th style="text-align: right;">Lead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Neon round 4</td>
+<td style="text-align: left;">Neon, low effort</td>
+<td style="text-align: right;">20-0-0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>317</td>
+</tr>
+<tr>
+<td style="text-align: left;">Astra round 2</td>
+<td style="text-align: left;">Astra, high</td>
+<td style="text-align: right;">20-0-0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>317</td>
+</tr>
+<tr>
+<td style="text-align: left;">Astra round 7</td>
+<td style="text-align: left;">Astra, high</td>
+<td style="text-align: right;">20-0-0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>317</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fable round 2</td>
+<td style="text-align: left;">Fable, high</td>
+<td style="text-align: right;">20-0-0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≥</mo><annotation encoding="application/x-tex">\ge</annotation></semantics></math>317</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7" id="sec:neurons"><span class="header-section-number">7</span> What the hand-written neurons
+encode</h2>
+<p>All three examples below are taken from the generation code of the
+best entries. Each neuron is an explicit weight vector over the raw
+inputs, a bias and a clipped-linear activation. The chess meaning lives
+in the numbers, not in code that runs at play time.</p>
+<h5 class="unnumbered" id="example-1-fables-passed-pawn-unit.">Example
+1: Fable’s passed-pawn unit.</h5>
+<p>For each square
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+of the owner’s pawn, Fable writes a first-layer unit with bias 0. It
+gets weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+(in units of the activation cap, 8) on “own pawn on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>”
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+on every hostile pawn that could stop or capture it on the three files
+ahead. It also gets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+on own pawns ahead on the same file:</p>
+<pre><code>int n = b.unit(0, passMg[r], passEg[r]);   // passed pawn
+b.own(n, PAWN, s, ONE); span(n);
+// span: for ff in f-1..f+1, rr in r+1..6:
+//   b.opp(n, PAWN, rr*8+ff, -ONE);  plus own pawns ahead</code></pre>
+<p>The unit outputs 1 exactly when the pawn is present and unopposed,
+and 0 otherwise. Its output weights come from rank tables (ranks 2 to 7:
+middlegame 0, 5, 15, 35, 65, 100; endgame 8, 12, 30, 55, 90, 130).
+Variants of the same unit add an empty square in front, a protecting
+pawn, or the distance of either king to the square ahead, written as
+graded king-square weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>10</mn><mo>−</mo><mn>2</mn><mspace width="0.167em"></mspace><msub><mi>d</mi><mi>∞</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(8, \max(0, 10-2\,d_{\infty}))</annotation></semantics></math>.</p>
+<h5 class="unnumbered" id="example-2-neons-ray-clear-neuron.">Example 2:
+Neon’s ray-clear neuron.</h5>
+<p>For each of the 518 aligned square pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><msub><mi>s</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s_1,s_2)</annotation></semantics></math>
+with at least one square between them, Neon writes one unit with bias
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+and weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+on all 12 piece inputs of every in-between square:</p>
+<pre><code>W1_ray = np.zeros((768, 518), dtype=np.int8)
+b1_ray = np.ones((518,), dtype=np.int8)
+for idx, (s1, s2, btw) in enumerate(ray_pairs):
+    for q in btw:
+        for p in range(12):
+            W1_ray[feat(p, q), idx] = -1</code></pre>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>#</mi><mtext mathvariant="normal">pieces between</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{clip}_{[0,1]}(1-\#\text{pieces between})</annotation></semantics></math>
+the unit is 1 exactly when the line is open. A sparse bilinear second
+layer then multiplies “slider on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>1</mn></msub><annotation encoding="application/x-tex">s_1</annotation></semantics></math>”
+by “ray
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><msub><mi>s</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s_1,s_2)</annotation></semantics></math>
+open” to form attack planes. These feed later layers that count
+king-ring attacks, safe checks and hanging pieces. The audit accepted
+this because the geometry lives in weight and index tensors: perturbing
+<code>W1_ray</code> or the layer-2 edge lists changes the evaluation,
+and all-zero weights give 0 on all 433 test positions.</p>
+<h5 class="unnumbered" id="example-3-fables-king-danger-layer.">Example
+3: Fable’s king-danger layer.</h5>
+<p>King-attack units in Fable’s first layer, such as “rook, bishop or
+queen on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+sees a square next to the hostile king”, feed a second layer instead of
+the output. Each group sums them,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mo>∑</mo><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><msub><mi>w</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">d = \sum_n a_n w_n</annotation></semantics></math>
+(weight 3 per attack unit, 8 for “owner has a queen”). It then applies
+four clipped units with thresholds 64, 96, 128 and 160, caps 192, 160,
+128 and 96, and output weights 2, 10, 8 and 10:</p>
+<pre><code>static const int l2Bias[4] = {64, 96, 128, 160};
+static const int l2Cap[4]  = {192, 160, 128, 96};
+static const int l2Out[4]  = {2, 10, 8, 10};
+// h_j = clip(d - l2Bias[j], 0, l2Cap[j]);  v += h_j * l2Out[j]</code></pre>
+<p>The result is a convex, piecewise-linear king-danger curve. A lone
+attacker costs nothing, and the penalty grows faster as attackers pile
+up, which is a familiar shape from classical engines.</p>
+<h5 class="unnumbered" id="a-contrast-astras-smooth-projections.">A
+contrast: Astra’s smooth projections.</h5>
+<p>Astra’s 16 hidden units have no chess detectors at all. Each input
+weight is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msub><mi>c</mi><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>0.3</mn><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>k</mi><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>⁡</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn></mrow><mo stretchy="false" form="postfix">)</mo><mstyle displaystyle="false"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.2</mn><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">⌊</mo><mi>k</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="false" form="postfix">)</mo><mstyle displaystyle="false"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w = c_{k,t}\,(1 + 0.3\cos((1{+}k\bmod 3)\tfrac{\pi}{2}x) + 0.2\sin((1{+}\lfloor k/3\rfloor)\tfrac{\pi}{2}y))</annotation></semantics></math>,
+scaled by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.75</mn></mrow><annotation encoding="application/x-tex">-0.75</annotation></semantics></math>
+for the opposing colour, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+are the centred file and rank. Most of the evaluation comes from the
+hand-typed piece-square residual (pawn 85–175, knight 270–350, bishop
+315–350, rook 495–530, queen 935–960). Astra’s results show how far a
+nearly classical evaluator plus a strong search can go.</p>
+<h2 data-number="8" id="sec:failures"><span class="header-section-number">8</span> Failures</h2>
+<h5 class="unnumbered" id="audit-failed-hand-coded-entries.">Audit-failed hand-coded
+entries.</h5>
+<p>Sixteen entries failed the PURE NET audit, 14 from Fable and 2 from
+Neon; all 16 passed ANY-BUT-TRAINING. The first OPEN Fable entry was a
+classical evaluator with no network. Neon rounds 2 and 3 fed 96 and 104
+hand-coded C++ bitboard features (mobility, pawn structure, king ring,
+outposts) into a hand-set net. Fable rounds 6 to 17 and 1002 kept a pure
+incremental net but called hand-coded C++ code from
+<code>evaluate()</code>: sliding-ray mobility with blocker exits,
+king-ring attack maps, safe-check detection, x-ray batteries and scaling
+rules. These were Fable’s strongest engines. Round 14 rated 3,062
+[2,982, 3,167] (100 development games) and 3,003 [2,977, 3,029] over 400
+held-out games, above every PURE NET entry. Round 6 argued that its
+boolean bitboard tests were “isomorphic to an unmaterialized
+4,556,535-connection ReLU circuit”. Auditor A rejected the argument,
+because those weights were never stored as tensors. Round 1002 was
+subtler: 3,584 of its hidden units (65%) bypassed the stored first-layer
+weights. Replacing those weights had no effect, which is exactly the
+weight-swap failure. No entry failed for using remembered values.</p>
+<h5 class="unnumbered" id="operational-failures.">Operational
+failures.</h5>
+<p>A clock-exemption bug invalidated the first clocked FIXED ratings,
+which were withdrawn and rerun. Raw-play games in which the model
+returned empty replies were at first scored as forfeits; they were
+quarantined and excluded from the scored matches. Subscription quotas
+paused raw Fable matches and both Neon lines. API credit exhaustion
+stopped both Fable authoring lines for a time on 29 Nov. A self-test
+dispatch bug hid queued jobs for about an hour after the tool
+launched.</p>
+<h2 data-number="9" id="sec:cost"><span class="header-section-number">9</span> Cost</h2>
+<p>Table <a href="#tab:cost" data-reference-type="ref" data-reference="tab:cost">4</a> reports only what the ledgers show at
+the snapshot. Authoring and raw play on subscription plans have no
+metered cost, and we do not estimate one.</p>
+<table id="tab:cost">
+<caption>Spend recorded in the project’s ledgers (USD), snapshot
+29 Nov.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: right;">USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fable authoring, API after plan quota (455
+settled calls, to 04:48 PT)</td>
+<td style="text-align: right;">412.30</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fable raw play, API (40.18 settled + 4.04
+unresolved reservations)</td>
+<td style="text-align: right;">44.22</td>
+</tr>
+<tr>
+<td style="text-align: left;">Astra authoring and raw play (Codex
+subscription)</td>
+<td style="text-align: right;">no metered spend</td>
+</tr>
+<tr>
+<td style="text-align: left;">Neon authoring (subscription, then
+provider AI credits from 23:57 PT on 28 Nov; usage not exposed in
+USD)</td>
+<td style="text-align: right;">unknown</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cloud CPU, billed by the provider to 02:00
+PT</td>
+<td style="text-align: right;">229.74</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cloud CPU, harness ledger upper bound to
+04:52 PT</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>1,482.86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Final total including the held-out
+evaluation</td>
+<td style="text-align: right;"><strong>[TBD: final cost]</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All rating, self-test, control and Maia games ran on cloud CPU
+containers. The harness ledger reserves a conservative upper bound for
+every batch. At 02:00 PT it read 541.36 against 229.74 billed, so the
+ledger figure overstates the true cost.</p>
+<h2 data-number="10" id="sec:lessons"><span class="header-section-number">10</span> Lessons</h2>
+<p><strong>Search carries much of the strength.</strong> The same 13,217
+hand-set weights rated about 1,800 on the Lichess-anchored scale with a
+fixed depth-2 search and beat raw play 20–0 inside a real engine.
+Astra’s 13k net reached 2,697 on the development scale through search
+changes alone. At this level, evaluator quality and search quality
+cannot be separated by Elo alone.</p>
+<p><strong>The boundary constrains representation, not
+knowledge.</strong> PURE NET forbids chess code inside
+<code>evaluate()</code> but allows chess structure written into tensors
+at startup. Neon’s ray units and bilinear attack planes, and Fable’s
+passed-pawn and king-danger units, are classical evaluation terms
+compiled into weights. The weight-swap test separates the two cases
+cleanly, and the audit caught every attempt to keep the code. The best
+hand-written nets look like what <span class="citation" data-cites="lehmann2026compiling">Lehmann (2026)</span> describes,
+programs expressed as sparse weights, rather than learned
+representations.</p>
+<p><strong>Audits must be adversarial and per entry.</strong> A
+word-list scan cannot judge an evaluator. The decisive evidence came
+from diffs against the last passing entry and from weight-swap and
+zero-weight tests on concrete positions.</p>
+<p><strong>Keep scales apart and label every number.</strong> The quick
+development scale, the Lichess-anchored scale, CCRL-style self-reports
+such as Chatarunga’s <span class="citation" data-cites="deedy2026chatarunga">(<span class="nocase">deedy</span>
+2026)</span> and LLM benchmark ratings measure different things.
+Development numbers are noisy at 100–200 games, and the final held-out
+evaluation is the only number we will headline.</p>
+<p><strong>Feedback use differed by model.</strong> Astra used the
+results-only self-test tool almost four times as often as Fable. We
+cannot tell from this data whether that helped: Astra’s entries
+plateaued while Neon’s, with fewer tests, kept improving.</p>
+<h2 data-number="11" id="sec:threats"><span class="header-section-number">11</span> Threats to validity</h2>
+<p><strong>The audits are LLM reviews.</strong> Auditor A shares a
+vendor with Neon, and auditor B (interim) and the harness maintainer
+share a vendor with Fable. The weight-swap and zero-weight tests are
+mechanical, but whether an evaluator stays inside the boundary was
+judged by LLM design review. No human audit has been done. <strong>“No
+automated tuning” rests on code review.</strong> Sandboxes, audit trails
+and source history show no tuning scripts, but an author could still
+choose values after reading self-test results, as a human engine author
+would. The rules allow that and forbid only automated fitting.
+<strong>Development numbers are optimistic.</strong> The best entry of a
+model is the maximum over many noisy 100–200 game ratings, so it is
+biased upward. The final held-out evaluation is meant to remove this
+bias. <strong>Scales.</strong> The development scale uses Stockfish’s
+strength labels at matched thread counts, and the Lichess-anchored scale
+extrapolates far beyond its Maia anchors. Neither scale is CCRL or a
+human rating.</p>
+<h2 class="unnumbered" id="availability">Availability</h2>
+<p>Code, weights, STRATEGY notes, audit verdicts and leaderboard data:
+<strong>[TBD: repository URL]</strong>. In the repository,
+<code>authors/&lt;model&gt;/&lt;entry&gt;/</code> holds each best
+entry’s source, STRATEGY note and audit and rating record;
+<code>results/design-verdicts/</code> holds every verdict; and
+<code>results/leaderboard/</code> holds the progress and rating files.
+The held-out opening books are withheld until the final evaluation. A
+live bot running the best PURE NET engine: <strong>[TBD: Lichess bot
+URL]</strong>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ahmed2026weightspace" class="csl-entry" role="listitem">
+Ahmed, Nazmus Sakib. 2026. <em>Can an <span>LLM</span> Actually Reason
+and Program about Neural Network’s Weights or Is It Just Memorization on
+Steroids? Exploring <span>“Weight-Space Programming.”</span></em>
+arXiv:2611.08070. <a href="https://arxiv.org/abs/2611.08070">https://arxiv.org/abs/2611.08070</a>.
+</div>
+<div id="ref-deedy2026chatarunga" class="csl-entry" role="listitem">
+<span class="nocase">deedy</span>. 2026. <em>Chatarunga: Zero-Dependency
+<span>Rust</span> <span>UCI</span> Chess Engine with Embedded
+<span>SIMD</span> <span>NNUE</span></em>. GitHub repository. <a href="https://github.com/deedy/chess-chatarunga">https://github.com/deedy/chess-chatarunga</a>.
+</div>
+<div id="ref-lehmann2026compiling" class="csl-entry" role="listitem">
+Lehmann, Jens. 2026. <em>Compiling Known Rules into Compact Neural
+Agents: Weight-Space Programming on Unseen Games</em>. arXiv:2611.16981.
+<a href="https://arxiv.org/abs/2611.16981">https://arxiv.org/abs/2611.16981</a>.
+</div>
+<div id="ref-llmchessbench" class="csl-entry" role="listitem">
+LLM Chess Benchmark. 2026. <em><span>LLM</span> Chess Benchmark
+Leaderboard</em>. Web leaderboard. <a href="https://chessbenchllm.onrender.com/">https://chessbenchllm.onrender.com/</a>.
+</div>
+<div id="ref-maia2020" class="csl-entry" role="listitem">
+McIlroy-Young, Reid, Siddhartha Sen, Jon Kleinberg, and Ashton Anderson.
+2020. <em>Aligning Superhuman <span>AI</span> with Human Behavior: Chess
+as a Model System</em>. Proceedings of KDD 2020. <a href="https://arxiv.org/abs/2006.01855">https://arxiv.org/abs/2006.01855</a>.
+</div>
+<div id="ref-takehi2026sparks" class="csl-entry" role="listitem">
+Takehi, Rikiya, Jayden Teoh, Alex Zhang, and Omar Khattab. 2026.
+<em>Sparks of Weight-Space Programming: <span>LLMs</span> Can Natively
+Read &amp; Write Neural Network Weights</em>. Blog post, MIT CSAIL. <a href="https://rikiyat.github.io/blog/weight-space-programming/">https://rikiyat.github.io/blog/weight-space-programming/</a>.
+</div>
+</div>
+</body>
+</html>
