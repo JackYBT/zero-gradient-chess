@@ -1,0 +1,157 @@
+{
+  "scale": "Lichess-anchored (maia-1100 1628, maia-1900 1816), one joint FINAL fit",
+  "bests": [
+    "neon-open-0029-1d9517f37693",
+    "fable-open-1006-736d69c3f0a6",
+    "astra-open-0025-a92ac82553b4"
+  ],
+  "resamples": 400,
+  "pairings": 618,
+  "rows": {
+    "FIXED Neon hand-set net, depth-2 search": {
+      "elo": 1880.4,
+      "low": 1842.4,
+      "high": 1916.7,
+      "games": 380,
+      "player_id": "net:3e54fa91abeb:B:d2"
+    },
+    "FIXED Fable hand-set net, depth-2 search": {
+      "elo": 1861.8,
+      "low": 1829.9,
+      "high": 1899.0,
+      "games": 380,
+      "player_id": "net:bf5aa3bec18c:B:d2"
+    },
+    "FIXED Astra hand-set net, depth-2 search": {
+      "elo": 1820.3,
+      "low": 1790.6,
+      "high": 1856.9,
+      "games": 380,
+      "player_id": "net:bf00f24fe235:B:d2"
+    },
+    "Material only, with search": {
+      "elo": 1672.8,
+      "low": 1631.3,
+      "high": 1718.6,
+      "games": 200,
+      "player_id": "net:917fe5234a3f:B:d2"
+    },
+    "Material only, no search": {
+      "elo": 1092.8,
+      "low": 980.6,
+      "high": 1171.6,
+      "games": 200,
+      "player_id": "net:917fe5234a3f:A"
+    },
+    "Zero weights, with search": {
+      "elo": 1068.6,
+      "low": 944.4,
+      "high": 1149.9,
+      "games": 200,
+      "player_id": "net:f5674dd5db0a:B:d2"
+    },
+    "Random weights, with search": {
+      "elo": 1150.8,
+      "low": 1064.1,
+      "high": 1215.4,
+      "games": 200,
+      "player_id": "net:4a92ab36028d:B:d2"
+    },
+    "Trained 13k net, with search": {
+      "elo": 1732.2,
+      "low": 1684.0,
+      "high": 1772.2,
+      "games": 200,
+      "player_id": "net:9233bb3dae6b:B:d2"
+    },
+    "Trained 13k net, no search": {
+      "elo": 917.8,
+      "low": 720.4,
+      "high": 1035.5,
+      "games": 200,
+      "player_id": "net:9233bb3dae6b:A"
+    },
+    "Trained 100k net, with search": {
+      "elo": 1699.9,
+      "low": 1653.5,
+      "high": 1746.8,
+      "games": 200,
+      "player_id": "net:4944862f30b3:B:d2"
+    },
+    "PURE NET best Neon 0029, depth 1": {
+      "elo": 1798.4,
+      "low": 1753.7,
+      "high": 1845.1,
+      "games": 200,
+      "player_id": "open:neon-open-0029-1d9517f37693:src@d1"
+    },
+    "PURE NET best Fable 1006, depth 1": {
+      "elo": 1719.7,
+      "low": 1669.9,
+      "high": 1773.0,
+      "games": 200,
+      "player_id": "open:fable-open-1006-736d69c3f0a6:src@d1"
+    },
+    "PURE NET best Astra 0025, depth 1": {
+      "elo": 1747.1,
+      "low": 1694.3,
+      "high": 1792.8,
+      "games": 200,
+      "player_id": "open:astra-open-0025-a92ac82553b4:src@d1"
+    },
+    "PURE NET best Neon 0029, static eval only": {
+      "elo": 1170.3,
+      "low": 1067.1,
+      "high": 1248.4,
+      "games": 200,
+      "player_id": "open:neon-open-0029-1d9517f37693:src@static"
+    },
+    "PURE NET best Fable 1006, static eval only": {
+      "elo": 1161.3,
+      "low": 1051.4,
+      "high": 1234.4,
+      "games": 200,
+      "player_id": "open:fable-open-1006-736d69c3f0a6:src@static"
+    },
+    "FINAL Neon 0029, 8 CPUs, final book": {
+      "elo": 3152.3,
+      "low": 3017.4,
+      "high": 3325.0,
+      "games": 400,
+      "player_id": "open:neon-open-0029-1d9517f37693:src@10+0.1x8t#final"
+    },
+    "FINAL Fable 1006, 8 CPUs, final book": {
+      "elo": 3058.4,
+      "low": 2923.1,
+      "high": 3239.3,
+      "games": 400,
+      "player_id": "open:fable-open-1006-736d69c3f0a6:src@10+0.1x8t#final"
+    },
+    "FINAL Astra 0025, 8 CPUs, final book": {
+      "elo": 2715.3,
+      "low": 2570.1,
+      "high": 2887.5,
+      "games": 400,
+      "player_id": "open:astra-open-0025-a92ac82553b4:src@10+0.1x8t#final"
+    }
+  },
+  "stockfish": {
+    "sf:1320@10+0.1": 1673.3,
+    "sf:1500@10+0.1": 1927.3,
+    "sf:1600@10+0.1": 2030.2,
+    "sf:1700@10+0.1": 1971.2,
+    "sf:1900@10+0.1": 2138.4,
+    "sf:2000@10+0.1": 2282.0,
+    "sf:2100@10+0.1": 2265.2,
+    "sf:2300@10+0.1": 2400.9,
+    "sf:2400@10+0.1": 2450.6,
+    "sf:2500@10+0.1": 2456.7,
+    "sf:2600@10+0.1": 2609.7,
+    "sf:2700@10+0.1": 2755.9,
+    "sf:2800@10+0.1": 2892.1,
+    "sf:2900@10+0.1": 2991.3,
+    "sf:3000@10+0.1": 3085.4,
+    "sf:3100@10+0.1": 3182.1,
+    "sf:3190@10+0.1": 3264.9
+  }
+}
