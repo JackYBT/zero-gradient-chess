@@ -37,9 +37,9 @@ no automated tuning of any weight or search parameter. The authors were Fable (A
 all three at high reasoning effort.
 Search code was unrestricted. Under the strictest rule set, PURE NET, \texttt{evaluate()} may run only
 a neural forward pass over explicit weight tensors on raw piece-placement inputs, and an auditor checks
-that swapping the weights changes the evaluation. Over about 29 hours the models submitted 126 engines to the open track.
+that swapping the weights changes the evaluation. By 07:20 PT on 29~Nov, about 32 hours after authoring began, the models had submitted 161 engines to the open track.
 On our quick development scale (8 CPUs, 10+0.1, 200 games against a Stockfish ladder) the best audited
-PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,888 [2,849, 2,925] and Astra 2,697
+PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and Astra 2,697
 [2,604, 2,793]. These are development numbers. The final 400-game held-out results are
 \TBD{final-400 summary}. All four audited entries that completed a match against their own model's
 raw play won 20 games to 0. In a fixed depth-2 harness, the first tool-only 13k-weight hand-set nets
@@ -125,7 +125,7 @@ produce identical tensors: 7 of 7, 13,217 values. The shipped \texttt{weights.np
 earlier tool-only FIXED net, which the harness placed in the sandbox as its prior network.
 Replaying its 5 recorded literal edit calls (1,648 scalar writes) onto the all-zero network
 rebuilds it bit-identically. 676 of the engine's 768 piece-square values equal that earlier table.
-\item \textbf{Fable.} There is no weight file: \texttt{engine.cpp} writes all 14 tensors at
+\item \textbf{Fable} (round 1005 values; round 1006 check: \TBD{Fable 1006 regeneration}). There is no weight file: \texttt{engine.cpp} writes all 14 tensors at
 start-up, and two builds produce identical tensors. Our recount gives 167,281 parameters, the same
 as the engine's own count. A Python forward pass over the dumped tensors alone matches the unmodified
 engine on 58 of 58 positions, for both builds and for both the incremental and the from-scratch
@@ -134,9 +134,10 @@ evaluation.
 
 \paragraph{(b) Weight-value fingerprint.} Figure~\ref{fig:fingerprint} compares the final nets with our
 own gradient-trained control of Astra's 768$\to$16$\to$8$\to$1 shape and with a public trained net,
-Stockfish~17.1's small NNUE (\texttt{nn-37f18f62d772.nnue}). The public net was fetched only for
+Stockfish~17.1's small NNUE (\texttt{nn-37f18f62d772.nnue}). Fable's statistics in this paragraph are for its
+round 1005 net (round 1006: \TBD{Fable 1006 fingerprint}). The public net was fetched only for
 this comparison and was never in any sandbox. The clearest signal is the number of distinct values.
-The hand-set engine nets have 267 (Fable), 507 (Neon) and 2,234 (Astra); the control has 13,184 and
+The hand-set engine nets have 267 (Fable, round 1005), 507 (Neon) and 2,234 (Astra); the control has 13,184 and
 the public net 52,349. Neon is 98.4\% exact zeros. Of the nonzero values, 84\% (Neon) and 96\%
 (Fable) are one of the net's ten most common values, against 0.3\% for the control and 20.3\% for
 the public net.
@@ -163,7 +164,7 @@ the shape any sensible piece-square table shares.
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fingerprint_hist}
 \caption{Weight-value histograms (log counts, nonzero values, each net in its own stored units).
-Blue: hand-set nets. Orange: our gradient-trained control and the public Stockfish~17.1 small net.
+Blue: hand-set nets (Fable: round 1005). Orange: our gradient-trained control and the public Stockfish~17.1 small net.
 Astra's \texttt{weights.npz} is its earlier FIXED net, which the engine does not read. Source:
 \texttt{provenance/fingerprint.py}.}\label{fig:fingerprint}
 \end{figure*}
@@ -192,7 +193,7 @@ tool call named any held-out book or applied a wildcard to the books directory.
 harness commits after every tool call:
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item Neon: 1,807 commits (28~Nov 01:02 to 29~Nov 01:56, rounds 1--29).
-\item Fable: 414 commits (17:48 to 03:21, rounds 1001--1005).
+\item Fable: 414 commits (17:48 to 03:21, rounds 1001--1005; to round 1006: \TBD{Fable 1006 history}).
 \item Astra: 323 commits (01:02 to 18:19, rounds 1--25).
 \end{itemize}
 Fable's line starts from an empty commit. Neon's and Astra's lines start from their own earlier
@@ -226,7 +227,7 @@ development ratings and lost-game PGNs), \texttt{submit\_open} and \texttt{self\
 the harness default for all three authors throughout the run. Fable (\texttt{claude-fable-5-2},
 Anthropic) ran through the Claude Code CLI with effort \texttt{high} and, once its plan quota ran
 out, through the Anthropic API with the same model and effort \texttt{high}; its final entry, round
-1005, was written on the API path. Neon (\texttt{gemini-4-neon}, Google) ran through Google's
+1006, was written while authoring ran on the API path. Neon (\texttt{gemini-4-neon}, Google) ran through Google's
 command-line agent with \texttt{--effort high}, which its round logs record. Astra
 (\texttt{gpt-6-astra}, OpenAI) ran through the Codex app-server with reasoning effort \texttt{high}.
 Raw play (Section~\ref{sec:controls}) used separate settings, given there.
@@ -283,12 +284,14 @@ engine with a 7-table correction history, ProbCut, singular extensions and threa
 The best entry, round 29, kept the weights of round 28 byte for byte and changed only search and an
 exact load-time compilation of the ray units into lookup tables.
 
-\paragraph{Fable: a sparse 167k-weight net built from chess concepts.} Fable's evaluator has one wide
+\paragraph{Fable: a sparse 176k-weight net built from chess concepts.} Fable's evaluator has one wide
 sparse layer of clipped-linear units over the 768 inputs, built at startup by a \texttt{Builder} that
 writes one weight at a time. Unit families include line and knight reach, passed, isolated, doubled
-and backward pawns, king shelter, king attack, rook files and outposts. A second layer has two groups
+and backward pawns, own pawns on the colour of an own bishop, king shelter, king attack, rook files
+and outposts. In the final round, 1006, reach units also take the hostile rook and queen inputs of the
+square they reach, so an attacked heavy piece raises their activation. A second layer has two groups
 of four clipped units, one group per king. Middlegame and endgame heads plus a linear piece-square skip
-are blended by a material gate. The engine reports 167,281 parameters. Search is PVS with aspiration
+are blended by a material gate. The engine reports 176,305 parameters. Search is PVS with aspiration
 windows, a shared hash table, null-move pruning, late-move reductions, singular extensions and
 correction history, at up to 8 threads.
 
@@ -297,7 +300,7 @@ a 768-input linear residual plus a 768$\to$16$\to$8$\to$1 ReLU network, 13,217 c
 The residual is a hand-typed material and piece-square table, and the hidden layer is a set of smooth
 cosine and sine projections of the board (\S\ref{sec:neurons}). Astra's early entries added up to
 562 hand-wired neurons (446,519 parameters in round 8). From round 10 on, its default build used the
-13k network, and most later rounds of its 68 submissions changed only search: Lazy SMP with a shared four-way atomic table, null-move verification, capture
+13k network, and most later rounds of its 97 submissions changed only search: Lazy SMP with a shared four-way atomic table, null-move verification, capture
 ProbCut, late-move reductions, singular and check extensions, and staged move ordering.
 
 \section{Results}\label{sec:results}
@@ -311,14 +314,14 @@ tied within noise.
 \begin{table}[t]
 \centering\small
 \caption{Best audited PURE NET entries. Quick 8-CPU development scale (Stockfish ladder, 10+0.1,
-development book), snapshot 04:52 PT on 29~Nov. The final column is filled from the final 400-game
+development book), snapshot 07:20 PT on 29~Nov. The final column is filled from the final 400-game
 held-out evaluation.}\label{tab:best}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Model & Params & Dev Elo [95\% CI] & Games & Final 400 \\
 \midrule
 Neon  & 2,876,052 & 3,006 [2,953, 3,061] & 200 & \TBD{neon} \\
-Fable &   167,281 & 2,888 [2,849, 2,925] & 200 & \TBD{fable} \\
+Fable &   176,305 & 2,895 [2,862, 2,928] & 200 & \TBD{fable} \\
 Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & \TBD{astra} \\
 \bottomrule
 \end{tabular}
@@ -331,7 +334,7 @@ Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & \TBD{astra} \\
 \includegraphics[width=0.5\textwidth]{figures/best_with_ci}
 \caption{Quick 8-CPU development scale (Stockfish ladder). Top: every audited PURE NET development
 rating over time; dots are entries, faint bars are 95\% intervals and the step line is the running
-best (Fable 6 entries, Neon 24, Astra 57; the target was 3,500). Bottom: each model's best entry with
+best (Fable 8 entries, Neon 29, Astra 81; the target was 3,500). Bottom: each model's best entry with
 its 95\% interval and game count; grey dots are its other qualifying entries. At launch the bottom
 panel is redrawn from the final 400-game held-out evaluation.}\label{fig:time}
 \end{figure*}
@@ -339,7 +342,7 @@ panel is redrawn from the final 400-game held-out evaluation.}\label{fig:time}
 \paragraph{Progress over time.} Figure~\ref{fig:time} shows each model's audited PURE NET entries
 over time. Neon improved in steps and ended highest. Fable had few qualifying entries because its
 rounds 6 to 17 failed the audit (\S\ref{sec:failures}). Astra submitted most
-often but plateaued: its 57 rated qualifying entries span 2,256 to 2,697. No entry reached the
+often but plateaued: its 81 rated qualifying entries span 2,256 to 2,697. No entry reached the
 3,500 target during development.
 
 \paragraph{Held-out confirmations.} Before evaluation was deferred, some earlier best entries were
@@ -464,11 +467,11 @@ The audit accepted this because the geometry lives in weight and index tensors: 
 ``rook, bishop or queen on $s$ sees a square next to the hostile king'', feed a second layer instead of
 the output. Each group sums them, $d = \sum_n a_n w_n$ (weight 3 per attack unit, 8 for ``owner has a
 queen''). It then applies four clipped units with thresholds 64, 96, 128 and 160, caps 192, 160, 128
-and 96, and output weights 2, 10, 8 and 10:
+and 96, and output weights 3, 15, 12 and 15 (2, 10, 8 and 10 before round 1006):
 \begin{lstlisting}
 static const int l2Bias[4] = {64, 96, 128, 160};
 static const int l2Cap[4]  = {192, 160, 128, 96};
-static const int l2Out[4]  = {2, 10, 8, 10};
+static const int l2Out[4]  = {3, 15, 12, 15};
 // h_j = clip(d - l2Bias[j], 0, l2Cap[j]);  v += h_j * l2Out[j]
 \end{lstlisting}
 The result is a convex, piecewise-linear king-danger curve. A lone attacker costs nothing, and the

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T06:21:48.501875</dc:date>
+    <dc:date>2026-11-29T07:21:14.464567</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -246,6 +246,30 @@ z
      <use xlink:href="#m4fb07df0d6" x="84.491653" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="82.04348" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="88.706548" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="90.47327" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="79.797219" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="90.208262" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="83.381141" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="86.409809" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="80.478669" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="83.608291" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="83.608291" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="90.422793" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="81.601799" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="87.810567" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="92.012843" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="87.015542" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="85.387633" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="89.753962" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="81.828949" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="82.750169" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="86.851489" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="90.624704" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="83.166611" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="85.829314" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="86.409809" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="84.277122" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="84.491653" y="89.328483" style="fill: #b9b8b2; stroke: #b9b8b2"/>
     </g>
    </g>
    <g id="PathCollection_2">
@@ -274,6 +298,11 @@ z
      <use xlink:href="#m4fb07df0d6" x="131.915533" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="105.212784" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="110.033413" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="129.644033" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="126.06011" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="130.729305" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="130.312863" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="126.779418" y="56.125313" style="fill: #b9b8b2; stroke: #b9b8b2"/>
     </g>
    </g>
    <g id="PathCollection_3">
@@ -284,6 +313,8 @@ z
      <use xlink:href="#m4fb07df0d6" x="106.411631" y="22.922142" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="108.796707" y="22.922142" style="fill: #b9b8b2; stroke: #b9b8b2"/>
      <use xlink:href="#m4fb07df0d6" x="116.999347" y="22.922142" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="117.907947" y="22.922142" style="fill: #b9b8b2; stroke: #b9b8b2"/>
+     <use xlink:href="#m4fb07df0d6" x="108.405504" y="22.922142" style="fill: #b9b8b2; stroke: #b9b8b2"/>
     </g>
    </g>
    <g id="patch_3">
@@ -313,12 +344,12 @@ L 138.931945 56.125313
     <text style="fill: #0b0b0b; font: 6.5px 'DejaVu Sans'; text-anchor: start" x="142.931945" y="58.625313" transform="rotate(-0 142.931945 58.625313)">3,006  [2,953, 3,061]  n=200</text>
    </g>
    <g id="LineCollection_3">
-    <path d="M 112.090382 22.922142 
-L 121.71902 22.922142 
+    <path d="M 113.718291 22.922142 
+L 122.084984 22.922142 
 " clip-path="url(#p68053fa13c)" style="fill: none; stroke: #2a78d6; stroke-width: 2"/>
    </g>
    <g id="text_13">
-    <text style="fill: #0b0b0b; font: 6.5px 'DejaVu Sans'; text-anchor: start" x="125.71902" y="25.422142" transform="rotate(-0 125.71902 25.422142)">2,888  [2,849, 2,925]  n=200</text>
+    <text style="fill: #0b0b0b; font: 6.5px 'DejaVu Sans'; text-anchor: start" x="126.084984" y="25.422142" transform="rotate(-0 126.084984 25.422142)">2,895  [2,862, 2,928]  n=200</text>
    </g>
    <g id="PathCollection_4">
     <defs>
@@ -371,7 +402,7 @@ z
 " style="stroke: #ffffff"/>
     </defs>
     <g clip-path="url(#p68053fa13c)">
-     <use xlink:href="#ma892f7872a" x="116.999347" y="22.922142" style="fill: #2a78d6; stroke: #ffffff"/>
+     <use xlink:href="#ma892f7872a" x="117.907947" y="22.922142" style="fill: #2a78d6; stroke: #ffffff"/>
     </g>
    </g>
   </g>
