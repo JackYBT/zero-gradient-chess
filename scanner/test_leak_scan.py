@@ -61,6 +61,9 @@ class LeakScanTest(unittest.TestCase):
         import zlib
         noise = bytes(range(256)) * 4 + b"\x00 Zq \x00"
         self.assertEqual(self.scan({"blob.bin": noise}, "cs:Zq\n"), set())
+        compressed_run = b"\x00\x01ZK;8_Zq\x00\x02"
+        self.assertEqual(self.scan({"blob.bin": compressed_run}, "cs:Zq\n"), set())
+        self.assertEqual(self.scan({"note.txt": b"ZK;8_Zq"}, "cs:Zq\n"), {"term"})
         pdf = b"%PDF-1.5\n1 0 obj\nstream\n" + zlib.compress(f"(made in {HOME})".encode()) + b"\nendstream\n"
         self.assertEqual(self.scan({"paper.pdf": pdf}), {"path"})
 

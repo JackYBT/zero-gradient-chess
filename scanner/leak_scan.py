@@ -90,6 +90,12 @@ def term_hash(term: str, case_sensitive: bool) -> str:
     return ("s:" if case_sensitive else "i:") + hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+# Terms shorter than this are not matched inside binary data: random printable runs in compressed
+# streams contain short tokens by chance.
+MIN_BINARY_TERM_LENGTH = 4
+SHORT_TERM_HASHES: set[str] = set()
+
+
 def load_terms(path: Path) -> set[str]:
     hashes: set[str] = set()
     for raw in path.read_text(encoding="utf-8").splitlines():
@@ -97,10 +103,14 @@ def load_terms(path: Path) -> set[str]:
         if not line or line.startswith("#"):
             continue
         if line.startswith("cs:"):
-            hashes.add(term_hash(line[3:], True))
+            found = {term_hash(line[3:], True)}
+            short = len(line[3:]) < MIN_BINARY_TERM_LENGTH
         else:
-            hashes.add(term_hash(line, False))
-            hashes.update(term_hash(variant, False) for variant in term_variants(line))
+            found = {term_hash(line, False)} | {term_hash(variant, False) for variant in term_variants(line)}
+            short = len(line) < MIN_BINARY_TERM_LENGTH
+        hashes |= found
+        if short:
+            SHORT_TERM_HASHES.update(found)
     return hashes
 
 
@@ -174,6 +184,16 @@ PRINTABLE_RUN = re.compile(rb"[\x20-\x7e]{6,}")
 PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.DOTALL)
 
 
+def is_binary(data: bytes) -> bool:
+    if b"\x00" in data[:8192]:
+        return True
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return True
+    return False
+
+
 def decode(data: bytes) -> str:
     """Text as text; binary data as its printable runs (like `strings`), so random bytes do not
     produce token matches. Compressed PDF streams are inflated and added."""
@@ -215,9 +235,14 @@ def scan_file(path: Path, label: str, hashes: set[str]) -> list[Hit]:
     if members is not None:
         for name, data in members:
             hits.extend(scan_text(f"{label}!{name} (member name)", name, hashes))
-            hits.extend(scan_text(f"{label}!{name}", decode(data), hashes))
+            hits.extend(scan_text(f"{label}!{name}", decode(data), binary_terms(data, hashes)))
         return hits
-    return hits + scan_text(label, decode(path.read_bytes()), hashes)
+    data = path.read_bytes()
+    return hits + scan_text(label, decode(data), binary_terms(data, hashes))
+
+
+def binary_terms(data: bytes, hashes: set[str]) -> set[str]:
+    return hashes - SHORT_TERM_HASHES if is_binary(data) else hashes
 
 
 def git_metadata(root: Path) -> str:
