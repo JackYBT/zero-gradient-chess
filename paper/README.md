@@ -38,26 +38,15 @@ At launch, replace both files with the final versions (`results/leaderboard/prog
 verdicts in `results/design-verdicts/`) and rebuild. Then check every number in the text against
 the new data: the best entries, the entry counts in the Figure 2 caption, and the Astra range in §6.
 
-## Placeholders to fill at launch
+## Placeholders
 
-The final 400-game results were filled at 07:24 PT on 29 Nov 2026 (build with
-`FINAL_SINCE="2026-11-29 07:16:00"`).
-
-Each placeholder is a `\TBD{...}` in `paper.tex`. It renders as bold `[TBD: ...]` in both outputs.
-
-| Placeholder | Where | What to put |
-|---|---|---|
-| `\TBD{final Lichess-anchored ratings}` | §6, Lichess-anchored | Final Maia-anchored refit of the final entries, if run |
-| `\TBD{final head-to-head, if run}` | §7, raw play | Final entries vs their own model's raw play, or delete the sentence |
-| `\TBD{final cost}` | Table 4 | Final total spend including the held-out evaluation (provider-billed where available) |
-| `\TBD{repository URL}` | Availability | Public repository URL |
-| `\TBD{Lichess bot URL}` | Availability | Lichess bot profile URL |
+All placeholders are filled (29 Nov 2026, 07:40 PT). The final 400-game results were filled from
+the leaderboard at 07:24 PT; build with `FINAL_SINCE="2026-11-29 07:16:00"` to keep Figure 2's
+lower panel on the final evaluation. The Lichess-anchored refit of the final entries is described
+as pending in §6; add it there when it lands.
 
 Before launch, also:
 
-- Update the snapshot times and the development numbers in the Abstract, §6 and Table 1 if newer
-  entries beat the current bests.
-- Update Table 4 from the ledgers: the Fable authoring and Cloud CPU rows grow while authoring runs.
 - Rerun the leak scanner over `paper/`.
-- `paper.tex` line 181 (the "How it was run" paragraph) names Parfit on purpose. It must say "the vision
+- `paper.tex` line 252 (the "How it was run" paragraph) names Parfit on purpose. It must say "the vision
   and workflow Parfit is building" and must never say or imply that Parfit ran this. The scanner exception covers only that line.

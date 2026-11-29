@@ -15642,7 +15642,7 @@ evaluation.</caption>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T07:33:53.250964</dc:date>
+    <dc:date>2026-11-29T07:40:46.290824</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -16667,7 +16667,7 @@ L 477.960175 65.28802
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T07:33:53.615734</dc:date>
+    <dc:date>2026-11-29T07:40:46.686549</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -17111,8 +17111,8 @@ chosen; Astra’s 100-game development rating fell the most.</p>
 PT on 28 Nov, 400 games per entry, 150 bootstrap resamples) placed the
 PURE NET bests of that time at: Fable 1001, 2,948 [2,860, 3,072]; Fable
 round 5, 2,946 [2,860, 3,050]; Neon 13, 2,929 [2,853, 3,040]. The
-current best entries have no Lichess-anchored rating yet:
-<strong>[TBD: final Lichess-anchored ratings]</strong>.</p>
+Lichess-anchored refit of the three final entries is pending and will be
+added to the repository.</p>
 <h2 data-number="7" id="sec:controls"><span class="header-section-number">7</span> Controls</h2>
 <h5 class="unnumbered" id="zero-random-and-material-only-weights.">Zero,
 random and material-only weights.</h5>
@@ -17203,8 +17203,9 @@ Astra’s round-2 entries used the same 13,217 hand-set weights as their
 FIXED nets, inside the authors’ own C++ search. In contrast, the FIXED
 harness alone was not clearly stronger than raw play: Astra’s FIXED net
 with depth-2 search scored 2 wins, 3 draws and 5 losses in 10 games
-against raw Astra before that match was paused. For the final entries:
-<strong>[TBD: final head-to-head, if run]</strong>.</p>
+against raw Astra before that match was paused. No head-to-head was run
+on the three final entries; the measured head-to-heads are the earlier
+20-game sets in Table <a href="#tab:h2h" data-reference-type="ref" data-reference="tab:h2h">3</a>.</p>
 <table id="tab:h2h">
 <caption>Head-to-head: audited PURE NET entries against their own
 model’s raw play, 20 games, development book. The Elo lead is the 95%
@@ -17366,12 +17367,12 @@ stopped both Fable authoring lines for a time on 29 Nov. A self-test
 dispatch bug hid queued jobs for about an hour after the tool
 launched.</p>
 <h2 data-number="10" id="sec:cost"><span class="header-section-number">10</span> Cost</h2>
-<p>Table <a href="#tab:cost" data-reference-type="ref" data-reference="tab:cost">4</a> reports only what the ledgers show at
-the snapshot. Authoring and raw play on subscription plans have no
+<p>Table <a href="#tab:cost" data-reference-type="ref" data-reference="tab:cost">4</a> reports only what the ledgers show as of
+29 Nov 07:40 PT. Authoring and raw play on subscription plans have no
 metered cost, and we do not estimate one.</p>
 <table id="tab:cost">
-<caption>Spend recorded in the project’s ledgers (USD), snapshot
-29 Nov.</caption>
+<caption>Spend recorded in the project’s ledgers (USD), as of 29 Nov
+07:40 PT.</caption>
 <thead>
 <tr>
 <th style="text-align: left;">Item</th>
@@ -17380,9 +17381,9 @@ metered cost, and we do not estimate one.</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Fable authoring, API after plan quota (455
-settled calls, to 04:48 PT)</td>
-<td style="text-align: right;">412.30</td>
+<td style="text-align: left;">Fable authoring, API after plan quota (578
+settled calls; last call 05:45 PT)</td>
+<td style="text-align: right;">565.47</td>
 </tr>
 <tr>
 <td style="text-align: left;">Fable raw play, API (40.18 settled + 4.04
@@ -17406,19 +17407,14 @@ PT</td>
 <td style="text-align: right;">229.74</td>
 </tr>
 <tr>
-<td style="text-align: left;">Cloud CPU, harness ledger upper bound to
-04:52 PT</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>1,482.86</td>
+<td style="text-align: left;">Cloud CPU, harness ledger, settled upper
+bound (includes the final evaluation’s 34.16)</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>2,586.21</td>
 </tr>
 <tr>
-<td style="text-align: left;">Cloud CPU, final 400-game evaluation of
-the three entries (settled)</td>
-<td style="text-align: right;">34.16</td>
-</tr>
-<tr>
-<td style="text-align: left;">Final total including the held-out
-evaluation</td>
-<td style="text-align: right;"><strong>[TBD: final cost]</strong></td>
+<td style="text-align: left;">Total recorded (API settled + cloud upper
+bound; Neon credits not included)</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>3,195.90</td>
 </tr>
 </tbody>
 </table>
@@ -17491,14 +17487,14 @@ could see it too. Of the three final entries, only Fable’s round 1006
 25 (18:19 PT on 28 Nov) predate it.</p>
 <h2 class="unnumbered" id="availability">Availability</h2>
 <p>Code, weights, STRATEGY notes, audit verdicts and leaderboard data:
-<strong>[TBD: repository URL]</strong>. In the repository,
-<code>authors/&lt;model&gt;/&lt;entry&gt;/</code> holds each best
-entry’s source, STRATEGY note and audit and rating record;
+<a href="https://github.com/JackYBT/zero-gradient-chess" class="uri">https://github.com/JackYBT/zero-gradient-chess</a>. In the
+repository, <code>authors/&lt;model&gt;/&lt;entry&gt;/</code> holds each
+best entry’s source, STRATEGY note and audit and rating record;
 <code>results/design-verdicts/</code> holds every verdict; and
 <code>results/leaderboard/</code> holds the progress and rating files.
-The held-out opening books are withheld until the final evaluation. A
-live bot running the best PURE NET engine: <strong>[TBD: Lichess bot
-URL]</strong>.</p>
+The held-out opening books are published in <code>harness/books/</code>
+now that the final evaluation is done. A live bot running the best PURE
+NET engine: <a href="https://lichess.org/@/ZeroGradient" class="uri">https://lichess.org/@/ZeroGradient</a>.</p>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-ahmed2026weightspace" class="csl-entry" role="listitem">
 Ahmed, Nazmus Sakib. 2026. <em>Can an <span>LLM</span> Actually Reason

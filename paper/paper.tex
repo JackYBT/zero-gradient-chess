@@ -19,8 +19,6 @@
   xleftmargin=0pt,aboveskip=0.6ex,belowskip=0.6ex}
 \setlength{\parskip}{0.25ex}
 
-% Placeholder for numbers that exist only after the final held-out evaluation.
-\newcommand{\TBD}[1]{\textbf{[TBD:~#1]}}
 
 \title{\sffamily\bfseries Hand-Written Neural Chess: Three LLMs Set Every Weight by Hand}
 \author{Technical report, draft of 29 November 2026}
@@ -361,7 +359,7 @@ ratings is chosen; Astra's 100-game development rating fell the most.
 \paragraph{Lichess-anchored.} The last Lichess-anchored refit before evaluation was deferred (22:14 PT
 on 28~Nov, 400 games per entry, 150 bootstrap resamples) placed the PURE NET bests of that time at:
 Fable 1001, 2,948 [2,860, 3,072]; Fable round 5, 2,946 [2,860, 3,050]; Neon 13, 2,929 [2,853, 3,040].
-The current best entries have no Lichess-anchored rating yet: \TBD{final Lichess-anchored ratings}.
+The Lichess-anchored refit of the three final entries is pending and will be added to the repository.
 
 \section{Controls}\label{sec:controls}
 \paragraph{Zero, random and material-only weights.} The controls ran in the FIXED harness (the
@@ -412,7 +410,8 @@ before a forfeit, matching the benchmark's protocol. Every completed match was a
 Astra's round-2 entries used the same 13,217 hand-set weights as their FIXED nets, inside the authors'
 own C++ search. In contrast, the FIXED harness alone was not clearly stronger than raw play: Astra's
 FIXED net with depth-2 search scored 2 wins, 3 draws and 5 losses in 10 games against raw Astra before
-that match was paused. For the final entries: \TBD{final head-to-head, if run}.
+that match was paused. No head-to-head was run on the three final entries; the measured head-to-heads
+are the earlier 20-game sets in Table~\ref{tab:h2h}.
 
 \begin{table}[t]
 \centering\small
@@ -512,25 +511,24 @@ both Neon lines. API credit exhaustion stopped both Fable authoring lines for a 
 self-test dispatch bug hid queued jobs for about an hour after the tool launched.
 
 \section{Cost}\label{sec:cost}
-Table~\ref{tab:cost} reports only what the ledgers show at the snapshot. Authoring and raw play on
+Table~\ref{tab:cost} reports only what the ledgers show as of 29~Nov 07:40 PT. Authoring and raw play on
 subscription plans have no metered cost, and we do not estimate one.
 
 \begin{table}[t]
 \centering\small
-\caption{Spend recorded in the project's ledgers (USD), snapshot 29~Nov.}\label{tab:cost}
+\caption{Spend recorded in the project's ledgers (USD), as of 29~Nov 07:40 PT.}\label{tab:cost}
 \begin{tabular}{@{}p{0.62\columnwidth}r@{}}
 \toprule
 Item & USD \\
 \midrule
-Fable authoring, API after plan quota (455 settled calls, to 04:48 PT) & 412.30 \\
+Fable authoring, API after plan quota (578 settled calls; last call 05:45 PT) & 565.47 \\
 Fable raw play, API (40.18 settled + 4.04 unresolved reservations) & 44.22 \\
 Astra authoring and raw play (Codex subscription) & no metered spend \\
 Neon authoring (subscription, then provider AI credits from 23:57 PT on 28~Nov; usage not exposed in USD) & unknown \\
 Cloud CPU, billed by the provider to 02:00 PT & 229.74 \\
-Cloud CPU, harness ledger upper bound to 04:52 PT & $\le$1,482.86 \\
-Cloud CPU, final 400-game evaluation of the three entries (settled) & 34.16 \\
+Cloud CPU, harness ledger, settled upper bound (includes the final evaluation's 34.16) & $\le$2,586.21 \\
 \midrule
-Final total including the held-out evaluation & \TBD{final cost} \\
+Total recorded (API settled + cloud upper bound; Neon credits not included) & $\le$3,195.90 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -590,12 +588,13 @@ Fable's round 1006 (last commit 05:38 PT) came after the note. It grew modestly,
 values. Neon's round 29 (01:56 PT) and Astra's round 25 (18:19 PT on 28~Nov) predate it.
 
 \section*{Availability}
-Code, weights, STRATEGY notes, audit verdicts and leaderboard data: \TBD{repository URL}. In the
+Code, weights, STRATEGY notes, audit verdicts and leaderboard data:
+\url{https://github.com/JackYBT/zero-gradient-chess}. In the
 repository, \texttt{authors/<model>/<entry>/} holds each best entry's source, STRATEGY note and audit
 and rating record; \texttt{results/design-verdicts/} holds every verdict; and
-\texttt{results/leaderboard/} holds the progress and rating files. The held-out opening books are
-withheld until the final evaluation. A live bot
-running the best PURE NET engine: \TBD{Lichess bot URL}.
+\texttt{results/leaderboard/} holds the progress and rating files. The held-out opening books
+are published in \texttt{harness/books/} now that the final evaluation is done. A live bot running the
+best PURE NET engine: \url{https://lichess.org/@/ZeroGradient}.
 
 \small
 \bibliographystyle{plainnat}
