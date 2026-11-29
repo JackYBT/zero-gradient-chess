@@ -14,5 +14,6 @@ PANDOC="${PANDOC:-pandoc}"
   --bibliography=refs.bib --default-image-extension=svg --lua-filter=html-filter.lua --math-method=mathml \
   --metadata title="Hand-Written Neural Chess: Three LLMs Set Every Weight by Hand" \
   --css=html.css -o paper.html
+"$PYTHON" inline_svg.py paper.html
 rm -f paper.log paper.aux paper.bbl paper.blg paper.out
 echo "built paper.pdf and paper.html"

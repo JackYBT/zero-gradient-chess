@@ -46,8 +46,8 @@ had higher point estimates than gradient-trained nets of the same shape on a Lic
 though only one interval clears them. Fable's strongest engines, which
 added hand-coded evaluation terms, failed the PURE NET audit. We describe the rules, the harness,
 what the hand-written neurons compute, the failures and the cost. A provenance section shows how anyone
-can check that the weights were written, not downloaded: \TBD{provenance headline: regeneration and
-fingerprint results}.
+can check that the weights were written, not downloaded. Each final net is rebuilt bit for bit from the
+author's own code, and no non-round value matches a public trained net exactly.
 \end{abstract}
 
 \section{Introduction}
@@ -106,46 +106,107 @@ evaluation deferred to one final pass.
 This is the first question a sceptical reader asks, and the one this report most needs to answer. We
 answer it with checks that anyone can rerun from the repository.
 
-\paragraph{(a) Bit-identical regeneration.} Each final entry's weights come from the author's own
-generator in its sandbox. Neon's numpy-only \texttt{make\_weights.py} writes \texttt{weights.npz}.
-Fable's engine has no weight file: a \texttt{Builder} writes every tensor at startup. Astra's
-\texttt{pure\_network.h} holds 768 literals plus the formulas of \texttt{initPure}. The check runs
-each generator from a clean checkout and compares per-tensor SHA-256 hashes with the submitted
-weights: \TBD{regeneration result per entry: tensors compared, hashes matched}
-(\texttt{provenance/reproduce.sh}, \texttt{provenance/REGENERATE.md}).
+\paragraph{(a) Bit-identical regeneration.} One command (\texttt{provenance/reproduce.sh}) copies
+each final entry to a temporary directory and runs the author's own generator or start-up code there. It then compares
+every tensor's name, type, shape and SHA-256 with what was shipped. The whole check takes about
+12 seconds. Evaluations are compared on 58 positions: 8 fixed FENs and the first 50 positions of the
+development book.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Neon.} \texttt{make\_weights.py} imports only \texttt{math}, \texttt{os} and
+\texttt{numpy}. It rebuilds all 41 tensors (2,876,052 values) bit-identically, and under Python 3.12
+the file hash matches too. Under Python 3.9 every tensor matches, but the zip headers differ. The
+engine, built from source and given only the regenerated file, matches the generator's reference
+forward pass on 58 of 58 positions.
+\item \textbf{Astra.} The engine does not read the \texttt{weights.npz} it ships with. Its net is
+built at start-up by \texttt{initPure()} in \texttt{pure\_network.h}, from a 768-value literal table,
+48 typed channel weights and a cosine/sine formula. Two builds (\texttt{-O3} and \texttt{-O0})
+produce identical tensors: 7 of 7, 13,217 values. The shipped \texttt{weights.npz} is Astra's own
+earlier tool-only FIXED net, which the harness placed in the sandbox as its prior network.
+Replaying its 5 recorded literal edit calls (1,648 scalar writes) onto the all-zero network
+rebuilds it bit-identically. 676 of the engine's 768 piece-square values equal that earlier table.
+\item \textbf{Fable.} There is no weight file: \texttt{engine.cpp} writes all 14 tensors at
+start-up, and two builds produce identical tensors. Our recount gives 167,281 parameters, the same
+as the engine's own count. A Python forward pass over the dumped tensors alone matches the unmodified
+engine on 58 of 58 positions, for both builds and for both the incremental and the from-scratch
+evaluation.
+\end{itemize}
 
-\paragraph{(b) Weight-value fingerprint.} Hand-set nets and trained nets look different at the level of
-individual values (Figure~\ref{fig:fingerprint}). We compare the final entries with a public trained
-Stockfish NNUE net, fetched only for this comparison and never placed in a sandbox, and with our own
-gradient-trained control. Share of exact zeros: \TBD{zero share per net}. Share of round values:
-\TBD{round-value share per net}. Distinct values: \TBD{distinct-value count per net}. Against the public
-net, the Kolmogorov--Smirnov distance, the maximum correlation and the share of exactly equal values
-are \TBD{KS, max correlation, exact-equal share}.
+\paragraph{(b) Weight-value fingerprint.} Figure~\ref{fig:fingerprint} compares the final nets with our
+own gradient-trained control of Astra's 768$\to$16$\to$8$\to$1 shape and with a public trained net,
+Stockfish~17.1's small NNUE (\texttt{nn-37f18f62d772.nnue}). The public net was fetched only for
+this comparison and was never in any sandbox. The clearest signal is the number of distinct values.
+The hand-set engine nets have 267 (Fable), 507 (Neon) and 2,234 (Astra); the control has 13,184 and
+the public net 52,349. Neon is 98.4\% exact zeros. Of the nonzero values, 84\% (Neon) and 96\%
+(Fable) are one of the net's ten most common values, against 0.3\% for the control and 20.3\% for
+the public net.
 
-\begin{figure}[t]
+The histograms alone are not conclusive, because piece-value clusters appear in trained nets too.
+Astra's engine net, built from a smooth formula, is the closest to the public net in distribution:
+its Kolmogorov--Smirnov distance is 0.11, against 0.46 for Neon, 0.72 for Fable and 0.78 for the
+control. Value statistics cannot tell it from a trained net; the regeneration in (a) is what clears
+it.
+
+Against the public net, no non-round value matches exactly. Non-round here means not a multiple of
+1/1024, and the public values are divided by Stockfish's quantisation scales first. The counts are
+0 of 321 for Neon, 0 of 12,224 for Astra and 0 of 13,159 for the control. Fable has no non-round
+values.
+
+Raw correlations with the public net's neurons are high, but a single textbook piece-value vector
+reaches the same level, so they measure material only. After subtracting each square-plane's mean,
+which removes piece values, the maximum $|r|$ against the public feature-transformer neurons is 0.85
+(Neon), 0.37 (Astra) and 0.86 (Fable). Shuffled copies of each net's own vectors reach 0.85, 0.19 and
+0.81. Against the public piece-square columns, every net, the control included, reaches 0.58 to 0.73,
+the shape any sensible piece-square table shares.
+
+\begin{figure*}[t]
 \centering
-\fbox{\parbox[c][1.3in][c]{0.9\columnwidth}{\centering \TBD{fingerprint figure from
-provenance/fingerprint\_hist.png}}}
-\caption{Weight-value histograms: hand-set nets versus a public trained Stockfish NNUE net and our
-gradient-trained control.}\label{fig:fingerprint}
-\end{figure}
+\includegraphics[width=0.92\textwidth]{figures/fingerprint_hist}
+\caption{Weight-value histograms (log counts, nonzero values, each net in its own stored units).
+Blue: hand-set nets. Orange: our gradient-trained control and the public Stockfish~17.1 small net.
+Astra's \texttt{weights.npz} is its earlier FIXED net, which the engine does not read. Source:
+\texttt{provenance/fingerprint.py}.}\label{fig:fingerprint}
+\end{figure*}
 
-\paragraph{(c) Isolation.} Authors worked in operating-system-enforced sandboxes with no network access
-and no reads outside their own directory and the harness source. The held-out books, other authors' work, engines and the
-evaluation opponents' weights were unreadable. Probes of all six sandboxes confirmed that network
-access, private files and the held-out openings were denied, and the static audit scan also flags any network code. The sandbox
-profile and the denied-network test are in \texttt{provenance/isolation/}: \TBD{isolation test
-summary}.
+\paragraph{(c) Isolation.} There were two layers. Every command an author ran (\texttt{run\_shell}
+and the harness's git operations) executed under a macOS \texttt{sandbox-exec} profile enforced by
+the kernel. The profile denies all network access: outbound, loopback, DNS and UDP. Reads are limited
+to the line's own sandbox, the harness source (minus its private directories and the held-out books),
+the Python install and system directories. Writes are limited to the sandbox. Files named
+\texttt{stockfish} or \texttt{*.nnue} are unreadable, and \texttt{curl} and \texttt{wget} cannot run.
+\texttt{read\_file} and \texttt{write\_file} enforce the same paths in the harness. A re-runnable probe
+passes 43 of 43 checks, and a receipt from 23:12 PT on 28~Nov records the denials in all six real
+sandboxes.
 
-\paragraph{(d) History.} Each author's git history runs from empty or zero weights to the final net,
-alongside condensed, scrubbed transcripts of the author turns, so a reader can watch the weights being
-written (\texttt{provenance/history/}): \TBD{commit counts and span per author}.
+The limit is the second layer. The model clients themselves ran outside the OS sandbox with network
+access, because they must reach their vendor. Their built-in web, shell and file tools were disabled
+by configuration, not by the operating system, and the logs show only benchmark tool calls
+(\texttt{provenance/isolation/}). We cannot observe the vendors' servers. File metadata (\texttt{stat})
+was readable everywhere.
+
+One gap: \texttt{heldout.epd} was added to the deny list at 01:30 PT on 28~Nov, about half an hour
+after the open-track lines started. The other held-out books were denied from the start. No logged
+tool call named any held-out book or applied a wildcard to the books directory.
+
+\paragraph{(d) History.} Git bundles hold the complete history of each final entry's line, and the
+harness commits after every tool call:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Neon: 1,807 commits (28~Nov 01:02 to 29~Nov 01:56, rounds 1--29).
+\item Fable: 414 commits (17:48 to 03:21, rounds 1001--1005).
+\item Astra: 323 commits (01:02 to 18:19, rounds 1--25).
+\end{itemize}
+Fable's line starts from an empty commit. Neon's and Astra's lines start from their own earlier
+tool-only FIXED nets, so the chain back to zero runs through the FIXED-track transcripts. Each of
+those nets was written from the all-zero network by weight-editing tool calls, every one shown with
+its values and rationale, and the hash of each line's first \texttt{weights.npz} matches the
+corresponding pilot checkpoint. Condensed, scrubbed transcripts cover every authoring round:
+2,385 tool calls for Neon, 722 for Fable and 427 for Astra (\texttt{provenance/history/}). In every
+response of those rounds the serving model was the named model.
 
 \paragraph{(e) Remembered knowledge.} Authors may write values they remember, for example classical
 piece values and piece-square tables. The organiser ruled this fair game. Some remembered public values
 were themselves tuned by humans or by tools long ago, so a hand-written net can carry the outcome of
 someone's earlier tuning. No files, nets, books, tablebases or code were copied, and no audit failed
-an entry for matching published values.
+an entry for matching published values. Isolation cannot rule out memory, and it is not meant to.
 
 \paragraph{(f) What ``hand-written'' means for a 2.9M-weight net.} Nobody typed 2.9 million numbers.
 Every value is either a literal the model wrote or the output of a formula the model wrote, such as
@@ -461,7 +522,7 @@ ledger figure overstates the true cost.
 \section{Lessons}\label{sec:lessons}
 \textbf{Search carries much of the strength.} The same 13,217 hand-set weights rated about 1,800 on
 the Lichess-anchored scale with a fixed depth-2 search and beat raw play 20--0 inside a real engine.
-Astra's 13k net reached 2,697 on the development scale through search changes alone. At this level,
+Astra's own 13k start-up net reached 2,697 on the development scale through search changes alone. At this level,
 evaluator quality and search quality cannot be separated by Elo alone.
 
 \textbf{The boundary constrains representation, not knowledge.} PURE NET forbids chess code inside

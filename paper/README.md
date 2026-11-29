@@ -20,6 +20,13 @@ both figures (PDF, PNG, SVG). To draw Figure 2 from the final held-out evaluatio
 FINAL_SINCE="2026-12-01 12:00:00" ./build.sh
 ```
 
+## Provenance figure
+
+`figures/fingerprint_hist.{png,svg}` are copies of `provenance/fingerprint_hist.{png,svg}`. The
+numbers in §3 are quoted from `provenance/README.md`, `REGENERATE.md`, `isolation/README.md` and
+`history/README.md`. If those files change, copy the figure again and recheck §3. `inline_svg.py`
+inlines the SVG figures into `paper.html`, so the page needs no other files.
+
 ## Data snapshot
 
 - `data/progress.csv` is a copy of the leaderboard progress file taken at 04:52 PT on 29 Nov 2026.
@@ -44,15 +51,6 @@ Each placeholder is a `\TBD{...}` in `paper.tex`. It renders as bold `[TBD: ...]
 | `\TBD{final head-to-head, if run}` | §7, raw play | Final entries vs their own model's raw play, or delete the sentence |
 | `\TBD{final cost}` | Table 4 | Final total spend including the held-out evaluation (provider-billed where available) |
 | `\TBD{repository URL}` | Availability | Public repository URL |
-| `\TBD{provenance headline: regeneration and fingerprint results}` | Abstract | One clause: regeneration matched for all final entries; exact-equal share vs public NNUE |
-| `\TBD{regeneration result per entry: tensors compared, hashes matched}` | §3(a) | From `provenance/REGENERATE.md` |
-| `\TBD{zero share per net}` | §3(b) | Fingerprint stats from `provenance/` |
-| `\TBD{round-value share per net}` | §3(b) | Fingerprint stats |
-| `\TBD{distinct-value count per net}` | §3(b) | Fingerprint stats |
-| `\TBD{KS, max correlation, exact-equal share}` | §3(b) | Comparison with the public Stockfish NNUE net |
-| `\TBD{fingerprint figure from provenance/fingerprint_hist.png}` | Figure 1 (framed box) | Copy the image to `figures/fingerprint_hist.png` (plus an `.svg` for the HTML) and replace the `\fbox{...}` with `\includegraphics[width=\columnwidth]{figures/fingerprint_hist}` |
-| `\TBD{isolation test summary}` | §3(c) | From `provenance/isolation/` |
-| `\TBD{commit counts and span per author}` | §3(d) | From `provenance/history/` |
 | `\TBD{entries submitted after 05:08 PT on 29 Nov and whether they grew}` | §12, disclosed nudge | Astra and Fable entries after the nudge and their parameter counts |
 | `\TBD{Lichess bot URL}` | Availability | Lichess bot profile URL |
 
