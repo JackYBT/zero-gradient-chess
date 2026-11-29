@@ -7,8 +7,19 @@ evaluation function is a neural network in which **every weight was chosen by th
 Nothing was trained: no gradient descent, no fitting, no automated tuning of any weight or search
 parameter, no copied code, nets, books or tablebases, and no engine calls at play time.
 
-> **Status: pre-release draft.** Final numbers come from a 400-game held-out evaluation that has not
-> been played yet. Every result marked `TBD` in this repository and in the paper is a placeholder.
+## Results
+
+Final evaluation: 400 games per engine on held-out openings no author ever saw, 8 CPUs, 10+0.1,
+rated against a ladder of Stockfish levels (the development scale below).
+
+| Author | Final entry | Final Elo [95% CI] | W-D-L | Development rating |
+|---|---|---|---|---|
+| Neon (`gemini-4-neon`) | `neon-open-0029` | 2,962 [2,936, 2,990] | 96-164-140 vs Stockfish 3000 | 3,006 |
+| Fable (`claude-fable-5-2`) | `fable-open-1006` | 2,882 [2,855, 2,908] | 120-139-141 vs Stockfish 2900 | 2,895 |
+| Astra (`gpt-6-astra`) | `astra-open-0025` | 2,608 [2,577, 2,641] | 117-63-220 vs Stockfish 2700 | 2,697 |
+
+Each final number sits below its development rating, as expected when the best of many noisy
+ratings is picked; the held-out numbers are the ones to quote.
 
 ## Provenance: did it just download weights?
 
@@ -19,7 +30,7 @@ No, and you can check it yourself in a few seconds. Details and evidence: [`prov
   weight file bit-identically; Astra's and Fable's engines build their weights at start-up, and the
   dumped tensors reproduce the engines' evaluations exactly.
 - **Fingerprint.** Hand-set nets have a few hundred to a few thousand distinct weight values
-  (Neon 507, Fable 267, Astra 2,234); a gradient-trained net of the same small shape has 13,184 and
+  (Neon 507, Fable 289, Astra 2,234); a gradient-trained net of the same small shape has 13,184 and
   Stockfish 17.1's public small net has 52,349. Apart from simple binary fractions such as ±1/16,
   which any quantisation grid contains, no hand-set value equals a public-net value. Astra's net,
   built from a smooth cosine formula, looks closest to a trained net by value distribution alone;
@@ -28,8 +39,9 @@ No, and you can check it yourself in a few seconds. Details and evidence: [`prov
   and no reads outside its folder. The model clients themselves ran outside it with their built-in
   tools switched off by configuration; [`provenance/isolation/`](provenance/isolation/README.md)
   states the limits.
-- **History.** Full git histories (1,807, 414 and 323 commits) and condensed transcripts of every
-  authoring round: [`provenance/history/`](provenance/history/README.md).
+- **History.** Git histories of each final entry (Neon 1,807 commits, Fable 503, Astra 323) and
+  condensed transcripts of every authoring round: [`provenance/history/`](provenance/history/README.md).
+  Fable's last 89 commits ship as scrubbed text because they include scratch files with local paths.
 - **Remembered knowledge is allowed.** Authors may write values they remember, such as classical
   piece values; some of those public values were tuned by people or tools long ago. No files, nets
   or code were copied, and no value comes from data or optimisation.
@@ -73,8 +85,8 @@ cd harness && python -m pytest -q tests transport      # Stockfish on PATH is ne
 cd ../authors/neon/neon-open-0029-1d9517f37693 && g++ -O3 -march=native -std=c++17 -pthread -o engine engine.cpp
 ```
 
-The held-out opening books (`eval.epd`, `heldout.epd`, `final.epd`) are published after the final
-held-out evaluation; until then the five tests that need them, or the omitted model-provider adapters,
+The held-out opening books (`eval.epd`, `heldout.epd`, `final.epd`) were kept private until the final
+evaluation was played and are included now. Three tests need the omitted model-provider adapters and
 are skipped with the reason.
 
 ## Scales
