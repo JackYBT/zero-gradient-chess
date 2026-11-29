@@ -6,6 +6,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[font=small,skip=4pt]{caption}
+\captionsetup[table]{position=top}
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage[numbers,sort]{natbib}
@@ -42,7 +43,7 @@ PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and A
 Neon 2,962 [2,936, 2,990], Fable 2,882 [2,855, 2,908] and Astra 2,608 [2,577, 2,641], on the same Stockfish-ladder scale. All four audited entries that completed a match against their own model's
 raw play won 20 games to 0. In a fixed depth-2 harness, the first tool-only 13k-weight hand-set nets
 had higher point estimates than gradient-trained nets of the same shape on a Lichess-anchored scale,
-though only one interval clears them. Fable's strongest engines, which
+and all three intervals lie above theirs. Fable's strongest engines, which
 added hand-coded evaluation terms, failed the PURE NET audit. We describe the rules, the harness,
 what the hand-written neurons compute, the failures and the cost. A provenance section shows how anyone
 can check that the weights were written, not downloaded. Each final net is rebuilt bit for bit from the
@@ -315,6 +316,7 @@ tied within noise.
 \caption{Best audited PURE NET entries. Quick 8-CPU development scale (Stockfish ladder, 10+0.1,
 development book), snapshot 07:20 PT on 29~Nov. The final column is filled from the final 400-game
 held-out evaluation.}\label{tab:best}
+\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Model & Params & Dev Elo [95\% CI] & Games & Final 400 \\
@@ -359,42 +361,60 @@ ratings is chosen; Astra's 100-game development rating fell the most.
 \paragraph{Lichess-anchored.} The last Lichess-anchored refit before evaluation was deferred (22:14 PT
 on 28~Nov, 400 games per entry, 150 bootstrap resamples) placed the PURE NET bests of that time at:
 Fable 1001, 2,948 [2,860, 3,072]; Fable round 5, 2,946 [2,860, 3,050]; Neon 13, 2,929 [2,853, 3,040].
-The Lichess-anchored refit of the three final entries is pending and will be added to the repository.
+The final joint Lichess-anchored refit (07:38 PT on 29~Nov, 400 bootstrap resamples) places the three final
+entries at Neon 3,152 [3,017, 3,325], Fable 3,058 [2,923, 3,239] and Astra 2,715 [2,570, 2,888], from the same
+400 final-book games. These values are extrapolated far above the Maia anchors (1,628 and 1,816) through a
+chain of Stockfish levels, so their intervals are wide; the Stockfish-ladder results above remain the
+headline numbers.
 
 \section{Controls}\label{sec:controls}
 \paragraph{Zero, random and material-only weights.} The controls ran in the FIXED harness (the
-13k-weight shape, fixed depth-2 search with quiescence) and were rated on the Lichess-anchored scale,
-80 games each (Table~\ref{tab:controls}). The search alone, with all weights zero, rated 1,160; random
-weights did no better (1,041). A material-only net with the same search rated 1,685. The three FIXED
-hand-set nets rated 1,808 to 1,882 with the same search, above material-only.
+13k-weight shape, fixed depth-2 search with quiescence) and were rated in the final joint
+Lichess-anchored fit, 200 games each (Table~\ref{tab:controls}). The search alone, with all weights zero,
+rated 1,069; random weights were no better within error (1,151). A material-only net with the same
+search rated 1,673. The three FIXED hand-set nets rated 1,820 to 1,880 with the same search (380 games
+each), above material-only.
 
 \paragraph{Gradient-trained nets as a contrast.} The controls worker trained nets of the same
 architecture with gradient descent on public Lichess positions with engine- and game-derived targets,
 at 13k and 100k parameters. Under the same
-depth-2 search they rated 1,745 and 1,750. Neon's hand-set FIXED net, at 1,882 [1,823, 1,924], lies
-above both trained nets' intervals; Fable's and Astra's intervals overlap them. The trained nets fit
+depth-2 search they rated 1,732 and 1,700. All three hand-set FIXED nets' intervals lie above both
+trained nets' intervals, though Astra's only just (1,791 against 1,772). The trained nets fit
 static scores and are a contrast, not a ceiling. A stronger training setup would very likely change
 this comparison.
+
+\paragraph{The final nets without full search.} The same fit rates the three final entries' evaluators
+with a one-ply search: Neon 1,798, Astra 1,747 and Fable 1,720. Choosing moves by the static evaluation
+alone gives 1,170 (Neon) and 1,161 (Fable); there is no static row for Astra. Without search, the
+hand-written nets play far below their full engines and, in point estimate, below the published
+raw-play ratings of their own models, which come from a separate fit with the same anchors.
 
 \begin{table}[t]
 \centering\small
 \caption{Controls and FIXED-track nets on the Lichess-anchored scale (Maia-1100 = 1,628,
-Maia-1900 = 1,816). All use the same fixed depth-2 search unless marked. Controls: 80 games each.}
+Maia-1900 = 1,816), final joint fit. Top: the FIXED depth-2 search unless marked; controls 200 games,
+FIXED nets 380. Bottom: the final entries' evaluators with reduced search, 200 games each.}
 \label{tab:controls}
 \begin{tabular}{@{}lr@{}}
 \toprule
 Player & Elo [95\% CI] \\
 \midrule
-Neon FIXED hand-set net (13k)  & 1,882 [1,823, 1,924] \\
-Fable FIXED hand-set net (13k) & 1,827 [1,785, 1,864] \\
-Astra FIXED hand-set net (13k) & 1,808 [1,774, 1,845] \\
-Trained net, 100k              & 1,750 [1,680, 1,822] \\
-Trained net, 13k               & 1,745 [1,694, 1,812] \\
-Material only                  & 1,685 [1,632, 1,741] \\
-Zero weights                   & 1,160 [1,034, 1,231] \\
-Trained net, 13k, no search    & 1,067 [934, 1,159] \\
-Random weights                 & 1,041 [902, 1,137] \\
-Material only, no search       &   950 [803, 1,057] \\
+Neon FIXED hand-set net (13k)  & 1,880 [1,842, 1,917] \\
+Fable FIXED hand-set net (13k) & 1,862 [1,830, 1,899] \\
+Astra FIXED hand-set net (13k) & 1,820 [1,791, 1,857] \\
+Trained net, 13k               & 1,732 [1,684, 1,772] \\
+Trained net, 100k              & 1,700 [1,654, 1,747] \\
+Material only                  & 1,673 [1,631, 1,719] \\
+Random weights                 & 1,151 [1,064, 1,215] \\
+Material only, no search       & 1,093 [981, 1,172] \\
+Zero weights                   & 1,069 [944, 1,150] \\
+Trained net, 13k, no search    &   918 [720, 1,036] \\
+\midrule
+Neon final net, depth 1        & 1,798 [1,754, 1,845] \\
+Astra final net, depth 1       & 1,747 [1,694, 1,793] \\
+Fable final net, depth 1       & 1,720 [1,670, 1,773] \\
+Neon final net, static eval only  & 1,170 [1,067, 1,248] \\
+Fable final net, static eval only & 1,161 [1,051, 1,234] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -538,7 +558,7 @@ a conservative upper bound for every batch. At 02:00 PT it read 541.36 against 2
 ledger figure overstates the true cost.
 
 \section{Lessons}\label{sec:lessons}
-\textbf{Search carries much of the strength.} The same 13,217 hand-set weights rated about 1,800 on
+\textbf{Search carries much of the strength.} The same 13,217 hand-set weights rated about 1,820--1,880 on
 the Lichess-anchored scale with a fixed depth-2 search and beat raw play 20--0 inside a real engine.
 Astra's own 13k start-up net reached 2,697 on the development scale through search changes alone. At this level,
 evaluator quality and search quality cannot be separated by Elo alone.
@@ -596,7 +616,7 @@ and rating record; \texttt{results/design-verdicts/} holds every verdict; and
 are published in \texttt{harness/books/} now that the final evaluation is done. A live bot running the
 best PURE NET engine: \url{https://lichess.org/@/ZeroGradient}.
 
-\small
+\footnotesize
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
