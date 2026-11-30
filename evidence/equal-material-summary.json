@@ -1,0 +1,23 @@
+{
+  "positions": 18163,
+  "pearson": {
+    "neon_fable": 0.797603782991299,
+    "neon_astra": 0.5949351505942851,
+    "fable_astra": 0.5203151836926772
+  },
+  "sign_agreement": {
+    "both_abs_at_least_50": {
+      "n": 8593,
+      "agreement": 0.9607820318864192
+    },
+    "neon_abs_at_least_50": {
+      "n": 11289,
+      "agreement": 0.9157587031623704
+    },
+    "either_abs_at_least_50": {
+      "n": 13737,
+      "agreement": 0.8823615054233093
+    }
+  },
+  "caveat": "Descriptive correlation within the retained dependent game-position corpus; not causal attribution or an independent-position confidence interval."
+}

@@ -1,0 +1,613 @@
+{
+  "crosswalk": [
+    {
+      "fable_block": "line_units",
+      "fable_annotation": [
+        {
+          "top_level_block": "line_units",
+          "concept": "line units: diagonal slider sees t (bishop full, queen 7/8)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:379-382,384-385"
+        },
+        {
+          "top_level_block": "line_units",
+          "concept": "line units: orthogonal slider sees t (rook full, queen 7/8)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:376-377,384-385"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L2_ray_edges",
+          "concept": "Bishop diagonal ray attack & mobility edges (att_WB/att_BB)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1073-1076"
+        },
+        {
+          "top_level_block": "L2_ray_edges",
+          "concept": "Queen orth+diag ray attack & mobility edges (att_WQ/att_BQ)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1073-1076"
+        },
+        {
+          "top_level_block": "L2_ray_edges",
+          "concept": "Rook orthogonal ray attack & mobility edges (att_WR/att_BR)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1073-1076"
+        }
+      ],
+      "selection_regex": "ray attack"
+    },
+    {
+      "fable_block": "knight_reach",
+      "fable_annotation": [
+        {
+          "top_level_block": "knight_reach",
+          "concept": "knight reach units (knight on s reaches t)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:397-400"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L2_ray_edges",
+          "concept": "Knight attack & mobility edges (att_WN/att_BN)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1073-1076"
+        }
+      ],
+      "selection_regex": "Knight attack & mobility"
+    },
+    {
+      "fable_block": "pawn_structure_passers",
+      "fable_annotation": [
+        {
+          "top_level_block": "pawn_structure_passers",
+          "concept": "passed pawn (passMg/passEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,425-426"
+        },
+        {
+          "top_level_block": "pawn_structure_passers",
+          "concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,430-433"
+        },
+        {
+          "top_level_block": "pawn_structure_passers",
+          "concept": "passed pawn with an empty square ahead (freeMg/freeEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,427-428"
+        },
+        {
+          "top_level_block": "pawn_structure_passers",
+          "concept": "passed pawn: hostile king close to the square ahead (oppKingEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,434-436"
+        },
+        {
+          "top_level_block": "pawn_structure_passers",
+          "concept": "passed pawn: own king close to the square ahead (ownKingEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,437-439"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "1. Passed Pawns (PASS_MG/PASS_EG/EDGE_BONUS)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520-521,531-532,547,549,553,558,560,564"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "2. Protected Passed Pawns (PPASS_MG/PPASS_EG)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,573-574,576,578,583,588-589,591,593,598"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "5. Connected Passed Pawns (CPASS_MG/CPASS_EG)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,648-650,653,658-660,663"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "8. Candidate Passed Pawns",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,741-742,746,748,751,753,755,760-761,764,766,768,770,772"
+        },
+        {
+          "top_level_block": "L1D_king_perspective",
+          "concept": "Units 16..23: Own passed pawn on ranks 5..6 + own king closeness",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:828,843,1000,1005"
+        },
+        {
+          "top_level_block": "L1D_king_perspective",
+          "concept": "Units 24..31: Own passed pawn on rank 7 + own king closeness",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:828,844,1012"
+        }
+      ],
+      "selection_regex": "Passed Pawns|Own passed pawn"
+    },
+    {
+      "fable_block": "pawn_structure_other",
+      "fable_annotation": [
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "backward pawn: no own pawn level/behind beside, advance sq guarded",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:460-464"
+        },
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "doubled pawn (an own pawn behind on the file)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:445-447"
+        },
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "isolated pawn",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:441-443"
+        },
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "pawn attacks a hostile piece (N..Q)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:470-472"
+        },
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "pawn guarded by a pawn (suppMg/suppEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:454-457"
+        },
+        {
+          "top_level_block": "pawn_structure_other",
+          "concept": "pawns side by side / phalanx (phalMg/phalEg)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:450-451"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "3. Connected (Pawn-Defended) Pawns (CONN_MG/CONN_EG)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,607-608,610,612,617-618,620,622"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "6. Backward Pawns",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,670-671,675,677,681,683,688-689,692,694,697,699"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "7a. Isolated Pawns",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520-521,531-532,707-708,712-713"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "7b. Doubled Pawns",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,717-718,720-721"
+        },
+        {
+          "top_level_block": "L1C_pawn_struct",
+          "concept": "7c. Doubled-Isolated Pawns",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:520,531-532,725-726,728-729,733-734"
+        }
+      ],
+      "selection_regex": "Isolated|Doubled|Backward|Defended"
+    },
+    {
+      "fable_block": "bishop_color_pawns",
+      "fable_annotation": [
+        {
+          "top_level_block": "bishop_color_pawns",
+          "concept": "own pawns on squares of the colour of an own bishop",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:481-483"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L4_imbalances_glu",
+          "concept": "4j. Exact Bad Bishop Penalty",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1516,1593-1595,1933-1937"
+        }
+      ],
+      "selection_regex": "Exact Bad Bishop"
+    },
+    {
+      "fable_block": "bishop_pair",
+      "fable_annotation": [
+        {
+          "top_level_block": "bishop_pair",
+          "concept": "bishop pair",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:489-490"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L4_imbalances_glu",
+          "concept": "2a. Bishop Pair (MG +36, EG +56)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1517,1593-1595,1669-1671"
+        },
+        {
+          "top_level_block": "L4_imbalances_glu",
+          "concept": "2b. Bishop Pair Bonus in Open Positions",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1676-1680"
+        }
+      ],
+      "selection_regex": "Bishop Pair"
+    },
+    {
+      "fable_block": "king_shelter",
+      "fable_annotation": [
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: hostile pawn three ranks in front",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:506-507"
+        },
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: hostile pawn two ranks in front",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:504-505"
+        },
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: no hostile pawn on this file (+outK own)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:513-516"
+        },
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: no own pawn on this file (+outK own)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:509-512"
+        },
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: own pawn directly in front",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:500-501"
+        },
+        {
+          "top_level_block": "king_shelter",
+          "concept": "king shelter: own pawn two ranks in front",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:502-503"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1D_king_perspective",
+          "concept": "Unit 0: k_mg_lin (Shelter, Storm, Enemy Tropism, Own Defenders)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:833,859,868,870,874,879-882,884,887-890,892-893"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1d. Opposite-Castling Pawn Storm (Black king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1516,1518,1593-1595,1651-1652"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1d. Opposite-Castling Pawn Storm (White king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1516,1518,1593-1595,1651-1652"
+        }
+      ],
+      "selection_regex": "Shelter|Storm|Open.*[Kk]ing|k_open"
+    },
+    {
+      "fable_block": "king_attack_l2",
+      "fable_annotation": [
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "Second hidden layer king-danger activation caps l2Cap={192,160,128,96}",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:224"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "Second hidden layer king-danger output weights l2Out={3,15,12,15}",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:225"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "Second hidden layer king-danger thresholds l2Bias={64,96,128,160}",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:223"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "king attack: knight on s attacks hostile king ring (outK opp=3)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,556-558"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "king attack: pawn attacks hostile king ring (outK opp=3)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,565-567"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "king attack: slider on s attacks hostile king ring (outK opp=3)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,541-544,546"
+        },
+        {
+          "top_level_block": "king_attack_l2",
+          "concept": "king attack: the owner has a queen (outK opp=8)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:571-573"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1D_king_perspective",
+          "concept": "Unit 3: k_shelter_weak (feeds Layer 4 Quadratic King Safety)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:829,919,924,926,930,933"
+        },
+        {
+          "top_level_block": "L3_king_zone",
+          "concept": "Pair 12: Knight attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L3_king_zone",
+          "concept": "Pair 13: Bishop attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L3_king_zone",
+          "concept": "Pair 14: Rook attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L3_king_zone",
+          "concept": "Pair 15: Queen attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1a. Quadratic King Safety (primary, Black king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1a. Quadratic King Safety (primary, White king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1b. Quadratic King Safety (high-threshold bias_shift=-0.32, Black king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1b. Quadratic King Safety (high-threshold bias_shift=-0.32, White king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1c. King Danger * Attacker Queen+NPM (Black king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628,1646-1648"
+        },
+        {
+          "top_level_block": "L4_king_safety_glu",
+          "concept": "1c. King Danger * Attacker Queen+NPM (White king victim)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1605-1628,1646-1648"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Unused linear skip slot (fed to GLU): Pair 12: Knight attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1512"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Unused linear skip slot (fed to GLU): Pair 13: Bishop attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1512"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Unused linear skip slot (fed to GLU): Pair 14: Rook attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1512"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Unused linear skip slot (fed to GLU): Pair 15: Queen attacking enemy king ring",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1512"
+        }
+      ],
+      "selection_regex": "attacking enemy king ring|[Qq]uadratic|King Danger"
+    },
+    {
+      "fable_block": "rook_files",
+      "fable_annotation": [
+        {
+          "top_level_block": "rook_files",
+          "concept": "rook file: no own pawn on the file (semi-open)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:579-581"
+        },
+        {
+          "top_level_block": "rook_files",
+          "concept": "rook file: no pawn at all on the file (open)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:582-584"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L3_positional",
+          "concept": "Pair 27: Rook on semi-open file",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L3_positional",
+          "concept": "Pair 28: Rook on open file",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Linear readout: Pair 27: Rook on semi-open file",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1544-1547"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Linear readout: Pair 28: Rook on open file",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1544-1547"
+        }
+      ],
+      "selection_regex": "Rook on semi-open file|Rook on open file"
+    },
+    {
+      "fable_block": "outposts",
+      "fable_annotation": [
+        {
+          "top_level_block": "outposts",
+          "concept": "outpost units (knight full, bishop half)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:590-594"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L3_positional",
+          "concept": "Pair 24: Knight on exact outpost",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L3_positional",
+          "concept": "Pair 25: Bishop on exact outpost",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1319,1321,1324,1326"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Linear readout: Pair 24: Knight on exact outpost",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1544-1547"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Linear readout: Pair 25: Bishop on exact outpost",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1544-1547"
+        }
+      ],
+      "selection_regex": "Knight on exact outpost|Bishop on exact outpost"
+    },
+    {
+      "fable_block": "phase_and_tempo",
+      "fable_annotation": [
+        {
+          "top_level_block": "phase_and_tempo",
+          "concept": "Phase gate weights phaseW={0,1,1,2,4,0} (tied across colors -> 12 params)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:246"
+        },
+        {
+          "top_level_block": "phase_and_tempo",
+          "concept": "Side-to-move output bias TEMPO=12",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:198"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1A_phase_counts",
+          "concept": "phase (PHASE_W)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:312,331"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Tempo (+16 MG / +9 EG for STM)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1532,1534"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Tempo (-16 MG / -9 EG bias centering STM)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1533,1535"
+        },
+        {
+          "top_level_block": "L4_scale_gate",
+          "concept": "4c. Pure OCB (-0.32) + OCB low phase (-0.16)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1843-1847,1849-1850,1854-1860"
+        }
+      ],
+      "selection_regex": "[Pp]hase|Tempo"
+    },
+    {
+      "fable_block": "psqt_material",
+      "fable_annotation": [
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: BISHOP, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,657,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: KING, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,316-324,660,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: KNIGHT, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,656,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: PAWN, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,262-270,655,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: QUEEN, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,659,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqEg: ROOK, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,325,658,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: BISHOP, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,280-288,653,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: KING, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,307-315,653,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: KNIGHT, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,271-279,653,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: PAWN, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,253-261,653,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: QUEEN, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,298-306,653,662-663"
+        },
+        {
+          "top_level_block": "psqt_material",
+          "concept": "Direct linear PSQT (psqMg: ROOK, val+pst/formula)",
+          "source_lines": "authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,289-297,653,662-663"
+        }
+      ],
+      "neon_annotation": [
+        {
+          "top_level_block": "L1A_phase_counts",
+          "concept": "non-pawn material B_npm (NPM_W)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:337"
+        },
+        {
+          "top_level_block": "L1A_phase_counts",
+          "concept": "non-pawn material W_npm (NPM_W)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:318"
+        },
+        {
+          "top_level_block": "L1A_psqt_mat",
+          "concept": "EG material+PSQT (MAT_EG + psqt_eg)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:311,330"
+        },
+        {
+          "top_level_block": "L1A_psqt_mat",
+          "concept": "MG material+PSQT (MAT_MG + psqt_mg)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:310,329"
+        },
+        {
+          "top_level_block": "L4_out_lin",
+          "concept": "Linear skip pass-through: MG/EG material+PSQT (U_MG_LIN/U_EG_LIN)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1522-1523"
+        },
+        {
+          "top_level_block": "L4_scale_gate",
+          "concept": "4a. Insufficient Material (0 pawns, both npm <= 3 -> scale=0)",
+          "source_lines": "authors/neon/neon-open-0029-1d9517f37693/make_weights.py:1593-1595,1815-1822"
+        }
+      ],
+      "selection_regex": "[Mm]aterial|[Pp]iece.*[Ss]quare|PSQT"
+    }
+  ],
+  "sources": [
+    {
+      "source_label": "neon concept annotations",
+      "original_sha256": "9ff4da404ce197573cbd00f63c5fbe1798db8dc2f48e1381408988fa9a095b13",
+      "transformation": "Select top_level_block, concept, source_lines fields using the explicit crosswalk and regexes; no report claims copied."
+    },
+    {
+      "source_label": "fable concept annotations",
+      "original_sha256": "01c7ab8175d26d6cb344f6a3c6786e38c08b57479b36f4a1fc44707c37b6b193",
+      "transformation": "Select top_level_block, concept, source_lines fields using the explicit crosswalk and regexes; no report claims copied."
+    }
+  ],
+  "caveat": "All twelve source-labelled Fable families have related Neon annotations. This is semantic categorization, not identical whole-block computations, independent discovery, or causal Elo attribution."
+}

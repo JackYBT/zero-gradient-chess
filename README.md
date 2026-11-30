@@ -4,13 +4,21 @@ Three frontier language models — **Fable** (Anthropic, `claude-fable-5-2`), **
 `gemini-4-neon`) and **Astra** (OpenAI, `gpt-6-astra`, via Codex), all at high reasoning effort —
 each wrote a chess engine whose
 evaluation function is a neural network in which **every weight was chosen by the model, by hand**.
-Nothing was trained: no gradient descent, no fitting, no automated tuning of any weight or search
-parameter, no copied code, nets, books or tablebases, and no engine calls at play time.
+**Zero gradients, not zero feedback.** No submitted evaluator was gradient-trained, numerically fitted,
+or tuned by scripted parameter search during authoring. The models did optimise: they proposed
+weights and code, read development-game results and loss analyses, and revised. In effect, the
+language model was the optimiser. Pretrained chess knowledge was allowed, so this was not zero data.
+No code, nets, books or tablebases were copied, and no external engine was called at play time.
+The comparison controls were separately gradient-trained.
+
+[Post-release update and errata (2026-11-30)](docs/UPDATE-2026-11-30.md) ·
+[Sanitised supporting evidence](evidence/README.md).
 
 ## Results
 
 Final evaluation: 400 games per engine on held-out openings no author ever saw, 8 CPUs, 10+0.1,
-rated against a ladder of Stockfish levels (the development scale below).
+rated against a ladder of Stockfish levels (the development scale below). Ratings belong to the
+whole engines, including search, rather than standalone neural policies.
 
 | Author | Final entry | Final Elo [95% CI] | W-D-L | Development rating |
 |---|---|---|---|---|
@@ -21,10 +29,11 @@ rated against a ladder of Stockfish levels (the development scale below).
 Each final number sits below its development rating, as expected when the best of many noisy
 ratings is picked; the held-out numbers are the ones to quote.
 
-**On the computer-chess (CCRL) scale.** Neon's final net was also matched against open-source engines
-with published CCRL 40/15 ratings, at 10+0.1. On 1 CPU against Demolito (CCRL 3,153) it scored 36% over
-200 games, an implied CCRL 40/15 of **3,055 [3,016, 3,091]**. This is self-calibrated from one anchor, not
-an official CCRL listing. The 4-CPU row and all details are in `results/ccrl/neon0029-implied-ccrl.json`.
+**On the computer-chess (CCRL) scale.** Neon's final engine was also matched against open-source engines
+with published CCRL 40/15 ratings, at 10+0.1. On 1 CPU against Demolito (CCRL 3,153 ± 11) it scored 36% over
+200 games from the development book (pairs 0–99), an implied CCRL 40/15 of **3,055 [3,016, 3,091]**.
+This is self-calibrated from one anchor, not an official CCRL listing. The interval covers match
+uncertainty, not the anchor's uncertainty or transfer between time controls. The 4-CPU row and all details are in `results/ccrl/neon0029-implied-ccrl.json`.
 
 ## Provenance: did it just download weights?
 
@@ -49,12 +58,14 @@ No, and you can check it yourself in a few seconds. Details and evidence: [`prov
   Fable's last 89 commits ship as scrubbed text because they include scratch files with local paths.
 - **Remembered knowledge is allowed.** Authors may write values they remember, such as classical
   piece values; some of those public values were tuned by people or tools long ago. No files, nets
-  or code were copied, and no value comes from data or optimisation.
+  or code were copied. The authors nevertheless used pretrained knowledge and development feedback
+  to choose revisions; no gradient fitting or scripted parameter search was used during authoring.
 
 ## Rules
 
-- No training, gradient descent, fitting or automated tuning of any weight or search parameter
-  (no SPSA, CLOP, hill-climbing or regression on game results or engine scores).
+- No gradient descent, numerical fitting or scripted parameter search for any weight or search
+  parameter (no SPSA, CLOP, hill-climbing or regression on game results or engine scores). Model-chosen
+  revisions based on development results and loss analyses are allowed.
 - No copied files, code, nets, books or tablebases. Remembered chess knowledge is allowed.
 - No engine calls at play time. Time control 10+0.1. Up to 8 threads.
 - Held-out openings are never used for feedback; all feedback uses the development book.

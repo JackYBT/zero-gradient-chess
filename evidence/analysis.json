@@ -1,0 +1,97 @@
+{
+  "status": "Recomputed descriptive metrics and sanitized historical result excerpts; no new matches",
+  "files": {
+    "all-hidden.patch": {
+      "sha256": "46c978509cd9f7e4b569addd5f20cfd60c0968ff18b4b54c5c004104db709176",
+      "bytes": 2408
+    },
+    "analysis-source-manifest.json": {
+      "sha256": "c9ccde08ee05e8d24e56ab6397ea8cefa6528872b26a661c1abcf9780d2dfd0e",
+      "bytes": 8895
+    },
+    "concept-budget.json": {
+      "sha256": "2d0168c59077aeeb265ba381ee13b6c6ed15b47464b9ca5b78d6bf54dad7c426",
+      "bytes": 2224
+    },
+    "concept-overlap.json": {
+      "sha256": "dfab1baa45ddf053915474c220f4ceb093e7a2ff486c40d86949db73287003f9",
+      "bytes": 27260
+    },
+    "duplicate-pawn-circuits.json": {
+      "sha256": "69e94473531f9feb01133c2d260d623b53f1a761dbc1809b18cbd548b5050a3b",
+      "bytes": 10210
+    },
+    "equal-material-scores.csv": {
+      "sha256": "5f060d36d6d4fa5d4e121724b9058b8a0de9fc1450b58f301ffb615d962cda05",
+      "bytes": 1389380
+    },
+    "equal-material-summary.json": {
+      "sha256": "6764a5338b33fbdc45e1ddf67a6fa811f84e2b789eeb7a21af12b44e4dee4c8f",
+      "bytes": 626
+    },
+    "export_concept_overlap.py": {
+      "sha256": "94ba28a42af481d175930dbc5802ad66fd847e616ce683c1124050c9c60c9147",
+      "bytes": 2111
+    },
+    "extract_fable_ablations.py": {
+      "sha256": "8acd9f2b566d0f896e99847abe456b05dc2574b949a3bbf99c03887cc3afeb2d",
+      "bytes": 3759
+    },
+    "fable-ablation-games.csv": {
+      "sha256": "2ec17093e3ce3a46e21817334e12dda701f343b8f845582fdbaf24c9eb614da0",
+      "bytes": 46314
+    },
+    "fable-ablations.json": {
+      "sha256": "fcc6e04fbc6035e902bb16f964a64a477f862e8afa04944439025761a52a6976",
+      "bytes": 9190
+    },
+    "king-safety.patch": {
+      "sha256": "e3f3e52cdf4f23b33d36bd7ef7cdaf680d992c76ca77bb0e74365669150d3a32",
+      "bytes": 2398
+    },
+    "pawn-structure.patch": {
+      "sha256": "278a0d8636ef81e0997c3d0fbc1c6e8eb24acc8bbf7b71fccb910ca3eca550dc",
+      "bytes": 2396
+    },
+    "recompute_claims.py": {
+      "sha256": "44f19a3e6865234865b12c51374a011609f400c9f47a981f46679ad2726a52e3",
+      "bytes": 10782
+    },
+    "recompute_tensor_checks.py": {
+      "sha256": "7a6a86e22694fc511388823c1ef4dbd0db9eab3efa492756c5e6aa7e547e9ab8",
+      "bytes": 3990
+    },
+    "rounding-replacement-positions.csv": {
+      "sha256": "1c019558ddd94120f3c28efd9e0d2ce4678acfc34ae3fbe69ab8b10a4cbd80dc",
+      "bytes": 240119
+    },
+    "rounding-replacement.json": {
+      "sha256": "d4d04e31ac51635cd8d8f9c7e785013428ffa2f3e3a64cbfbb6a4c7d3d716ea6",
+      "bytes": 1339
+    },
+    "slider-and-knight-reach.patch": {
+      "sha256": "8556d5f93a662302a1007844fbf192d48a5e19521b1925d2469d087c956cfa66",
+      "bytes": 2396
+    },
+    "tensor-checks.json": {
+      "sha256": "4085d6be462eb7ac70ffd43679d5db937aee4824edd5c2afa4e8e0f63b13dc26",
+      "bytes": 14870
+    },
+    "verify_evidence.py": {
+      "sha256": "05a6689d9b8601626296811d18297fea8ee34b8891e448eef9248aff654477e8",
+      "bytes": 2177
+    },
+    "analysis-guide.md": {
+      "sha256": "5a17bb0ebe887cea5b565acb6834779da57a739c699c62b768db93f5c7cc3f07",
+      "bytes": 4733
+    }
+  },
+  "unsupported_numeric_claims": [
+    "Approximately 17.2k common-concept candidate: no exact selected-parameter artifact retained; not reproduced."
+  ],
+  "reproduction_limits": [
+    "Historical Fable intervals extracted and direction-corrected, not refitted.",
+    "Concept crosswalk is explicit semantic classification, not numerical proof of identical whole blocks.",
+    "Original source digests identify private retained evidence; whitelisted excerpts do not reveal private paths."
+  ]
+}

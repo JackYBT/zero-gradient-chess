@@ -1,0 +1,95 @@
+{
+  "counts": [
+    {
+      "network": "Neon",
+      "family": "slider-ray geometry",
+      "nonzero": 14678,
+      "percent": 36.605316973415135
+    },
+    {
+      "network": "Neon",
+      "family": "king perspective",
+      "nonzero": 13429,
+      "percent": 33.49044840141653
+    },
+    {
+      "network": "Neon",
+      "family": "pawns",
+      "nonzero": 7084,
+      "percent": 17.66671654446606
+    },
+    {
+      "network": "Neon",
+      "family": "material and phase",
+      "nonzero": 3488,
+      "percent": 8.698688213876004
+    },
+    {
+      "network": "Neon",
+      "family": "later layers",
+      "nonzero": 1419,
+      "percent": 3.5388298668262754
+    },
+    {
+      "network": "Fable",
+      "family": "slider lines",
+      "nonzero": 28476,
+      "percent": 36.00045512585494
+    },
+    {
+      "network": "Fable",
+      "family": "knight reach",
+      "nonzero": 5848,
+      "percent": 7.393266665823841
+    },
+    {
+      "network": "Fable",
+      "family": "pawns",
+      "nonzero": 16524,
+      "percent": 20.890276741804573
+    },
+    {
+      "network": "Fable",
+      "family": "bishop, rook and outpost terms",
+      "nonzero": 7154,
+      "percent": 9.044362128471915
+    },
+    {
+      "network": "Fable",
+      "family": "king safety",
+      "nonzero": 19566,
+      "percent": 24.736090216058358
+    },
+    {
+      "network": "Fable",
+      "family": "material, PSQT, phase and tempo",
+      "nonzero": 1531,
+      "percent": 1.9355491219863714
+    },
+    {
+      "network": "Astra",
+      "family": "literal PSQT",
+      "nonzero": 760,
+      "percent": 5.808621216753286
+    },
+    {
+      "network": "Astra",
+      "family": "trigonometric projections",
+      "nonzero": 12324,
+      "percent": 94.19137878324672
+    }
+  ],
+  "convention": "Source-labelled nonzero coefficients, including biases; Fable occupancy tied, Neon occupancy untied. Routing excluded. No Elo attribution.",
+  "fable_original_blocks": {
+    "line_units": 28476,
+    "knight_reach": 5848,
+    "pawn_structure_passers": 11888,
+    "pawn_structure_other": 4636,
+    "bishop_color_pawns": 3456,
+    "bishop_pair": 134,
+    "rook_files": 3072,
+    "outposts": 492,
+    "king_shelter": 3784,
+    "king_attack_l2": 15770
+  }
+}
