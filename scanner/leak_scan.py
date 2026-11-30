@@ -45,6 +45,8 @@ MAX_NGRAM = 3
 
 ALLOWED_EMAIL_DOMAINS = {"example.com", "example.org", "example.invalid", "invalid", "users.noreply.github.com"}
 ALLOWED_EMAILS = {"noreply@anthropic.com"}
+# GitHub creates this public service identity for web merges.
+ALLOWED_EMAILS.add("@".join(("noreply", "github.com")))
 ALLOWED_IPS = {"127.0.0.1", "0.0.0.0", "255.255.255.255"}
 # PGN player labels produced by the harness: engine specs, entry ids and anchors.
 PGN_PLAYER_OK = re.compile(

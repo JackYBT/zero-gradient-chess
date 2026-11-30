@@ -2,7 +2,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, open-contrib]
 permissions:
   contents: read
 concurrency:
@@ -21,8 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Scan the submitted history, excluding generated merge-commit metadata.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5

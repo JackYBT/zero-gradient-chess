@@ -33,6 +33,12 @@ class LeakScanTest(unittest.TestCase):
         clean = b"int main() { return evaluate(board); }\nElo 2630 [2582, 2674] after 200 games.\n"
         self.assertEqual(self.scan({"a.cpp": clean}), set())
 
+    def test_github_service_identity_is_not_a_personal_address(self) -> None:
+        service = "@".join(("noreply", "github.com")).encode()
+        personal = "@".join(("person", "github.com")).encode()
+        self.assertEqual(self.scan({"metadata.txt": service}), set())
+        self.assertEqual(self.scan({"metadata.txt": personal}), {"email"})
+
     def test_each_category_is_found(self) -> None:
         planted = {
             "path.txt": f"see {HOME}/x".encode(),
