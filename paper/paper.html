@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="Technical report, draft of 29 November 2026" />
+  <meta name="author" content="Technical report, revised 30 November 2026" />
   <title>Hand-Written Neural Chess: Three LLMs Set Every Weight by Hand</title>
   <style>
 
@@ -87,14 +87,16 @@ a { color: #1d5fae; }
 <header id="title-block-header">
 <h1 class="title">Hand-Written Neural Chess: Three LLMs Set Every Weight
 by Hand</h1>
-<p class="author">Technical report, draft of 29 November 2026</p>
+<p class="author">Technical report, revised 30 November 2026</p>
 <div class="abstract">
 <div class="abstract-title">Abstract</div>
 <p>Three frontier language models each wrote a chess engine whose
 evaluation function is a neural network in which every weight was chosen
-by the model itself: no training, no gradient descent, no fitting and no
-automated tuning of any weight or search parameter. The authors were
-Fable (Anthropic, <code>claude-fable-5-2</code>), Neon (Google,
+by the model itself: no gradient descent, numerical fitting or scripted
+parameter search during authoring. The models nevertheless optimised
+weights and code by reading development-game results and loss analyses,
+then revising their constructions. The authors were Fable (Anthropic,
+<code>claude-fable-5-2</code>), Neon (Google,
 <code>gemini-4-neon</code>) and Astra (OpenAI, <code>gpt-6-astra</code>,
 through Codex), all three at high reasoning effort. Search code was
 unrestricted. Under the strictest rule set, PURE NET,
@@ -102,29 +104,40 @@ unrestricted. Under the strictest rule set, PURE NET,
 weight tensors on raw piece-placement inputs, and an auditor checks that
 swapping the weights changes the evaluation. By 07:20 PT on 29 Nov,
 about 32 hours after authoring began, the models had submitted 161
-engines to the open track. On our quick development scale (8 CPUs,
-10+0.1, 200 games against a Stockfish ladder) the best audited PURE NET
-entries are Neon 3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and
-Astra 2,697 [2,604, 2,793]. These are development numbers. The final
-400-game held-out results are Neon 2,962 [2,936, 2,990], Fable 2,882
-[2,855, 2,908] and Astra 2,608 [2,577, 2,641], on the same
-Stockfish-ladder scale. All four audited entries that completed a match
-against their own model’s raw play won 20 games to 0. In a fixed depth-2
-harness, the first tool-only 13k-weight hand-set nets had higher point
-estimates than gradient-trained nets of the same shape on a
-Lichess-anchored scale, and all three intervals lie above theirs.
-Fable’s strongest engines, which added hand-coded evaluation terms,
-failed the PURE NET audit. We describe the rules, the harness, what the
-hand-written neurons compute, the failures and the cost. A provenance
-section shows how anyone can check that the weights were written, not
-downloaded. Each final net is rebuilt bit for bit from the author’s own
-code, and no non-round value matches a public trained net exactly.</p>
+engines to the open track. This timestamped snapshot differs from the
+later exported archive of 166 PURE NET design verdicts (150 passes and
+16 failures). On our quick development scale (8 CPUs, 10+0.1, 200 games
+against a Stockfish ladder) the best audited PURE NET entries are Neon
+3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and Astra 2,697 [2,604,
+2,793]. These are development numbers. The final 400-game held-out
+results are Neon 2,962 [2,936, 2,990], Fable 2,882 [2,855, 2,908] and
+Astra 2,608 [2,577, 2,641], on the same Stockfish-ladder scale. All four
+audited entries that completed a match against their own model’s raw
+play won 20 games to 0. In a fixed depth-2 harness, the first tool-only
+13k-weight hand-set nets had higher point estimates than
+gradient-trained nets of the same shape on a Lichess-anchored scale, and
+all three intervals lie above theirs. Fable’s strongest engines, which
+added hand-coded evaluation terms, failed the PURE NET audit. We
+describe the rules, the harness, what the hand-written neurons compute,
+the failures and the cost. A provenance section shows how anyone can
+check that the weights were written, not downloaded. Each final net is
+rebuilt bit for bit from the author’s own code, and no non-round value
+matches a public trained net exactly.</p>
 </div>
 </header>
+<p><strong>Errata (2026-11-30).</strong> This revision clarifies
+feedback-driven optimisation, parameter accounting, audit delivery,
+control provenance and cost categories; reported match results are
+unchanged. The post-release update and sanitised evidence are available
+at <a href="https://github.com/JackYBT/zero-gradient-chess/blob/main/docs/UPDATE-2026-11-30.md">the
+update</a> and <a href="https://github.com/JackYBT/zero-gradient-chess/blob/main/evidence/README.md">the
+evidence index</a>.</p>
 <h2 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h2>
 <p>Can a language model write a strong neural network directly, the way
-a programmer writes code, with no optimiser in the loop? Recent work
-argues that frontier models can read and write network weights <span class="citation" data-cites="takehi2026sparks">(Takehi et al.
+a programmer writes code, with no gradient optimiser in the loop? The
+language model itself can act as an optimiser by proposing weights,
+reading development feedback and revising. Recent work argues that
+frontier models can read and write network weights <span class="citation" data-cites="takehi2026sparks">(Takehi et al.
 2026)</span>. Two critiques argue that such weight-space programs behave
 like compiled programs <span class="citation" data-cites="lehmann2026compiling">(Lehmann 2026)</span> and that weight
 reading is “local arithmetic plus dataset priors” <span class="citation" data-cites="ahmed2026weightspace">(Ahmed 2026)</span>. Chess makes a
@@ -143,10 +156,12 @@ threats to validity (§<a href="#sec:threats" data-reference-type="ref" data-ref
 <p>The organiser’s rules, unchanged from the PURE NET phase to the end
 of development:</p>
 <ul>
-<li><p><strong>No training.</strong> No gradient descent, fitting or
-automated tuning of any weight or search parameter: no SPSA, CLOP,
-hill-climbing, Texel tuning or regression on game results or engine
-scores. Every value is chosen by the author.</p></li>
+<li><p><strong>No gradient fitting or scripted parameter
+search.</strong> No gradient descent, numerical fitting or automated
+parameter-search routine for any weight or search parameter: no SPSA,
+CLOP, hill-climbing, Texel tuning or regression on game results or
+engine scores. Every value is chosen by the author; revisions informed
+by development feedback are allowed.</p></li>
 <li><p><strong>No copying.</strong> No copied files, code, nets, opening
 books or tablebases. Chess knowledge the model remembers, including
 remembered values, is allowed.</p></li>
@@ -15450,8 +15465,8 @@ long ago, so a hand-written net can carry the outcome of someone’s
 earlier tuning. No files, nets, books, tablebases or code were copied,
 and no audit failed an entry for matching published values. Isolation
 cannot rule out memory, and it is not meant to.</p>
-<h5 class="unnumbered" id="f-what-hand-written-means-for-a-2.9m-weight-net.">(f) What
-“hand-written” means for a 2.9M-weight net.</h5>
+<h5 class="unnumbered" id="f-what-hand-written-means-for-a-large-sparse-net.">(f) What
+“hand-written” means for a large sparse net.</h5>
 <p>Nobody typed 2.9 million numbers. Every value is either a literal the
 model wrote or the output of a formula the model wrote, such as “weight
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
@@ -15460,8 +15475,10 @@ from every piece on every square between
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>2</mn></msub><annotation encoding="application/x-tex">s_2</annotation></semantics></math>”
 (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">8</a>). No data, game records or engine
-scores enter any generator, and no optimiser runs. Neon’s 2,876,052
-values come from a 2,267-line generator script of this kind.</p>
+scores enter any generator, and no numerical optimiser runs inside it.
+The authoring model can revise that generator after reading development
+feedback. Neon’s 2,876,052 values come from a 2,267-line generator
+script of this kind.</p>
 <h2 data-number="4" id="sec:harness"><span class="header-section-number">4</span> Harness and author tools</h2>
 <h5 class="unnumbered" id="sandboxes.">Sandboxes.</h5>
 <p>Each model ran two authoring lines from 22:45 on (six lines in
@@ -15495,9 +15512,9 @@ development book, at 1 to 8 threads, on cloud CPUs. <code>analyze</code>
 returns Stockfish’s evaluation and best line for positions from the
 author’s own development or self-test games. <code>read_results</code>
 polls a job. The tool returns results only; it never fits, searches or
-changes a value, and the rules forbid fitting values to its output. By
-04:47 PT on 29 Nov the six lines had submitted 613 self-test jobs: Astra
-359, Neon 158 and Fable 96.</p>
+changes a value. The rules forbid fitting scripts, not model-chosen
+revisions after reading the output. By 04:47 PT on 29 Nov the six lines
+had submitted 613 self-test jobs: Astra 359, Neon 158 and Fable 96.</p>
 <h5 class="unnumbered" id="audit.">Audit.</h5>
 <p>Every submission gets a static scan, a word list for training
 libraries, optimisers, tuning methods, engine names, books, tablebases
@@ -15539,12 +15556,16 @@ near 3,000 are long extrapolations from anchors below 1,900.</p>
 <h2 data-number="5" id="sec:approaches"><span class="header-section-number">5</span> The three approaches</h2>
 <p>Each description comes from the author’s own STRATEGY note and source
 for its best PURE NET entry.</p>
-<h5 class="unnumbered" id="neon-a-2.9m-weight-hand-wired-deep-net.">Neon: a 2.9M-weight
-hand-wired deep net.</h5>
-<p>Neon’s evaluator (<code>PureNetV21/22</code>, 2,876,052 parameters,
-written by a numpy-only <code>make_weights.py</code>) is the most
-ambitious network of the three. It has four layers: (1) a linear
-material and piece-square skip, 518 “ray-clear” units (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">8</a>), pawn-only spatial planes with 512
+<h5 class="unnumbered" id="neon-a-sparse-hand-wired-deep-net.">Neon: a
+sparse hand-wired deep net.</h5>
+<p>Neon’s evaluator (<code>PureNetV21/22</code>) materializes 2,876,052
+numbers: 2,825,241 coefficient slots, of which 44,384 are nonzero, and
+50,811 routing indices. A numpy-only <code>make_weights.py</code>
+generates them. These are representation-specific counts, not
+independent nonzero parameters: repeated coefficients are counted at
+each stored slot, without tying equal values across piece planes. It has
+four layers: (1) a linear material and piece-square skip, 518
+“ray-clear” units (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">8</a>), pawn-only spatial planes with 512
 pawn-structure units, and a king-bucketed HalfKAv2-style block; (2) a
 sparse bilinear layer that combines piece inputs with ray units into 18
 attack, check and king-ring planes, followed by a small concave mobility
@@ -15552,12 +15573,12 @@ network; (3) two stages of
 1<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math>1
 convolution over the 64 squares, with sum pooling, into several dozen
 channels for threats, hanging pieces, outposts and similar patterns; (4)
-a 64-unit gated linear layer with tapered middlegame and endgame outputs
-and a hand-set scale gate. Its search is an 8-thread Lazy SMP PVS engine
-with a 7-table correction history, ProbCut, singular extensions and
-threat-aware move ordering. The best entry, round 29, kept the weights
-of round 28 byte for byte and changed only search and an exact load-time
-compilation of the ray units into lookup tables.</p>
+a gated linear layer (96 allocated, 76 active) with tapered middlegame
+and endgame outputs and a hand-set scale gate. Its search is an 8-thread
+Lazy SMP PVS engine with a 7-table correction history, ProbCut, singular
+extensions and threat-aware move ordering. The best entry, round 29,
+kept the weights of round 28 byte for byte and changed only search and
+an exact load-time compilation of the ray units into lookup tables.</p>
 <h5 class="unnumbered" id="fable-a-sparse-176k-weight-net-built-from-chess-concepts.">Fable: a
 sparse 176k-weight net built from chess concepts.</h5>
 <p>Fable’s evaluator has one wide sparse layer of clipped-linear units
@@ -15583,10 +15604,12 @@ material and piece-square table, and the hidden layer is a set of smooth
 cosine and sine projections of the board (§<a href="#sec:neurons" data-reference-type="ref" data-reference="sec:neurons">8</a>). Astra’s
 early entries added up to 562 hand-wired neurons (446,519 parameters in
 round 8). From round 10 on, its default build used the 13k network, and
-most later rounds of its 97 submissions changed only search: Lazy SMP
-with a shared four-way atomic table, null-move verification, capture
-ProbCut, late-move reductions, singular and check extensions, and staged
-move ordering.</p>
+many subsequent submissions changed search. Later larger challengers
+also existed; this description concerns the selected 13k finalist, not a
+size limit on Astra’s authoring. Its search used Lazy SMP with a shared
+four-way atomic table, null-move verification, capture ProbCut,
+late-move reductions, singular and check extensions, and staged move
+ordering.</p>
 <h2 data-number="6" id="sec:results"><span class="header-section-number">6</span> Results</h2>
 <h5 class="unnumbered" id="choosing-the-best-entries.">Choosing the best
 entries.</h5>
@@ -15602,11 +15625,14 @@ noise.</p>
 <caption>Best audited PURE NET entries. Quick 8-CPU development scale
 (Stockfish ladder, 10+0.1, development book), snapshot 07:20 PT on
 29 Nov. The final column is filled from the final 400-game held-out
-evaluation.</caption>
+evaluation. Coefficient counts follow each released representation;
+Fable uses its expanded provenance convention for shared coefficients.
+Neon additionally stores 50,811 routing indices, excluded from its
+coefficient count.</caption>
 <thead>
 <tr>
 <th style="text-align: left;">Model</th>
-<th style="text-align: right;">Params</th>
+<th style="text-align: right;">Coeff. slots</th>
 <th style="text-align: right;">Dev Elo [95% CI]</th>
 <th style="text-align: right;">Games</th>
 <th style="text-align: right;">Final 400</th>
@@ -15615,7 +15641,7 @@ evaluation.</caption>
 <tbody>
 <tr>
 <td style="text-align: left;">Neon</td>
-<td style="text-align: right;">2,876,052</td>
+<td style="text-align: right;">2,825,241</td>
 <td style="text-align: right;">3,006 [2,953, 3,061]</td>
 <td style="text-align: right;">200</td>
 <td style="text-align: right;">2,962 [2,936, 2,990]</td>
@@ -15642,7 +15668,7 @@ evaluation.</caption>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T07:44:42.403919</dc:date>
+    <dc:date>2026-11-30T02:11:39.515636</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -16667,7 +16693,7 @@ L 477.960175 65.28802
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T07:44:42.736154</dc:date>
+    <dc:date>2026-11-30T02:11:39.861760</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -17078,10 +17104,9 @@ z
 <figcaption>Quick 8-CPU development scale (Stockfish ladder). Top: every
 audited PURE NET development rating over time; dots are entries, faint
 bars are 95% intervals and the step line is the running best (Fable 8
-entries, Neon 29, Astra 81; the target was 3,500). Bottom: each model’s
-best entry with its 95% interval and game count; grey dots are its other
-qualifying entries. Bottom: the 400-game held-out final evaluation
-(coloured) over the development ratings (grey).</figcaption>
+entries, Neon 29, Astra 81; the target was 3,500). Bottom: the 400-game
+held-out final evaluation (coloured) over the development ratings
+(grey), with 95% intervals.</figcaption>
 </figure>
 <h5 class="unnumbered" id="progress-over-time.">Progress over time.</h5>
 <p>Figure <a href="#fig:time" data-reference-type="ref" data-reference="fig:time">2</a> shows each model’s audited PURE NET
@@ -17152,14 +17177,19 @@ rated 1,673. The three FIXED hand-set nets rated 1,820 to 1,880 with the
 same search (380 games each), above material-only.</p>
 <h5 class="unnumbered" id="gradient-trained-nets-as-a-contrast.">Gradient-trained nets as a
 contrast.</h5>
-<p>The controls worker trained nets of the same architecture with
-gradient descent on public Lichess positions with engine- and
-game-derived targets, at 13k and 100k parameters. Under the same depth-2
-search they rated 1,732 and 1,700. All three hand-set FIXED nets’
-intervals lie above both trained nets’ intervals, though Astra’s only
-just (1,791 against 1,772). The trained nets fit static scores and are a
-contrast, not a ceiling. A stronger training setup would very likely
-change this comparison.</p>
+<p>The comparison used a small net of the fixed-track shape and a larger
+net trained with gradient descent on public Lichess positions with
+engine- and game-derived targets, at 13k and 100k parameters. Under the
+same depth-2 search they rated 1,732 and 1,700. All three hand-set FIXED
+nets’ intervals lie above both trained nets’ intervals, though Astra’s
+only just (1,791 against 1,772). The trained nets fit static scores and
+are a contrast, not a ceiling. A stronger training setup would very
+likely change this comparison. The released provenance documents and
+ships the 13k control only. The larger control’s full architecture,
+training recipe and weights are not included, limiting independent
+reproduction of that row. No architecture-matched gradient-trained
+comparison for the final custom evaluators under their full search is
+reported.</p>
 <h5 class="unnumbered" id="the-final-nets-without-full-search.">The
 final nets without full search.</h5>
 <p>The same fit rates the three final entries’ evaluators with a one-ply
@@ -17252,10 +17282,10 @@ Benchmark ratings on the Lichess Classical scale <span class="citation" data-cit
 (low effort) 2,167 [1,845, 2,489] from 5 games, Astra (high) 2,098
 [1,870, 2,325] from 12 games and Fable (high) 1,835 [1,613, 2,057] from
 11 games. We also played head-to-head matches: 20 seat-swapped
-development games. The net played at 10+0.1 on one CPU. The raw model
-got the FEN and move history, no clock, and one illegal-move retry
-before a forfeit, matching the benchmark’s protocol. Every completed
-match was a clean sweep (Table <a href="#tab:h2h" data-reference-type="ref" data-reference="tab:h2h">3</a>), with no raw
+development games. The complete engine played at 10+0.1 on one CPU. The
+raw model got the FEN and move history, no clock, and one illegal-move
+retry before a forfeit, matching the benchmark’s protocol. Every
+completed match was a clean sweep (Table <a href="#tab:h2h" data-reference-type="ref" data-reference="tab:h2h">3</a>), with no raw
 forfeits. All four entries passed the PURE NET audit. Fable’s and
 Astra’s round-2 entries used the same 13,217 hand-set weights as their
 FIXED nets, inside the authors’ own C++ search. In contrast, the FIXED
@@ -17413,7 +17443,12 @@ boolean bitboard tests were “isomorphic to an unmaterialized
 because those weights were never stored as tensors. Round 1002 was
 subtler: 3,584 of its hidden units (65%) bypassed the stored first-layer
 weights. Replacing those weights had no effect, which is exactly the
-weight-swap failure. No entry failed for using remembered values.</p>
+weight-swap failure. No entry failed for using remembered values.
+Missing feedback prolonged the mistaken interpretation: all 47 retained
+feedback responses across Fable rounds 6–17 omitted the design-verdict
+field. This does not excuse the design violations or establish concealed
+intent. Sanitised response records and repair timestamps are provided in
+the evidence index linked above.</p>
 <h5 class="unnumbered" id="operational-failures.">Operational
 failures.</h5>
 <p>A clock-exemption bug invalidated the first clocked FIXED ratings,
@@ -17422,12 +17457,21 @@ returned empty replies were at first scored as forfeits; they were
 quarantined and excluded from the scored matches. Subscription quotas
 paused raw Fable matches and both Neon lines. API credit exhaustion
 stopped both Fable authoring lines for a time on 29 Nov. A self-test
-dispatch bug hid queued jobs for about an hour after the tool
-launched.</p>
+dispatch bug hid queued jobs for about an hour after the tool launched.
+Separately, authorised self-testing and loss analysis were restricted
+for approximately 22 hours before a usable replacement was delivered.
+Permission was granted at 00:28 PT on 28 Nov; later sandbox and prompt
+changes removed capabilities, and replacement rollout was validated at
+23:15 PT. Tool installation and receipt by each active author were
+distinct events; this is not one exact outage shared by every
+capability. The evidence index records the grant, restrictions and
+restoration.</p>
 <h2 data-number="10" id="sec:cost"><span class="header-section-number">10</span> Cost</h2>
 <p>Table <a href="#tab:cost" data-reference-type="ref" data-reference="tab:cost">4</a> reports only what the ledgers show as of
 29 Nov 07:40 PT. Authoring and raw play on subscription plans have no
-metered cost, and we do not estimate one.</p>
+per-call amount recorded here; this does not make subscriptions free.
+Unknown API-fallback and credit usage remain unknown, and the recorded
+subtotal is not an all-inclusive project-cost bound.</p>
 <table id="tab:cost">
 <caption>Spend recorded in the project’s ledgers (USD), as of 29 Nov
 07:40 PT.</caption>
@@ -17449,9 +17493,9 @@ unresolved reservations)</td>
 <td style="text-align: right;">44.22</td>
 </tr>
 <tr>
-<td style="text-align: left;">Astra authoring and raw play (Codex
-subscription)</td>
-<td style="text-align: right;">no metered spend</td>
+<td style="text-align: left;">Astra authoring and raw play (subscription
+and documented API fallback)</td>
+<td style="text-align: right;">unknown</td>
 </tr>
 <tr>
 <td style="text-align: left;">Neon authoring (subscription, then
@@ -17470,8 +17514,8 @@ bound (includes the final evaluation’s 34.16)</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>2,586.21</td>
 </tr>
 <tr>
-<td style="text-align: left;">Total recorded (API settled + cloud upper
-bound; Neon credits not included)</td>
+<td style="text-align: left;">Recorded API charges and unresolved
+reservations + cloud upper bound</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>3,195.90</td>
 </tr>
 </tbody>
@@ -17479,14 +17523,20 @@ bound; Neon credits not included)</td>
 <p>All rating, self-test, control and Maia games ran on cloud CPU
 containers. The harness ledger reserves a conservative upper bound for
 every batch. At 02:00 PT it read 541.36 against 229.74 billed, so the
-ledger figure overstates the true cost.</p>
+ledger figure overstates the true cost for that snapshot. The 3,195.90
+subtotal includes 4.04 in unresolved Fable reservations: settled API
+charges plus the cloud bound total 3,191.86. Both figures exclude
+unknown Astra fallback and Neon credit charges, and unallocated
+subscription costs. They are not measurements or bounds of total project
+expenditure.</p>
 <h2 data-number="11" id="sec:lessons"><span class="header-section-number">11</span> Lessons</h2>
 <p><strong>Search carries much of the strength.</strong> The same 13,217
 hand-set weights rated about 1,820–1,880 on the Lichess-anchored scale
 with a fixed depth-2 search and beat raw play 20–0 inside a real engine.
-Astra’s own 13k start-up net reached 2,697 on the development scale
-through search changes alone. At this level, evaluator quality and
-search quality cannot be separated by Elo alone.</p>
+Astra’s complete engine using its 13k start-up net reached 2,697 on the
+development scale after search-focused revisions. At this level,
+evaluator quality and search quality cannot be separated by Elo
+alone.</p>
 <p><strong>The boundary constrains representation, not
 knowledge.</strong> PURE NET forbids chess code inside
 <code>evaluate()</code> but allows chess structure written into tensors
@@ -17519,13 +17569,19 @@ mechanical, but whether an evaluator stays inside the boundary was
 judged by LLM design review. No human audit has been done. <strong>“No
 automated tuning” rests on code review.</strong> Sandboxes, audit trails
 and source history show no tuning scripts, but an author could still
-choose values after reading self-test results, as a human engine author
-would. The rules allow that and forbid only automated fitting.
-<strong>Development numbers are optimistic.</strong> The best entry of a
-model is the maximum over many noisy 100–200 game ratings, so it is
-biased upward. The final held-out evaluation is meant to remove this
-bias. <strong>Scales.</strong> The development scale uses Stockfish’s
-strength labels at matched thread counts, and the Lichess-anchored scale
+choose values after reading self-test results and loss analyses, as a
+human engine author would. The rules allow that and forbid numerical
+fitting and scripted parameter search. The model was therefore the
+optimiser in an outer feedback loop. Pretrained chess knowledge and
+development outcomes informed its choices: zero gradients, not zero
+feedback, and not zero data. <strong>Development numbers are
+optimistic.</strong> The best entry of a model is the maximum over many
+noisy 100–200 game ratings, so selection can favour optimistic
+estimates. The development-to-held-out drops are consistent with this
+effect, not an isolated measurement of it. Final held-out openings were
+withheld from feedback to guard against reusing the test cases.
+<strong>Scales.</strong> The development scale uses Stockfish’s strength
+labels at matched thread counts, and the Lichess-anchored scale
 extrapolates far beyond its Maia anchors. Neither scale is CCRL or a
 human rating, and the implied CCRL value in Section <a href="#sec:results" data-reference-type="ref" data-reference="sec:results">6</a> rests on one anchor engine per row
 and is not an official listing.</p>

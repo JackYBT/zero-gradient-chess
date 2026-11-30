@@ -1,0 +1,190 @@
+{
+  "sources": [
+    {
+      "source_label": "reduced Neon tensors",
+      "original_sha256": "23868863bb91b1baaffc034b6d7044b31951b114c1f48479b819709eef4c8875",
+      "transformation": "Count nonzero coefficient values by explicit tensor groups; exclude routing."
+    },
+    {
+      "source_label": "SHRINK structure record",
+      "original_sha256": "a0c2036b7eaccbec8e95d7a822b0bca8448c235414f7dccf5d4df28880d48c28",
+      "transformation": "Select duplicate pairs and surviving original Fable unit IDs, retaining numeric IDs only."
+    },
+    {
+      "source_label": "fable tensor manifest",
+      "original_sha256": "74cc177880cb3e945fa20cffb39f047179386b06526819571b0670e63fc31b31",
+      "transformation": "Read dtype and shape metadata."
+    },
+    {
+      "source_label": "fable nBias tensor",
+      "original_sha256": "364aae218ba4235e3407b5b52f8ccaaa09b56faaab4a025c1426efe1a05b9203",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable outMg tensor",
+      "original_sha256": "f4e773018520bb0be86da99ba5555699e2ef100088afbf034a1e38c1273baa2b",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable outEg tensor",
+      "original_sha256": "7e44c056113329f5ca2c9fbe64d344291dea31c4fc0e73d659f0892825c1dc5f",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable outK tensor",
+      "original_sha256": "4b6319f5ca9bd4f9ab1ff65ae8775181ce3d1d03c6a3a475148ff3976c789ee0",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable W1 tensor",
+      "original_sha256": "ac47f16627dd4961eecabe24d8d023ffcd94e91203bac1372efaa8bce100a8e1",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable spec_entries tensor",
+      "original_sha256": "6e7dcd5b017808d7c3188e2b3dfe296fb9cb6992fd81e9433242cd8e982b3cfa",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable occ_entries tensor",
+      "original_sha256": "6edd58477359eb5849b07e9778816722c126689da03887a89d73c06d4c5a4607",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable psqMg tensor",
+      "original_sha256": "38e01dec93a532e160a3d33168f9ba7496629d3df62636f6b43e93976856adb6",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable psqEg tensor",
+      "original_sha256": "5ba78018aeb18075741d1926671046cfcdd2de2e9daf907225d836386caa8fe6",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable l2Bias tensor",
+      "original_sha256": "6f8f931d4b3cf432667d91a88a499ad5b4129a48f11615540d9468da3d79ddc6",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable l2Cap tensor",
+      "original_sha256": "d367be0d252f9514f23125b30826b71116aa6fde6878597dde559ada95732b9f",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable l2Out tensor",
+      "original_sha256": "6dbdbb2251e94adf27d772421da42c832375e471f50282ea2bda5daedf4d505b",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable phaseW tensor",
+      "original_sha256": "193d6ae488b8a8517c8833096ba8db3d1f7d8b507a83c0fa284ab254e81d1181",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "fable tempo tensor",
+      "original_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "Fable generated source map",
+      "original_sha256": "fe2a3b1aa97e738ed9be9f2d3b7eca6e65fda0c7b39fac0740c0d6a1202ae1f2",
+      "transformation": "Select unit IDs, concept labels and source line references; no private metadata retained."
+    },
+    {
+      "source_label": "astra tensor manifest",
+      "original_sha256": "be60004565e0c2e71eb6f6c4b2e0ae07ccb10fdf9204cdee5afa2937dcad4ffa",
+      "transformation": "Read dtype and shape metadata."
+    },
+    {
+      "source_label": "astra psqt tensor",
+      "original_sha256": "cbc0db0a9440a3abffd4e548c871ee884893424d65eb09a41270983cc1e05d2f",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra w1 tensor",
+      "original_sha256": "edfb31f77bfaad2d6da5120330b47f9da50b2991760b88e2d2bb733339df9fda",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra b1 tensor",
+      "original_sha256": "f8b76a588aba1ff55f7652665ffb2de01e8a8b71fcf778054864e5eddd1daa0a",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra w2 tensor",
+      "original_sha256": "895eb932c453e1f6f30ba698e85cb3bd638b50f36a4e369520df432363f9f26a",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra b2 tensor",
+      "original_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra w3 tensor",
+      "original_sha256": "3b63bfde80a0217d7c228bd433e3ffd8b15641e720901664dabfb0cb5a942d10",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "astra b3 tensor",
+      "original_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "transformation": "Decode raw tensor at recorded dtype and shape."
+    },
+    {
+      "source_label": "original Neon tensors",
+      "original_sha256": "894e6697144b1669792128ea1f03be3ca436894072eb849e86fc315430cdf1ea",
+      "transformation": "Verify equality of duplicated pawn-structure rows and biases."
+    },
+    {
+      "source_label": "static corpus FENs",
+      "original_sha256": "0a722f207d2308967288f6e82ffc264e0acd54150c991f2540c2b4bd819c4cfc",
+      "transformation": "Use unchanged row order; compute orthodox material difference with P=100 N=300 B=300 R=500 Q=900 K=0."
+    },
+    {
+      "source_label": "neon original static score rows",
+      "original_sha256": "eb97f8585d6c9d96a74847a45fe1811a726245f6dad1be7616d6664fd085e67c",
+      "transformation": "Parse eval integer in row order, then select material-balanced rows."
+    },
+    {
+      "source_label": "fable original static score rows",
+      "original_sha256": "b00409a11048f9061d291c5c91916bc64b98b0786e3d08c344466f3498b6b11e",
+      "transformation": "Parse eval integer in row order, then select material-balanced rows."
+    },
+    {
+      "source_label": "astra original static score rows",
+      "original_sha256": "0377d91d67745437d0f68dcfef2334a79439a45affb3cc551ddaa36fbc300fee",
+      "transformation": "Parse eval integer in row order, then select material-balanced rows."
+    },
+    {
+      "source_label": "released Neon generator",
+      "original_sha256": "925f57b490941a192df1d4ab9893685648d05a9e022d5c3c55247d88a20513f5",
+      "transformation": "Import eval_fen_ref unchanged; replace only the 22 zero storm coefficients enumerated by the original generator loop."
+    },
+    {
+      "source_label": "reconstructed static audit FENs",
+      "original_sha256": "b0ebb25315020c603976706cac88e2ae3bffbdd301a4f28521cb0022c758f294",
+      "transformation": "Evaluate unchanged FENs before and after the explicit replacement."
+    },
+    {
+      "source_label": "released dev.epd",
+      "original_sha256": "b6cdca4530d30c58f8914124bce05c21ec8707768076bf12231e7432217d1da6",
+      "transformation": "Take first four FEN fields, append 0 1, deduplicate preserving sorted book order."
+    },
+    {
+      "source_label": "released eval.epd",
+      "original_sha256": "410ff55b6bf52df99573d9fa17fa0d0054907843225de2a15ae4ca9fd08c358d",
+      "transformation": "Take first four FEN fields, append 0 1, deduplicate preserving sorted book order."
+    },
+    {
+      "source_label": "released final.epd",
+      "original_sha256": "c97063e4a08855f6657ed8d5b085ff5c1446e25e9051f38acd77106dc9b66616",
+      "transformation": "Take first four FEN fields, append 0 1, deduplicate preserving sorted book order."
+    },
+    {
+      "source_label": "released heldout.epd",
+      "original_sha256": "dd845d3270c14f1c2dfc0ada82cb22855e0adf8377f3e6b92e5903544ae751bf",
+      "transformation": "Take first four FEN fields, append 0 1, deduplicate preserving sorted book order."
+    }
+  ],
+  "transform_script_sha256": "59799679870635b954d4eccab000c2dc1ffa6e3a1a965961e2ef22708b7e1e86"
+}

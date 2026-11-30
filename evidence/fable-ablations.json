@@ -1,0 +1,184 @@
+{
+  "matches": [
+    {
+      "ablation": "all-hidden",
+      "baseline_commit": "17aa55a636408c1fa830718d883fdfe84f794ed8",
+      "candidate_commit": "b38c63104ead",
+      "games": 100,
+      "baseline_wdl": [
+        61,
+        24,
+        15
+      ],
+      "candidate_wdl": [
+        15,
+        24,
+        61
+      ],
+      "candidate_minus_baseline_elo": -172.78363838458742,
+      "candidate_minus_baseline_ci95": [
+        -239.0439287312541,
+        -116.50062074734606
+      ],
+      "threads": 8,
+      "time_control": "10+0.1",
+      "opening_pairs": "development book pairs 0 through 49",
+      "player_failures": 0,
+      "opponent_failures": 0,
+      "sections_zeroed": "1,2,3,4,5,6,7",
+      "intervention": "Set outMg,outEg,outK0,outK1 to zero for tagged first-layer units before order_blocks; retain units and other computation.",
+      "patch": "all-hidden.patch"
+    },
+    {
+      "ablation": "king-safety",
+      "baseline_commit": "17aa55a636408c1fa830718d883fdfe84f794ed8",
+      "candidate_commit": "66c01f3159e6",
+      "games": 100,
+      "baseline_wdl": [
+        39,
+        33,
+        28
+      ],
+      "candidate_wdl": [
+        28,
+        33,
+        39
+      ],
+      "candidate_minus_baseline_elo": -38.37318885669788,
+      "candidate_minus_baseline_ci95": [
+        -100.32068997683152,
+        21.213070144521833
+      ],
+      "threads": 8,
+      "time_control": "10+0.1",
+      "opening_pairs": "development book pairs 0 through 49",
+      "player_failures": 0,
+      "opponent_failures": 0,
+      "sections_zeroed": "4,5",
+      "intervention": "Set outMg,outEg,outK0,outK1 to zero for tagged first-layer units before order_blocks; retain units and other computation.",
+      "patch": "king-safety.patch"
+    },
+    {
+      "ablation": "slider-and-knight-reach",
+      "baseline_commit": "17aa55a636408c1fa830718d883fdfe84f794ed8",
+      "candidate_commit": "cc927bb35d8b",
+      "games": 100,
+      "baseline_wdl": [
+        42,
+        51,
+        7
+      ],
+      "candidate_wdl": [
+        7,
+        51,
+        42
+      ],
+      "candidate_minus_baseline_elo": -126.96816474086027,
+      "candidate_minus_baseline_ci95": [
+        -178.48849046569092,
+        -80.32198544129064
+      ],
+      "threads": 8,
+      "time_control": "10+0.1",
+      "opening_pairs": "development book pairs 0 through 49",
+      "player_failures": 0,
+      "opponent_failures": 0,
+      "sections_zeroed": "1",
+      "intervention": "Set outMg,outEg,outK0,outK1 to zero for tagged first-layer units before order_blocks; retain units and other computation.",
+      "patch": "slider-and-knight-reach.patch"
+    },
+    {
+      "ablation": "pawn-structure",
+      "baseline_commit": "17aa55a636408c1fa830718d883fdfe84f794ed8",
+      "candidate_commit": "78c6f6c41fb8",
+      "games": 100,
+      "baseline_wdl": [
+        51,
+        34,
+        15
+      ],
+      "candidate_wdl": [
+        15,
+        34,
+        51
+      ],
+      "candidate_minus_baseline_elo": -130.9435737545322,
+      "candidate_minus_baseline_ci95": [
+        -189.5922053986978,
+        -78.69865177838406
+      ],
+      "threads": 8,
+      "time_control": "10+0.1",
+      "opening_pairs": "development book pairs 0 through 49",
+      "player_failures": 0,
+      "opponent_failures": 0,
+      "sections_zeroed": "2",
+      "intervention": "Set outMg,outEg,outK0,outK1 to zero for tagged first-layer units before order_blocks; retain units and other computation.",
+      "patch": "pawn-structure.patch"
+    }
+  ],
+  "sources": [
+    {
+      "source_label": "all-hidden original match JSON",
+      "original_sha256": "b2a1123afd4d40132ec69ae9a33734e9d2e26875da6ecc8b596e5a4f4c134bd7",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "all-hidden baseline source",
+      "original_sha256": "8adb195762267e79d1ceeb74924853efe599b024cc63907a73f9a3b53088638c",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "all-hidden candidate source",
+      "original_sha256": "6e2209f3ae4d273cdd3b88a9cc599c33d86791f74f245840bc955e4f7dd75ed0",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "king-safety original match JSON",
+      "original_sha256": "05d744af3a4d5e647c1078735b11a7b7da047b0f40d368592198b4418c33245c",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "king-safety baseline source",
+      "original_sha256": "8adb195762267e79d1ceeb74924853efe599b024cc63907a73f9a3b53088638c",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "king-safety candidate source",
+      "original_sha256": "7e000b04ad7aad8287e411d2c267e144a911c087b900c13258595c08c974b3a2",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "slider-and-knight-reach original match JSON",
+      "original_sha256": "d3ec231689b01ad8815eaccc5a69c1d351479731542ba20ffa89c92512a98468",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "slider-and-knight-reach baseline source",
+      "original_sha256": "8adb195762267e79d1ceeb74924853efe599b024cc63907a73f9a3b53088638c",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "slider-and-knight-reach candidate source",
+      "original_sha256": "9e8f45cecb4375e3afb6b608e2dea6da99a124765a57084161087bdc0b3b6023",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "pawn-structure original match JSON",
+      "original_sha256": "e0443ff4c128641bf2f1367b0fa5a2dd98b6aa304fff03a13180af65a185c0d2",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "pawn-structure baseline source",
+      "original_sha256": "8adb195762267e79d1ceeb74924853efe599b024cc63907a73f9a3b53088638c",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    },
+    {
+      "source_label": "pawn-structure candidate source",
+      "original_sha256": "6faa988912e65c67cf929c167b2d0cc005e4ec6e1676dde2a846c3ae37875f56",
+      "transformation": "Whitelist scalar summary; derive game outcomes from identity only without exporting identity strings; preserve result intervals and reverse both sign and endpoint order for candidate-minus-baseline. Source excerpt is a unified diff with generic paths."
+    }
+  ],
+  "caveat": "Historical predecessor tests, not final released Fable. No match rerun; per-game outcomes recounted. Confidence intervals extracted unchanged except direction; not recomputed. Broad overlapping intervals prohibit precise relative-importance claims.",
+  "extractor_sha256": "4a82720c5d9e60cc828437a1c8c9a3d46c63d287de17eab61ac3f32453f98cfc"
+}

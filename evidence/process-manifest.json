@@ -1,0 +1,19 @@
+{
+  "scope": "Sanitized process evidence for the post-release update",
+  "files": [
+    {
+      "path": "process.json",
+      "sha256": "22b36b91f481ca9b7e311d333819e502165d443e90d8b01ce81ddea1348c7024",
+      "bytes": 637731
+    },
+    {
+      "path": "verify_process.py",
+      "sha256": "37c26e72089474391167a33a6959bb61c438cbd4293b465ee57c8a539472a278",
+      "bytes": 2205
+    }
+  ],
+  "original_source_count": 1158,
+  "source_hash_algorithm": "sha256",
+  "provenance": "Each source entry hashes original bytes before redaction. Generic descriptions replace private filenames. Each record states its field-selection transformation. Source IDs are ordinal and not identities.",
+  "limits": "Original logs are not distributed. Hashes permit later custodian verification but do not themselves prove the original contents. The public verifier checks only the published projection."
+}

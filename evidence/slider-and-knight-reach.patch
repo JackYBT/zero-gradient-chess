@@ -1,0 +1,68 @@
+--- predecessor/engine.cpp
++++ ablated/engine.cpp
+@@ -1,2 +1,3 @@
++#define ABL_SECS 1
+ // Hand-set network chess program.
+ // Evaluation: ONLY the network in section "NETWORK" (768 raw piece-square inputs ->
+@@ -328,6 +329,7 @@
+ static bool on_board(int r, int f) { return r >= 0 && r < 8 && f >= 0 && f < 8; }
+ 
++static uint8_t unitSec[NMAX];
+ struct Builder {
+-    int color;
++    int color; int sec = 1;
+     int cur = -1, used = 8;
+     int sq(int s) const { return color == WHITE ? s : s ^ 56; }
+@@ -339,5 +341,5 @@
+     void set(int n, int bias, int mg, int eg) {
+         nBias[n] = (int16_t)bias; outMg[n] = int16_t(color == WHITE ? mg : -mg); outEg[n] = int16_t(color == WHITE ? eg : -eg);
+-        unitCount++;
++        unitCount++; unitSec[n] = (uint8_t)sec;
+     }
+     int unit(int bias, int mg, int eg) {
+@@ -400,4 +402,5 @@
+         if (on_board(r + 1, f + 1)) b.opp(n, PAWN, t + 9, -ONE);
+     } }
++    b.sec = 2;
+     // --- pawn structure units
+     static const int passMg[8] = {0, 0, 5, 15, 35, 65, 100, 0};
+@@ -473,4 +476,5 @@
+         }
+     }
++    b.sec = 3;
+     // --- bishop pair
+     b.fresh();
+@@ -479,4 +483,5 @@
+         for (int s = 0; s < 64; s++) b.own(n, BISHOP, s, ONE);
+     }
++    b.sec = 4;
+     // --- king shelter units
+     for (int k = 0; k < 24; k++) {
+@@ -506,4 +511,5 @@
+         }
+     }
++    b.sec = 5;
+     // --- king attack units: a piece on s attacks square t next to (or two ranks in front of) the hostile king.
+     // They feed only the second layer (group of the hostile king).
+@@ -562,4 +568,5 @@
+         for (int s = 0; s < 64; s++) b.own(n, QUEEN, s, ONE);
+     }
++    b.sec = 6;
+     // --- rook file units
+     b.fresh();
+@@ -573,4 +580,5 @@
+         for (int rr = 1; rr < 7; rr++) { b.own(n, PAWN, rr * 8 + f, -ONE); b.opp(n, PAWN, rr * 8 + f, -ONE); }
+     }
++    b.sec = 7;
+     // --- outpost units (knight full, bishop half)
+     b.fresh();
+@@ -624,4 +632,9 @@
+     build_units(BLACK);
+     NH = NB * 8;
++    for (int n = 0; n < NH; n++) { bool z = false;
++#ifdef ABL_SECS
++        static const int as[] = {ABL_SECS}; for (int a : as) if (unitSec[n] == a) z = true;
++#endif
++        if (z) { outMg[n] = outEg[n] = 0; outK[0][n] = outK[1][n] = 0; } }
+     order_blocks();
+     for (int n = 0; n < NH; n++) if (std::abs(outMg[n]) > OUT_MAX || std::abs(outEg[n]) > OUT_MAX) { fprintf(stderr, "output weight too large\n"); exit(1); }

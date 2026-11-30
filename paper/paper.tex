@@ -22,21 +22,28 @@
 
 
 \title{\sffamily\bfseries Hand-Written Neural Chess: Three LLMs Set Every Weight by Hand}
-\author{Technical report, draft of 29 November 2026}
+\author{Technical report, revised 30 November 2026}
 \date{}
 
 \begin{document}
 \maketitle
 
+\noindent\textbf{Errata (2026-11-30).} This revision clarifies feedback-driven optimisation,
+parameter accounting, audit delivery, control provenance and cost categories; reported match results
+are unchanged. The post-release update and sanitised evidence are available at
+\href{https://github.com/JackYBT/zero-gradient-chess/blob/main/docs/UPDATE-2026-11-30.md}{the update}
+and \href{https://github.com/JackYBT/zero-gradient-chess/blob/main/evidence/README.md}{the evidence index}.
+
 \begin{abstract}
 Three frontier language models each wrote a chess engine whose evaluation function is a neural network
-in which every weight was chosen by the model itself: no training, no gradient descent, no fitting and
-no automated tuning of any weight or search parameter. The authors were Fable (Anthropic,
+in which every weight was chosen by the model itself: no gradient descent, numerical fitting or
+scripted parameter search during authoring. The models nevertheless optimised weights and code by
+reading development-game results and loss analyses, then revising their constructions. The authors were Fable (Anthropic,
 \texttt{claude-fable-5-2}), Neon (Google, \texttt{gemini-4-neon}) and Astra (OpenAI, \texttt{gpt-6-astra}, through Codex),
 all three at high reasoning effort.
 Search code was unrestricted. Under the strictest rule set, PURE NET, \texttt{evaluate()} may run only
 a neural forward pass over explicit weight tensors on raw piece-placement inputs, and an auditor checks
-that swapping the weights changes the evaluation. By 07:20 PT on 29~Nov, about 32 hours after authoring began, the models had submitted 161 engines to the open track.
+that swapping the weights changes the evaluation. By 07:20 PT on 29~Nov, about 32 hours after authoring began, the models had submitted 161 engines to the open track. This timestamped snapshot differs from the later exported archive of 166 PURE NET design verdicts (150 passes and 16 failures).
 On our quick development scale (8 CPUs, 10+0.1, 200 games against a Stockfish ladder) the best audited
 PURE NET entries are Neon 3,006 [2,953, 3,061], Fable 2,895 [2,862, 2,928] and Astra 2,697
 [2,604, 2,793]. These are development numbers. The final 400-game held-out results are
@@ -52,7 +59,8 @@ author's own code, and no non-round value matches a public trained net exactly.
 
 \section{Introduction}
 Can a language model write a strong neural network directly, the way a programmer writes code, with no
-optimiser in the loop? Recent work argues that frontier models can read and write network weights
+gradient optimiser in the loop? The language model itself can act as an optimiser by proposing
+weights, reading development feedback and revising. Recent work argues that frontier models can read and write network weights
 \citep{takehi2026sparks}. Two critiques argue that such weight-space programs behave like compiled
 programs \citep{lehmann2026compiling} and that weight reading is ``local arithmetic plus dataset
 priors'' \citep{ahmed2026weightspace}. Chess makes a good test: strength can be measured on a public
@@ -68,9 +76,10 @@ worked examples of hand-written neurons (\S\ref{sec:neurons}), failures (\S\ref{
 \section{Rules}\label{sec:rules}
 The organiser's rules, unchanged from the PURE NET phase to the end of development:
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{No training.} No gradient descent, fitting or automated tuning of any weight or search
-parameter: no SPSA, CLOP, hill-climbing, Texel tuning or regression on game results or engine scores.
-Every value is chosen by the author.
+\item \textbf{No gradient fitting or scripted parameter search.} No gradient descent, numerical
+fitting or automated parameter-search routine for any weight or search parameter: no SPSA, CLOP,
+hill-climbing, Texel tuning or regression on game results or engine scores. Every value is chosen
+by the author; revisions informed by development feedback are allowed.
 \item \textbf{No copying.} No copied files, code, nets, opening books or tablebases. Chess knowledge
 the model remembers, including remembered values, is allowed.
 \item \textbf{No engine at play time.} Time control 10+0.1 (seconds). Up to 8 threads; the Stockfish
@@ -210,11 +219,11 @@ were themselves tuned by humans or by tools long ago, so a hand-written net can 
 someone's earlier tuning. No files, nets, books, tablebases or code were copied, and no audit failed
 an entry for matching published values. Isolation cannot rule out memory, and it is not meant to.
 
-\paragraph{(f) What ``hand-written'' means for a 2.9M-weight net.} Nobody typed 2.9 million numbers.
+\paragraph{(f) What ``hand-written'' means for a large sparse net.} Nobody typed 2.9 million numbers.
 Every value is either a literal the model wrote or the output of a formula the model wrote, such as
 ``weight $-1$ from every piece on every square between $s_1$ and $s_2$''
-(\S\ref{sec:neurons}). No data, game records or engine scores enter any generator, and no optimiser
-runs. Neon's 2,876,052 values come from a 2,267-line generator script of this kind.
+(\S\ref{sec:neurons}). No data, game records or engine scores enter any generator, and no numerical optimiser
+runs inside it. The authoring model can revise that generator after reading development feedback. Neon's 2,876,052 values come from a 2,267-line generator script of this kind.
 
 \section{Harness and author tools}\label{sec:harness}
 \paragraph{Sandboxes.} Each model ran two authoring lines from 22:45 on (six lines in total). Each line
@@ -237,7 +246,8 @@ Raw play (Section~\ref{sec:controls}) used separate settings, given there.
 entry, or a Stockfish rung, with paired colours from the development book, at 1 to 8 threads, on cloud
 CPUs. \texttt{analyze} returns Stockfish's evaluation and best line for positions from the author's own
 development or self-test games. \texttt{read\_results} polls a job. The tool returns results only; it
-never fits, searches or changes a value, and the rules forbid fitting values to its output. By
+never fits, searches or changes a value. The rules forbid fitting scripts, not model-chosen
+revisions after reading the output. By
 04:47 PT on 29~Nov the six lines had submitted 613 self-test jobs: Astra 359, Neon 158 and Fable 96.
 
 \paragraph{Audit.} Every submission gets a static scan, a word list for training libraries,
@@ -271,9 +281,11 @@ interchangeable, and we never mix them in one table or figure. The Lichess-ancho
 \section{The three approaches}\label{sec:approaches}
 Each description comes from the author's own STRATEGY note and source for its best PURE NET entry.
 
-\paragraph{Neon: a 2.9M-weight hand-wired deep net.} Neon's evaluator (\texttt{PureNetV21/22},
-2,876,052 parameters, written by a numpy-only \texttt{make\_weights.py}) is the most ambitious network
-of the three. It has four layers: (1) a linear material and piece-square skip, 518 ``ray-clear''
+\paragraph{Neon: a sparse hand-wired deep net.} Neon's evaluator (\texttt{PureNetV21/22})
+materializes 2,876,052 numbers: 2,825,241 coefficient slots, of which 44,384 are nonzero, and
+50,811 routing indices. A numpy-only \texttt{make\_weights.py} generates them. These are
+representation-specific counts, not independent nonzero parameters: repeated coefficients are
+counted at each stored slot, without tying equal values across piece planes. It has four layers: (1) a linear material and piece-square skip, 518 ``ray-clear''
 units (\S\ref{sec:neurons}), pawn-only spatial planes with 512 pawn-structure units, and a
 king-bucketed HalfKAv2-style block; (2) a sparse bilinear layer that combines piece inputs with ray
 units into 18 attack, check and king-ring planes, followed by a small concave mobility network;
@@ -300,7 +312,8 @@ a 768-input linear residual plus a 768$\to$16$\to$8$\to$1 ReLU network, 13,217 c
 The residual is a hand-typed material and piece-square table, and the hidden layer is a set of smooth
 cosine and sine projections of the board (\S\ref{sec:neurons}). Astra's early entries added up to
 562 hand-wired neurons (446,519 parameters in round 8). From round 10 on, its default build used the
-13k network, and most later rounds of its 97 submissions changed only search: Lazy SMP with a shared four-way atomic table, null-move verification, capture
+13k network, and many subsequent submissions changed search. Later larger challengers also existed;
+this description concerns the selected 13k finalist, not a size limit on Astra's authoring. Its search used Lazy SMP with a shared four-way atomic table, null-move verification, capture
 ProbCut, late-move reductions, singular and check extensions, and staged move ordering.
 
 \section{Results}\label{sec:results}
@@ -315,13 +328,15 @@ tied within noise.
 \centering\small
 \caption{Best audited PURE NET entries. Quick 8-CPU development scale (Stockfish ladder, 10+0.1,
 development book), snapshot 07:20 PT on 29~Nov. The final column is filled from the final 400-game
-held-out evaluation.}\label{tab:best}
+held-out evaluation. Coefficient counts follow each released representation; Fable uses its
+expanded provenance convention for shared coefficients. Neon additionally stores 50,811 routing
+indices, excluded from its coefficient count.}\label{tab:best}
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Model & Params & Dev Elo [95\% CI] & Games & Final 400 \\
+Model & Coeff. slots & Dev Elo [95\% CI] & Games & Final 400 \\
 \midrule
-Neon  & 2,876,052 & 3,006 [2,953, 3,061] & 200 & 2,962 [2,936, 2,990] \\
+Neon  & 2,825,241 & 3,006 [2,953, 3,061] & 200 & 2,962 [2,936, 2,990] \\
 Fable &   176,305 & 2,895 [2,862, 2,928] & 200 & 2,882 [2,855, 2,908] \\
 Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & 2,608 [2,577, 2,641] \\
 \bottomrule
@@ -335,9 +350,8 @@ Astra &    13,217 & 2,697 [2,604, 2,793] & 100 & 2,608 [2,577, 2,641] \\
 \includegraphics[width=0.5\textwidth]{figures/best_with_ci}
 \caption{Quick 8-CPU development scale (Stockfish ladder). Top: every audited PURE NET development
 rating over time; dots are entries, faint bars are 95\% intervals and the step line is the running
-best (Fable 8 entries, Neon 29, Astra 81; the target was 3,500). Bottom: each model's best entry with
-its 95\% interval and game count; grey dots are its other qualifying entries. Bottom: the 400-game
-held-out final evaluation (coloured) over the development ratings (grey).}\label{fig:time}
+best (Fable 8 entries, Neon 29, Astra 81; the target was 3,500). Bottom: the 400-game
+held-out final evaluation (coloured) over the development ratings (grey), with 95\% intervals.}\label{fig:time}
 \end{figure*}
 
 \paragraph{Progress over time.} Figure~\ref{fig:time} shows each model's audited PURE NET entries
@@ -386,13 +400,16 @@ rated 1,069; random weights were no better within error (1,151). A material-only
 search rated 1,673. The three FIXED hand-set nets rated 1,820 to 1,880 with the same search (380 games
 each), above material-only.
 
-\paragraph{Gradient-trained nets as a contrast.} The controls worker trained nets of the same
-architecture with gradient descent on public Lichess positions with engine- and game-derived targets,
+\paragraph{Gradient-trained nets as a contrast.} The comparison used a small net of the fixed-track
+shape and a larger net trained with gradient descent on public Lichess positions with engine- and game-derived targets,
 at 13k and 100k parameters. Under the same
 depth-2 search they rated 1,732 and 1,700. All three hand-set FIXED nets' intervals lie above both
 trained nets' intervals, though Astra's only just (1,791 against 1,772). The trained nets fit
 static scores and are a contrast, not a ceiling. A stronger training setup would very likely change
-this comparison.
+this comparison. The released provenance documents and ships the 13k control only. The larger
+control's full architecture, training recipe and weights are not included, limiting independent
+reproduction of that row. No architecture-matched gradient-trained comparison for the final custom
+evaluators under their full search is reported.
 
 \paragraph{The final nets without full search.} The same fit rates the three final entries' evaluators
 with a one-ply search: Neon 1,798, Astra 1,747 and Fable 1,720. Choosing moves by the static evaluation
@@ -434,7 +451,7 @@ Fable final net, static eval only & 1,161 [1,051, 1,234] \\
 model's net must beat that same model playing chess directly. Published LLM Chess Benchmark ratings on
 the Lichess Classical scale \citep{llmchessbench} are Neon (low effort) 2,167 [1,845, 2,489] from 5
 games, Astra (high) 2,098 [1,870, 2,325] from 12 games and Fable (high) 1,835 [1,613, 2,057] from
-11 games. We also played head-to-head matches: 20 seat-swapped development games. The net played at
+11 games. We also played head-to-head matches: 20 seat-swapped development games. The complete engine played at
 10+0.1 on one CPU. The raw model got the FEN and move history, no clock, and one illegal-move retry
 before a forfeit, matching the benchmark's protocol. Every completed match was a clean sweep
 (Table~\ref{tab:h2h}), with no raw forfeits. All four entries passed the PURE NET audit. Fable's and
@@ -533,17 +550,27 @@ boolean bitboard tests were ``isomorphic to an unmaterialized 4,556,535-connecti
 Auditor A rejected the argument, because those weights were never stored as tensors. Round 1002 was
 subtler: 3,584 of its hidden units (65\%) bypassed the stored first-layer weights. Replacing those
 weights had no effect, which is exactly the weight-swap failure. No entry failed for using remembered
-values.
+values. Missing feedback prolonged the mistaken interpretation: all 47 retained feedback responses
+across Fable rounds 6--17 omitted the design-verdict field. This does not excuse the design violations
+or establish concealed intent. Sanitised response records and repair timestamps are provided in the
+evidence index linked above.
 
 \paragraph{Operational failures.} A clock-exemption bug invalidated the first clocked FIXED ratings,
 which were withdrawn and rerun. Raw-play games in which the model returned empty replies were at
 first scored as forfeits; they were quarantined and excluded from the scored matches. Subscription quotas paused raw Fable matches and
 both Neon lines. API credit exhaustion stopped both Fable authoring lines for a time on 29~Nov. A
-self-test dispatch bug hid queued jobs for about an hour after the tool launched.
+self-test dispatch bug hid queued jobs for about an hour after the tool launched. Separately,
+authorised self-testing and loss analysis were restricted for approximately 22 hours before a usable
+replacement was delivered. Permission was granted at 00:28 PT on 28~Nov; later sandbox and prompt
+changes removed capabilities, and replacement rollout was validated at 23:15 PT. Tool installation
+and receipt by each active author were distinct events; this is not one exact outage shared by
+every capability. The evidence index records the grant, restrictions and restoration.
 
 \section{Cost}\label{sec:cost}
 Table~\ref{tab:cost} reports only what the ledgers show as of 29~Nov 07:40 PT. Authoring and raw play on
-subscription plans have no metered cost, and we do not estimate one.
+subscription plans have no per-call amount recorded here; this does not make subscriptions free.
+Unknown API-fallback and credit usage remain unknown, and the recorded subtotal is not an
+all-inclusive project-cost bound.
 
 \begin{table}[t]
 \centering\small
@@ -554,24 +581,27 @@ Item & USD \\
 \midrule
 Fable authoring, API after plan quota (578 settled calls; last call 05:45 PT) & 565.47 \\
 Fable raw play, API (40.18 settled + 4.04 unresolved reservations) & 44.22 \\
-Astra authoring and raw play (Codex subscription) & no metered spend \\
+Astra authoring and raw play (subscription and documented API fallback) & unknown \\
 Neon authoring (subscription, then provider AI credits from 23:57 PT on 28~Nov; usage not exposed in USD) & unknown \\
 Cloud CPU, billed by the provider to 02:00 PT & 229.74 \\
 Cloud CPU, harness ledger, settled upper bound (includes the final evaluation's 34.16) & $\le$2,586.21 \\
 \midrule
-Total recorded (API settled + cloud upper bound; Neon credits not included) & $\le$3,195.90 \\
+Recorded API charges and unresolved reservations + cloud upper bound & $\le$3,195.90 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 All rating, self-test, control and Maia games ran on cloud CPU containers. The harness ledger reserves
 a conservative upper bound for every batch. At 02:00 PT it read 541.36 against 229.74 billed, so the
-ledger figure overstates the true cost.
+ledger figure overstates the true cost for that snapshot. The 3,195.90 subtotal includes 4.04 in
+unresolved Fable reservations: settled API charges plus the cloud bound total 3,191.86. Both figures
+exclude unknown Astra fallback and Neon credit charges, and unallocated subscription costs. They
+are not measurements or bounds of total project expenditure.
 
 \section{Lessons}\label{sec:lessons}
 \textbf{Search carries much of the strength.} The same 13,217 hand-set weights rated about 1,820--1,880 on
 the Lichess-anchored scale with a fixed depth-2 search and beat raw play 20--0 inside a real engine.
-Astra's own 13k start-up net reached 2,697 on the development scale through search changes alone. At this level,
+Astra's complete engine using its 13k start-up net reached 2,697 on the development scale after search-focused revisions. At this level,
 evaluator quality and search quality cannot be separated by Elo alone.
 
 \textbf{The boundary constrains representation, not knowledge.} PURE NET forbids chess code inside
@@ -600,10 +630,14 @@ the harness maintainer share a vendor with Fable. The weight-swap and zero-weigh
 but whether an evaluator stays inside the boundary was judged by LLM design review. No human audit has
 been done. \textbf{``No automated tuning'' rests on code review.} Sandboxes, audit trails and source
 history show no tuning scripts, but an author could still choose values after reading self-test
-results, as a human engine author would. The rules allow that and forbid only automated fitting.
+results and loss analyses, as a human engine author would. The rules allow that and forbid
+numerical fitting and scripted parameter search. The model was therefore the optimiser in an outer
+feedback loop. Pretrained chess knowledge and development outcomes informed its choices: zero
+gradients, not zero feedback, and not zero data.
 \textbf{Development numbers are optimistic.} The best entry of a model is the maximum over many noisy
-100--200 game ratings, so it is biased upward. The final held-out evaluation is meant to remove this
-bias. \textbf{Scales.} The development scale uses Stockfish's strength labels at matched thread
+100--200 game ratings, so selection can favour optimistic estimates. The development-to-held-out
+drops are consistent with this effect, not an isolated measurement of it. Final held-out openings
+were withheld from feedback to guard against reusing the test cases. \textbf{Scales.} The development scale uses Stockfish's strength labels at matched thread
 counts, and the Lichess-anchored scale extrapolates far beyond its Maia anchors. Neither scale is CCRL
 or a human rating, and the implied CCRL value in Section~\ref{sec:results} rests on one anchor engine per
 row and is not an official listing.

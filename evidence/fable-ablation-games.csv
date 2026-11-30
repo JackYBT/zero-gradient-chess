@@ -1,0 +1,401 @@
+ablation,game,pair,baseline_color,initial_fen,baseline_score,plies,termination
+all-hidden,1,4,white,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,1.0,49,checkmate
+all-hidden,2,5,white,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,1.0,67,checkmate
+all-hidden,3,3,white,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,1.0,71,checkmate
+all-hidden,4,0,white,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,1.0,119,checkmate
+all-hidden,5,0,black,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,1.0,100,checkmate
+all-hidden,6,7,white,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,55,checkmate
+all-hidden,7,1,black,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,0.0,105,checkmate
+all-hidden,8,4,black,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,0.0,115,checkmate
+all-hidden,9,2,white,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,1.0,151,checkmate
+all-hidden,10,5,black,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,0.0,125,checkmate
+all-hidden,11,9,black,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,0.0,79,checkmate
+all-hidden,12,9,white,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,1.0,91,checkmate
+all-hidden,13,1,white,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,1.0,185,checkmate
+all-hidden,14,2,black,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,1.0,170,checkmate
+all-hidden,15,3,black,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,1.0,144,checkmate
+all-hidden,16,10,white,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,1.0,107,checkmate
+all-hidden,17,8,white,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,107,checkmate
+all-hidden,18,12,black,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,1.0,84,checkmate
+all-hidden,19,6,white,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,125,checkmate
+all-hidden,20,12,white,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,1.0,119,checkmate
+all-hidden,21,14,black,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,1.0,78,checkmate
+all-hidden,22,13,white,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,1.0,119,checkmate
+all-hidden,23,11,black,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,1.0,168,checkmate
+all-hidden,24,7,black,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,194,checkmate
+all-hidden,25,15,black,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,1.0,100,checkmate
+all-hidden,26,15,white,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,1.0,107,checkmate
+all-hidden,27,8,black,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,0.0,221,checkmate
+all-hidden,28,19,white,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,1.0,73,checkmate
+all-hidden,29,27,black,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.5,31,threefold repetition
+all-hidden,30,17,black,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,1.0,134,checkmate
+all-hidden,31,16,black,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,1.0,130,checkmate
+all-hidden,32,18,white,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,1.0,85,checkmate
+all-hidden,33,22,white,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,1.0,109,checkmate
+all-hidden,34,18,black,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,0.5,75,threefold repetition
+all-hidden,35,20,black,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,0.5,143,threefold repetition
+all-hidden,36,10,black,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.5,286,fifty-move rule
+all-hidden,37,20,white,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,171,checkmate
+all-hidden,38,14,white,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,1.0,245,checkmate
+all-hidden,39,29,black,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,1.0,56,checkmate
+all-hidden,40,16,white,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,0.5,121,threefold repetition
+all-hidden,41,23,black,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.0,107,checkmate
+all-hidden,42,17,white,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,1.0,175,checkmate
+all-hidden,43,22,black,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,1.0,158,checkmate
+all-hidden,44,33,black,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,0.5,10,threefold repetition
+all-hidden,45,25,white,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,0.5,81,threefold repetition
+all-hidden,46,13,black,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.5,284,fifty-move rule
+all-hidden,47,21,black,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,1.0,184,checkmate
+all-hidden,48,11,white,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.5,328,fifty-move rule
+all-hidden,49,6,black,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.5,340,fifty-move rule
+all-hidden,50,19,black,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,1.0,160,checkmate
+all-hidden,51,21,white,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,0.5,213,threefold repetition
+all-hidden,52,24,black,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,1.0,118,checkmate
+all-hidden,53,23,white,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,1.0,175,checkmate
+all-hidden,54,25,black,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,1.0,144,checkmate
+all-hidden,55,26,white,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.5,143,insufficient material
+all-hidden,56,27,white,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,153,checkmate
+all-hidden,57,29,white,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,1.0,135,checkmate
+all-hidden,58,28,black,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,0.5,133,threefold repetition
+all-hidden,59,30,white,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,0.5,113,threefold repetition
+all-hidden,60,28,white,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,1.0,157,checkmate
+all-hidden,61,26,black,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.0,179,checkmate
+all-hidden,62,30,black,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,1.0,132,checkmate
+all-hidden,63,24,white,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,0.0,222,checkmate
+all-hidden,64,31,white,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,0.0,156,checkmate
+all-hidden,65,36,white,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,1.0,85,checkmate
+all-hidden,66,31,black,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,1.0,156,checkmate
+all-hidden,67,32,black,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,0.0,173,checkmate
+all-hidden,68,33,white,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,1.0,155,checkmate
+all-hidden,69,32,white,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,0.5,156,threefold repetition
+all-hidden,70,35,white,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,1.0,119,checkmate
+all-hidden,71,34,black,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,1.0,122,checkmate
+all-hidden,72,42,white,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,1.0,85,checkmate
+all-hidden,73,35,black,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,0.5,115,threefold repetition
+all-hidden,74,34,white,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,1.0,139,checkmate
+all-hidden,75,40,black,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,1.0,80,checkmate
+all-hidden,76,37,black,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,0.0,119,checkmate
+all-hidden,77,38,black,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,100,threefold repetition
+all-hidden,78,39,black,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,0.5,99,threefold repetition
+all-hidden,79,39,white,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,1.0,109,checkmate
+all-hidden,80,42,black,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,0.0,117,checkmate
+all-hidden,81,43,white,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,111,checkmate
+all-hidden,82,41,white,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,1.0,131,checkmate
+all-hidden,83,38,white,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.0,172,checkmate
+all-hidden,84,44,black,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,1.0,122,checkmate
+all-hidden,85,36,black,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,1.0,188,checkmate
+all-hidden,86,41,black,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,1.0,152,checkmate
+all-hidden,87,43,black,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,152,checkmate
+all-hidden,88,48,white,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,1.0,97,checkmate
+all-hidden,89,40,white,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,1.0,175,checkmate
+all-hidden,90,45,white,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.0,162,checkmate
+all-hidden,91,47,white,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,125,checkmate
+all-hidden,92,49,black,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,1.0,112,checkmate
+all-hidden,93,37,white,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,0.5,238,fifty-move rule
+all-hidden,94,48,black,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,0.0,125,checkmate
+all-hidden,95,47,black,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,154,checkmate
+all-hidden,96,45,black,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.5,203,insufficient material
+all-hidden,97,44,white,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,0.5,213,fifty-move rule
+all-hidden,98,46,white,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,0.5,190,insufficient material
+all-hidden,99,49,white,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.5,143,threefold repetition
+all-hidden,100,46,black,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,0.5,240,fifty-move rule
+king-safety,1,0,white,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,1.0,121,checkmate
+king-safety,2,2,white,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,0.5,56,threefold repetition
+king-safety,3,14,white,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.5,18,threefold repetition
+king-safety,4,5,black,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,1.0,90,checkmate
+king-safety,5,11,black,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.5,53,threefold repetition
+king-safety,6,3,white,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,1.0,105,checkmate
+king-safety,7,9,black,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,1.0,76,checkmate
+king-safety,8,9,white,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,0.5,66,threefold repetition
+king-safety,9,8,black,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,86,checkmate
+king-safety,10,5,white,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,0.0,112,checkmate
+king-safety,11,6,black,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.0,97,checkmate
+king-safety,12,4,black,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,1.0,126,checkmate
+king-safety,13,13,white,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.5,25,threefold repetition
+king-safety,14,6,white,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.0,132,checkmate
+king-safety,15,1,black,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,0.0,145,checkmate
+king-safety,16,7,black,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,130,checkmate
+king-safety,17,0,black,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,0.0,153,checkmate
+king-safety,18,17,black,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,0.5,24,threefold repetition
+king-safety,19,1,white,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,0.0,164,checkmate
+king-safety,20,7,white,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,0.5,121,threefold repetition
+king-safety,21,2,black,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,0.0,145,checkmate
+king-safety,22,10,white,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.0,114,checkmate
+king-safety,23,4,white,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,1.0,189,checkmate
+king-safety,24,3,black,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,0.5,176,fifty-move rule
+king-safety,25,8,white,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,167,checkmate
+king-safety,26,11,white,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.0,136,checkmate
+king-safety,27,13,black,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.5,82,threefold repetition
+king-safety,28,10,black,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.0,165,checkmate
+king-safety,29,12,white,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,1.0,133,checkmate
+king-safety,30,20,white,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,65,checkmate
+king-safety,31,15,white,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,1.0,87,checkmate
+king-safety,32,12,black,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,1.0,156,checkmate
+king-safety,33,15,black,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,1.0,94,checkmate
+king-safety,34,18,white,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,1.0,83,checkmate
+king-safety,35,16,white,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,1.0,123,checkmate
+king-safety,36,17,white,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,1.0,93,checkmate
+king-safety,37,14,black,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.0,149,checkmate
+king-safety,38,18,black,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,1.0,92,checkmate
+king-safety,39,22,white,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,0.5,66,threefold repetition
+king-safety,40,22,black,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,0.5,60,threefold repetition
+king-safety,41,20,black,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,116,checkmate
+king-safety,42,16,black,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,0.0,159,checkmate
+king-safety,43,36,white,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,0.5,9,threefold repetition
+king-safety,44,21,white,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,0.5,74,threefold repetition
+king-safety,45,36,black,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,0.5,9,threefold repetition
+king-safety,46,23,black,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.5,75,threefold repetition
+king-safety,47,25,white,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,0.5,64,threefold repetition
+king-safety,48,26,white,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.0,78,checkmate
+king-safety,49,19,white,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,0.0,124,checkmate
+king-safety,50,19,black,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,0.5,108,threefold repetition
+king-safety,51,21,black,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,1.0,134,checkmate
+king-safety,52,27,black,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.0,99,checkmate
+king-safety,53,23,white,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.5,130,threefold repetition
+king-safety,54,27,white,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.0,108,checkmate
+king-safety,55,24,black,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,0.5,127,threefold repetition
+king-safety,56,31,white,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,1.0,89,checkmate
+king-safety,57,29,white,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,1.0,119,checkmate
+king-safety,58,26,black,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,1.0,128,checkmate
+king-safety,59,25,black,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,0.0,155,checkmate
+king-safety,60,29,black,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,0.0,125,checkmate
+king-safety,61,33,black,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,0.0,97,checkmate
+king-safety,62,31,black,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,0.0,121,checkmate
+king-safety,63,30,black,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,1.0,128,checkmate
+king-safety,64,28,white,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,0.0,150,checkmate
+king-safety,65,32,white,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,1.0,101,checkmate
+king-safety,66,30,white,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,0.5,127,threefold repetition
+king-safety,67,38,white,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,46,threefold repetition
+king-safety,68,35,white,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,0.5,96,threefold repetition
+king-safety,69,34,black,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,1.0,110,checkmate
+king-safety,70,32,black,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,1.0,136,checkmate
+king-safety,71,35,black,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,1.0,118,checkmate
+king-safety,72,33,white,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,1.0,149,checkmate
+king-safety,73,28,black,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,0.5,215,stalemate
+king-safety,74,24,white,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,0.5,275,threefold repetition
+king-safety,75,37,black,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,0.0,119,checkmate
+king-safety,76,39,white,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,1.0,103,checkmate
+king-safety,77,37,white,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,0.0,176,checkmate
+king-safety,78,40,black,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,1.0,120,checkmate
+king-safety,79,40,white,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,0.0,128,checkmate
+king-safety,80,41,white,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,1.0,111,checkmate
+king-safety,81,43,black,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,102,checkmate
+king-safety,82,45,white,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,1.0,85,checkmate
+king-safety,83,45,black,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.5,76,threefold repetition
+king-safety,84,41,black,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,0.5,134,threefold repetition
+king-safety,85,44,black,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,0.5,108,threefold repetition
+king-safety,86,44,white,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,0.0,128,checkmate
+king-safety,87,43,white,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,0.0,138,checkmate
+king-safety,88,42,black,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,1.0,152,checkmate
+king-safety,89,46,white,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,1.0,117,checkmate
+king-safety,90,34,white,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,0.5,311,threefold repetition
+king-safety,91,47,black,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,116,checkmate
+king-safety,92,38,black,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,219,fifty-move rule
+king-safety,93,42,white,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,0.5,201,insufficient material
+king-safety,94,48,white,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,1.0,127,checkmate
+king-safety,95,49,black,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.0,123,checkmate
+king-safety,96,49,white,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.0,144,checkmate
+king-safety,97,48,black,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,0.5,158,threefold repetition
+king-safety,98,47,white,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,205,checkmate
+king-safety,99,46,black,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,0.5,204,fifty-move rule
+king-safety,100,39,black,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,0.5,384,fifty-move rule
+slider-and-knight-reach,1,15,black,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,0.5,20,threefold repetition
+slider-and-knight-reach,2,2,black,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,0.5,46,threefold repetition
+slider-and-knight-reach,3,7,black,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,0.5,44,threefold repetition
+slider-and-knight-reach,4,4,black,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,0.5,60,threefold repetition
+slider-and-knight-reach,5,14,white,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.5,41,threefold repetition
+slider-and-knight-reach,6,15,white,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,0.5,43,threefold repetition
+slider-and-knight-reach,7,13,black,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.5,57,threefold repetition
+slider-and-knight-reach,8,5,black,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,0.5,70,threefold repetition
+slider-and-knight-reach,9,0,black,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,0.5,91,threefold repetition
+slider-and-knight-reach,10,4,white,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,0.5,79,threefold repetition
+slider-and-knight-reach,11,2,white,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,0.5,92,insufficient material
+slider-and-knight-reach,12,1,black,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,1.0,114,checkmate
+slider-and-knight-reach,13,1,white,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,1.0,115,checkmate
+slider-and-knight-reach,14,8,white,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,111,checkmate
+slider-and-knight-reach,15,3,white,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,0.5,111,threefold repetition
+slider-and-knight-reach,16,9,black,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,1.0,110,checkmate
+slider-and-knight-reach,17,6,white,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,117,checkmate
+slider-and-knight-reach,18,9,white,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,1.0,111,checkmate
+slider-and-knight-reach,19,7,white,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,137,checkmate
+slider-and-knight-reach,20,5,white,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,0.0,156,checkmate
+slider-and-knight-reach,21,11,white,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.5,111,threefold repetition
+slider-and-knight-reach,22,18,white,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,0.5,95,threefold repetition
+slider-and-knight-reach,23,26,black,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.5,10,threefold repetition
+slider-and-knight-reach,24,26,white,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.5,12,threefold repetition
+slider-and-knight-reach,25,16,white,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,0.5,129,insufficient material
+slider-and-knight-reach,26,14,black,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.5,137,threefold repetition
+slider-and-knight-reach,27,12,white,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,0.5,106,threefold repetition
+slider-and-knight-reach,28,3,black,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,0.5,170,threefold repetition
+slider-and-knight-reach,29,17,black,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,1.0,140,checkmate
+slider-and-knight-reach,30,8,black,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,180,checkmate
+slider-and-knight-reach,31,19,white,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,1.0,155,checkmate
+slider-and-knight-reach,32,17,white,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,0.5,152,threefold repetition
+slider-and-knight-reach,33,18,black,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,0.0,139,checkmate
+slider-and-knight-reach,34,16,black,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,1.0,168,checkmate
+slider-and-knight-reach,35,13,white,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,1.0,145,checkmate
+slider-and-knight-reach,36,19,black,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,0.0,151,checkmate
+slider-and-knight-reach,37,11,black,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.5,195,fifty-move rule
+slider-and-knight-reach,38,0,white,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,0.5,273,threefold repetition
+slider-and-knight-reach,39,6,black,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,218,checkmate
+slider-and-knight-reach,40,10,white,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.5,225,fifty-move rule
+slider-and-knight-reach,41,10,black,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.5,249,threefold repetition
+slider-and-knight-reach,42,36,black,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,0.5,9,threefold repetition
+slider-and-knight-reach,43,20,white,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,189,checkmate
+slider-and-knight-reach,44,38,white,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,18,threefold repetition
+slider-and-knight-reach,45,21,black,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,0.5,101,threefold repetition
+slider-and-knight-reach,46,21,white,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,1.0,127,checkmate
+slider-and-knight-reach,47,24,black,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,0.5,100,threefold repetition
+slider-and-knight-reach,48,25,white,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,1.0,113,checkmate
+slider-and-knight-reach,49,24,white,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,1.0,113,checkmate
+slider-and-knight-reach,50,12,black,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,0.5,298,threefold repetition
+slider-and-knight-reach,51,20,black,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,212,checkmate
+slider-and-knight-reach,52,28,black,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,1.0,114,checkmate
+slider-and-knight-reach,53,28,white,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,1.0,125,checkmate
+slider-and-knight-reach,54,29,white,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,0.5,117,threefold repetition
+slider-and-knight-reach,55,23,black,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.5,188,threefold repetition
+slider-and-knight-reach,56,27,black,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.0,149,checkmate
+slider-and-knight-reach,57,31,white,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,1.0,105,checkmate
+slider-and-knight-reach,58,22,black,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,1.0,212,checkmate
+slider-and-knight-reach,59,36,white,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,1.0,89,checkmate
+slider-and-knight-reach,60,27,white,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,181,checkmate
+slider-and-knight-reach,61,29,black,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,0.5,157,threefold repetition
+slider-and-knight-reach,62,34,white,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,0.5,111,threefold repetition
+slider-and-knight-reach,63,23,white,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.5,229,fifty-move rule
+slider-and-knight-reach,64,30,white,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,1.0,169,checkmate
+slider-and-knight-reach,65,31,black,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,1.0,162,checkmate
+slider-and-knight-reach,66,41,black,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,0.5,39,threefold repetition
+slider-and-knight-reach,67,35,white,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,0.5,126,insufficient material
+slider-and-knight-reach,68,33,white,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,1.0,171,checkmate
+slider-and-knight-reach,69,32,black,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,1.0,174,checkmate
+slider-and-knight-reach,70,32,white,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,0.5,157,threefold repetition
+slider-and-knight-reach,71,22,white,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,0.5,275,fifty-move rule
+slider-and-knight-reach,72,40,white,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,0.5,78,threefold repetition
+slider-and-knight-reach,73,25,black,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,0.0,273,checkmate
+slider-and-knight-reach,74,34,black,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,1.0,184,checkmate
+slider-and-knight-reach,75,35,black,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,1.0,188,checkmate
+slider-and-knight-reach,76,37,black,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,1.0,180,checkmate
+slider-and-knight-reach,77,39,black,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,1.0,150,checkmate
+slider-and-knight-reach,78,38,black,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,156,threefold repetition
+slider-and-knight-reach,79,40,black,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,0.0,149,checkmate
+slider-and-knight-reach,80,33,black,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,0.5,233,fifty-move rule
+slider-and-knight-reach,81,37,white,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,1.0,221,checkmate
+slider-and-knight-reach,82,49,white,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.5,33,threefold repetition
+slider-and-knight-reach,83,45,black,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.5,50,threefold repetition
+slider-and-knight-reach,84,41,white,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,1.0,135,checkmate
+slider-and-knight-reach,85,30,black,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,0.5,278,fifty-move rule
+slider-and-knight-reach,86,45,white,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.5,67,threefold repetition
+slider-and-knight-reach,87,42,black,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,0.5,115,threefold repetition
+slider-and-knight-reach,88,43,black,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,122,checkmate
+slider-and-knight-reach,89,44,white,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,1.0,121,checkmate
+slider-and-knight-reach,90,43,white,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,153,checkmate
+slider-and-knight-reach,91,49,black,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.5,55,threefold repetition
+slider-and-knight-reach,92,46,black,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,1.0,108,checkmate
+slider-and-knight-reach,93,39,white,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,0.5,259,fifty-move rule
+slider-and-knight-reach,94,44,black,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,1.0,154,checkmate
+slider-and-knight-reach,95,42,white,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,0.5,215,fifty-move rule
+slider-and-knight-reach,96,47,white,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,159,checkmate
+slider-and-knight-reach,97,48,white,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,1.0,161,checkmate
+slider-and-knight-reach,98,47,black,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,160,checkmate
+slider-and-knight-reach,99,46,white,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,0.0,208,checkmate
+slider-and-knight-reach,100,48,black,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,0.5,208,threefold repetition
+pawn-structure,1,11,black,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,0.5,36,threefold repetition
+pawn-structure,2,3,black,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,0.5,60,threefold repetition
+pawn-structure,3,3,white,r2qkbnr/pp3ppp/2n1p3/3pP3/3p2b1/2P2N2/PP1NBPPP/R1BQ1RK1 w kq - 0 9,0.5,72,threefold repetition
+pawn-structure,4,9,black,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,1.0,106,checkmate
+pawn-structure,5,17,white,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,0.5,24,threefold repetition
+pawn-structure,6,7,white,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,107,checkmate
+pawn-structure,7,1,white,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,0.0,120,checkmate
+pawn-structure,8,2,white,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,1.0,129,checkmate
+pawn-structure,9,0,white,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,0.0,140,checkmate
+pawn-structure,10,4,black,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,1.0,126,checkmate
+pawn-structure,11,6,black,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,0.5,110,threefold repetition
+pawn-structure,12,8,white,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,1.0,123,checkmate
+pawn-structure,13,10,black,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.0,139,checkmate
+pawn-structure,14,9,white,rn1q1rk1/pp2ppbp/3p1np1/8/3PP1b1/N2B1N2/PP3PPP/R1BQ1RK1 w - - 5 9,0.0,138,checkmate
+pawn-structure,15,13,white,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.5,103,insufficient material
+pawn-structure,16,4,white,r1bqr1k1/1pp2ppp/2np1n2/p2Np3/1bP5/1P3NP1/P2PPPBP/R1BQ1RK1 w - - 0 9,1.0,153,checkmate
+pawn-structure,17,5,white,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,1.0,171,checkmate
+pawn-structure,18,11,white,r1bqk1nr/ppn1b1pp/2pp4/5p2/2PPp3/2N3PN/PP2PPBP/R1BQK2R w KQkq - 3 9,1.0,143,checkmate
+pawn-structure,19,1,black,r1b1k2r/pppp1ppp/2n2nq1/5N2/4P3/2P1b3/PP1N1PPP/R2QKB1R w KQkq - 0 9,0.5,169,threefold repetition
+pawn-structure,20,5,black,r1b1kb1r/pp4pp/1qn1p3/2pp1p2/3Pn2B/2PBPN2/PP3PPP/RNQ1K2R w KQkq - 0 9,0.5,164,threefold repetition
+pawn-structure,21,12,white,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,0.5,144,threefold repetition
+pawn-structure,22,12,black,r1bqk2r/pp2ppbp/3p1np1/1Np5/P3PP2/5N2/1PPP2PP/R1BQ1RK1 w kq - 1 9,0.5,139,threefold repetition
+pawn-structure,23,6,white,rn2kb1r/pp3pp1/2p2q1p/3p1b2/3P4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,199,checkmate
+pawn-structure,24,7,black,rn1qk2r/pp3ppp/2p1pn2/4N3/PbpPb3/2N3P1/1P2PPBP/R1BQK2R w KQkq - 3 9,1.0,184,checkmate
+pawn-structure,25,8,black,r2qkb1r/pb1ppppp/1pn5/4P3/2P3P1/2p2N2/PP3PP1/R1BQKB1R w KQkq - 0 9,0.5,177,threefold repetition
+pawn-structure,26,26,white,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,0.5,10,threefold repetition
+pawn-structure,27,13,black,rnbqr1k1/ppp2ppp/3p1n2/4p3/2P5/P1QP1NP1/1P2PP1P/R1B1KB1R w KQ - 1 9,0.0,149,checkmate
+pawn-structure,28,16,white,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,1.0,123,checkmate
+pawn-structure,29,18,black,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,1.0,88,checkmate
+pawn-structure,30,19,white,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,1.0,109,checkmate
+pawn-structure,31,15,black,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,1.0,144,checkmate
+pawn-structure,32,2,black,r2qkb1r/p2n1ppp/np2p3/2ppP3/3P4/2P5/PP1NNPPP/R1BQK2R w KQkq - 0 9,0.5,238,insufficient material
+pawn-structure,33,16,black,r2qk1nr/pp1nbppp/2p3b1/3p4/3P1B2/2N1P2P/PP2NPP1/R2QKB1R w KQkq - 1 9,0.0,139,checkmate
+pawn-structure,34,19,black,r2qkb1r/pp1nnpp1/2p1p2p/4Pb2/2BP4/2N1B3/PP3PPP/R2QK1NR w KQkq - 2 9,1.0,84,checkmate
+pawn-structure,35,0,black,rnbqk2r/1p2bppp/5n2/p1Pp4/8/P4NP1/1P1NPP1P/R1BQKB1R w KQkq - 0 9,0.5,230,fifty-move rule
+pawn-structure,36,14,black,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.5,171,fifty-move rule
+pawn-structure,37,15,white,r1bqkb1r/1p1n1ppp/p1n1p3/2p1P3/2B5/2NP1N2/PP3PPP/R1BQ1RK1 w kq - 1 9,0.5,206,threefold repetition
+pawn-structure,38,17,black,r1b2b1r/ppp1k1pp/3q1n2/4p1N1/8/1n6/PPPP1PPP/RNBQK2R w KQ - 0 9,1.0,170,checkmate
+pawn-structure,39,14,white,r1bq1rk1/pp3ppp/2n1pn2/2pp4/2P5/1QbP1NP1/PP2PPBP/R1B2RK1 w - - 0 9,0.5,231,fifty-move rule
+pawn-structure,40,10,white,r1bq1rk1/ppppnpbp/6p1/4n3/2BNP3/2N1B3/PPPQ1PPP/R3K2R w KQ - 7 9,0.5,310,insufficient material
+pawn-structure,41,20,white,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,0.5,123,stalemate
+pawn-structure,42,22,white,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,0.5,96,threefold repetition
+pawn-structure,43,21,black,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,0.0,121,checkmate
+pawn-structure,44,24,black,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,1.0,106,checkmate
+pawn-structure,45,23,white,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.0,122,checkmate
+pawn-structure,46,21,white,r1bq1rk1/ppp1bppp/3p1n2/8/3nP3/2N3P1/PPP2PBP/R1BQ1RK1 w - - 0 9,1.0,153,checkmate
+pawn-structure,47,28,white,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,1.0,73,checkmate
+pawn-structure,48,25,white,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,1.0,121,checkmate
+pawn-structure,49,25,black,r1bq1rk1/pp1p2bp/n1p2np1/4pp2/Q1P5/2N1P1P1/PP1PNPBP/R1B2RK1 w - - 0 9,1.0,102,checkmate
+pawn-structure,50,20,black,rnbq1rk1/1pp1bppp/p3pn2/8/Q1pP4/5NP1/PP1BPPBP/RN3RK1 w - - 0 9,1.0,196,checkmate
+pawn-structure,51,26,black,r1b1k2r/p1ppnpp1/1pn2q2/2b4p/3NP3/2P1B1PP/PP3P2/RN1QKB1R w KQkq - 0 9,1.0,106,checkmate
+pawn-structure,52,27,white,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,125,checkmate
+pawn-structure,53,22,black,r1bq1rk1/pp3ppp/2nbp3/2pn4/3P4/2P2NP1/PP3PBP/RNBQK2R w KQ - 1 9,1.0,170,checkmate
+pawn-structure,54,31,white,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,1.0,97,checkmate
+pawn-structure,55,18,white,rnbq1rk1/ppp2ppp/5n2/8/1bBp4/2N1P3/PP2NPPP/R1BQ1RK1 w - - 0 9,0.5,294,fifty-move rule
+pawn-structure,56,27,black,r1bqk2r/pp1nppb1/2pp2pp/3P3n/2P5/2N1BN2/PP2PPPP/R2QKB1R w KQkq - 0 9,1.0,132,checkmate
+pawn-structure,57,30,white,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,1.0,131,checkmate
+pawn-structure,58,23,black,r2qk2r/pp1n1ppp/2pb1n2/3p2B1/3P2b1/2N1PN2/PPQ2PPP/R3KB1R w KQkq - 1 9,0.5,186,threefold repetition
+pawn-structure,59,32,black,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,1.0,128,checkmate
+pawn-structure,60,24,white,r2qkb1r/pp1bppp1/3p1n1p/6B1/3QP3/2N5/PPP2PPP/R3KB1R w KQkq - 0 9,1.0,203,checkmate
+pawn-structure,61,33,white,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,1.0,111,checkmate
+pawn-structure,62,31,black,rn2k1nr/pp1bp2p/3p2p1/q1pP1p2/2P5/1QP2N2/P3PPPP/R1B1KB1R w KQkq - 4 9,0.0,137,checkmate
+pawn-structure,63,30,black,r2qk2r/1bpp2pp/np2pn2/p1bP1p2/2PN4/6P1/PP2PPBP/RNBQ1RK1 w kq - 3 9,1.0,170,checkmate
+pawn-structure,64,35,white,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,1.0,127,checkmate
+pawn-structure,65,37,white,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,0.5,102,threefold repetition
+pawn-structure,66,28,black,r1b1kb1r/pp1n1ppp/1qn1p3/2ppP3/3P1P2/2P2N2/PP3KPP/R1BQ1BNR w kq - 5 9,1.0,194,checkmate
+pawn-structure,67,29,black,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,0.5,180,threefold repetition
+pawn-structure,68,36,black,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,1.0,134,checkmate
+pawn-structure,69,36,white,rn1qk2r/pbpp1p2/1p2pn1p/6p1/2PP4/2b3B1/PP1NPPPP/R2QKB1R w KQkq - 0 9,1.0,139,checkmate
+pawn-structure,70,37,black,r1bq1rk1/pp1nbppp/2p1p3/2Pp3n/3P1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 3 9,1.0,134,checkmate
+pawn-structure,71,29,white,rn1q1rk1/pbp2ppp/1p1b1n2/3pN3/3P1B2/P1N5/1P2PPPP/R2QKB1R w KQ - 4 9,1.0,239,checkmate
+pawn-structure,72,39,white,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,1.0,111,checkmate
+pawn-structure,73,34,white,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,0.0,190,checkmate
+pawn-structure,74,33,black,r1bq1rk1/pp2bppp/2nppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9,0.5,200,threefold repetition
+pawn-structure,75,38,black,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,1.0,142,checkmate
+pawn-structure,76,35,black,r1b1kb1r/1pqp1ppp/p3pn2/8/P2nP3/2N5/1PP1BPPP/R1BQ1RK1 w kq - 0 9,1.0,200,checkmate
+pawn-structure,77,43,white,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,1.0,73,checkmate
+pawn-structure,78,41,black,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,1.0,88,checkmate
+pawn-structure,79,32,white,r2qkbnr/5ppp/p1bpp3/1pp5/2P1PP2/1P6/PB1PQ1PP/RN2K1NR w KQkq - 0 9,0.5,248,stalemate
+pawn-structure,80,34,black,r2q1rk1/pppb1pbp/2np1np1/4p3/B1N1P3/2PP1N2/PP3PPP/R1BQK2R w KQ - 4 9,0.5,243,fifty-move rule
+pawn-structure,81,42,black,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,1.0,128,checkmate
+pawn-structure,82,40,black,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,0.0,177,checkmate
+pawn-structure,83,40,white,r2qk2r/pb1nppbp/1p1p1np1/2p5/4P3/2PP1N2/PP3PPP/RNBQRBK1 w kq - 2 9,0.5,172,fifty-move rule
+pawn-structure,84,42,white,r1bq1rk1/1pp2ppp/p1nppn2/8/2PP4/2N2NP1/PP1QPP1P/3RKB1R w K - 0 9,1.0,159,checkmate
+pawn-structure,85,45,white,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,1.0,113,checkmate
+pawn-structure,86,46,white,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,0.0,124,checkmate
+pawn-structure,87,47,black,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,0.5,85,threefold repetition
+pawn-structure,88,43,black,r1bqkb1r/pp3pp1/1nnPp3/2p4p/8/1B1P4/PPP1QPPP/RNB1K1NR w KQkq - 2 9,0.0,159,checkmate
+pawn-structure,89,41,white,r2qk2r/pbpn1ppp/1p1b1n2/3p4/8/1P3NP1/PB1PPPBP/RN1Q1RK1 w kq - 0 9,0.5,195,fifty-move rule
+pawn-structure,90,44,white,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,0.5,152,threefold repetition
+pawn-structure,91,46,black,r1bq1rk1/ppp1nppp/1b1p1n2/1B2p3/2N1P3/2PP1N2/PP3PPP/R1BQ1RK1 w - - 6 9,1.0,128,checkmate
+pawn-structure,92,45,black,rn1qk2r/pbpp1ppp/1p2pb2/8/2PP4/2N1PNP1/PP3PP1/R2QKB1R w KQkq - 1 9,0.0,165,checkmate
+pawn-structure,93,47,white,r1bqk2r/ppp2ppp/2np1n2/8/2P1p2N/P5P1/1P1PPP1P/R1BQKB1R w KQkq - 1 9,1.0,141,checkmate
+pawn-structure,94,44,black,r1b1kb1r/pp1q1ppp/2n1pn2/8/2Bp4/1N3N2/PPP2PPP/R1BQ1RK1 w kq - 6 9,0.5,151,insufficient material
+pawn-structure,95,48,white,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,1.0,119,checkmate
+pawn-structure,96,48,black,rnbq1rk1/p2p1ppp/1p2pn2/b7/2Pp1N2/P1N1P3/1P1B1PPP/R2QKB1R w KQ - 0 9,0.5,99,threefold repetition
+pawn-structure,97,39,black,rnb1k2r/1pq1bppp/p2ppn2/8/2PNP3/2NB4/PP2QPPP/R1B1K2R w KQkq - 3 9,1.0,254,checkmate
+pawn-structure,98,49,black,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,1.0,108,checkmate
+pawn-structure,99,49,white,rn1qkb1r/1p3pp1/p2pbn2/4p1Bp/4P3/2N4P/PPP1NPP1/R2QKB1R w KQkq - 2 9,0.0,140,checkmate
+pawn-structure,100,38,white,r1bq1rk1/ppp2ppp/2n2n2/4p1B1/1bP5/2N1PN2/PPQ2PPP/R3KB1R w KQ - 0 9,0.5,400,max plies

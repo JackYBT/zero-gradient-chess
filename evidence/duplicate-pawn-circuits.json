@@ -1,0 +1,533 @@
+{
+  "rows": [
+    {
+      "network": "Neon",
+      "keep": 144,
+      "duplicate": 224,
+      "bias": -64,
+      "nonzero_input_indices": [
+        41,
+        48
+      ],
+      "input_values": [
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 145,
+      "duplicate": 225,
+      "bias": -64,
+      "nonzero_input_indices": [
+        392,
+        401
+      ],
+      "input_values": [
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 146,
+      "duplicate": 226,
+      "bias": -64,
+      "nonzero_input_indices": [
+        40,
+        42,
+        49
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 147,
+      "duplicate": 227,
+      "bias": -64,
+      "nonzero_input_indices": [
+        393,
+        400,
+        402
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 148,
+      "duplicate": 228,
+      "bias": -64,
+      "nonzero_input_indices": [
+        41,
+        43,
+        50
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 149,
+      "duplicate": 229,
+      "bias": -64,
+      "nonzero_input_indices": [
+        394,
+        401,
+        403
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 150,
+      "duplicate": 230,
+      "bias": -64,
+      "nonzero_input_indices": [
+        42,
+        44,
+        51
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 151,
+      "duplicate": 231,
+      "bias": -64,
+      "nonzero_input_indices": [
+        395,
+        402,
+        404
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 152,
+      "duplicate": 232,
+      "bias": -64,
+      "nonzero_input_indices": [
+        43,
+        45,
+        52
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 153,
+      "duplicate": 233,
+      "bias": -64,
+      "nonzero_input_indices": [
+        396,
+        403,
+        405
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 154,
+      "duplicate": 234,
+      "bias": -64,
+      "nonzero_input_indices": [
+        44,
+        46,
+        53
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 155,
+      "duplicate": 235,
+      "bias": -64,
+      "nonzero_input_indices": [
+        397,
+        404,
+        406
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 156,
+      "duplicate": 236,
+      "bias": -64,
+      "nonzero_input_indices": [
+        45,
+        47,
+        54
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 157,
+      "duplicate": 237,
+      "bias": -64,
+      "nonzero_input_indices": [
+        398,
+        405,
+        407
+      ],
+      "input_values": [
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 158,
+      "duplicate": 238,
+      "bias": -64,
+      "nonzero_input_indices": [
+        46,
+        55
+      ],
+      "input_values": [
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Neon",
+      "keep": 159,
+      "duplicate": 239,
+      "bias": -64,
+      "nonzero_input_indices": [
+        399,
+        406
+      ],
+      "input_values": [
+        64,
+        64
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3138,
+      "duplicate": 3144,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        41,
+        48
+      ],
+      "input_values": [
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3154,
+      "duplicate": 3160,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        40,
+        42,
+        49
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3170,
+      "duplicate": 3176,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        41,
+        43,
+        50
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3186,
+      "duplicate": 3192,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        42,
+        44,
+        51
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3202,
+      "duplicate": 3208,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        43,
+        45,
+        52
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3218,
+      "duplicate": 3224,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        44,
+        46,
+        53
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3234,
+      "duplicate": 3240,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        45,
+        47,
+        54
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 3250,
+      "duplicate": 3255,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        46,
+        55
+      ],
+      "input_values": [
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6610,
+      "duplicate": 6616,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        392,
+        401
+      ],
+      "input_values": [
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6626,
+      "duplicate": 6632,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        393,
+        400,
+        402
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6642,
+      "duplicate": 6648,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        394,
+        401,
+        403
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6658,
+      "duplicate": 6664,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        395,
+        402,
+        404
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6674,
+      "duplicate": 6680,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        396,
+        403,
+        405
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6690,
+      "duplicate": 6696,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        397,
+        404,
+        406
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6706,
+      "duplicate": 6712,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        398,
+        405,
+        407
+      ],
+      "input_values": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "network": "Fable",
+      "keep": 6722,
+      "duplicate": 6727,
+      "keep_concept": "passed pawn guarded by an own pawn (protMg/protEg)",
+      "duplicate_concept": "pawn guarded by a pawn (suppMg/suppEg)",
+      "bias": -8,
+      "nonzero_input_indices": [
+        399,
+        406
+      ],
+      "input_values": [
+        8,
+        8
+      ]
+    }
+  ],
+  "interpretation": "Within each network these pairs have identical input rows and biases. Cross-network circuits express the same rank-seven defended-pawn condition; coefficient scales and output weights need not match."
+}
