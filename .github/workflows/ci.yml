@@ -41,3 +41,8 @@ jobs:
         run: python -m pytest -q tests transport
       - name: Rebuild published tensor hashes
         run: python provenance/check_rebuild.py
+      - name: Portable analysis smoke checks
+        run: |
+          python analysis/run.py tracemap
+          python analysis/run.py shrink --quick
+          python analysis/run.py onebit --quick
