@@ -27,6 +27,11 @@ def main() -> None:
         result = compare_tensors(load_npz(work / "weights.npz"), load_npz(neon / "weights.npz"))
         if not result["all_tensors_identical"]:
             raise RuntimeError(f"Neon tensor mismatch: {result['mismatched']}")
+        fields = ("name", "dtype", "shape", "sha256")
+        neon_hashes = [{field: row[field] for field in fields} for row in result["tensors"]]
+        recorded_neon = [{field: row[field] for field in fields} for row in expected["neon"]["tensors"]]
+        if neon_hashes != recorded_neon:
+            raise RuntimeError("Neon tensors differ from published hashes")
         print(f"neon: {result['tensor_count']} tensor SHA-256 values match", flush=True)
         for model, key in (("astra", "astra-engine-net"), ("fable", "fable-net")):
             entry = next((ROOT / "authors" / model).iterdir())
