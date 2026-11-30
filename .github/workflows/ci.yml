@@ -1,0 +1,43 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      VECLIB_MAXIMUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y g++ stockfish
+          echo /usr/games >> "$GITHUB_PATH"
+          python -m pip install chess==1.11.2 numpy pytest modal
+      - name: Scanner tests and leak scan
+        run: |
+          python -m pytest -q scanner
+          python scanner/leak_scan.py .
+      - name: Existing tests
+        working-directory: harness
+        run: python -m pytest -q tests transport
+      - name: Rebuild published tensor hashes
+        run: python provenance/check_rebuild.py
