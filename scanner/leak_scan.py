@@ -45,8 +45,6 @@ MAX_NGRAM = 3
 
 ALLOWED_EMAIL_DOMAINS = {"example.com", "example.org", "example.invalid", "invalid", "users.noreply.github.com"}
 ALLOWED_EMAILS = {"noreply@anthropic.com"}
-# GitHub creates this public service identity for web merges.
-ALLOWED_EMAILS.add("@".join(("noreply", "github.com")))
 ALLOWED_IPS = {"127.0.0.1", "0.0.0.0", "255.255.255.255"}
 # PGN player labels produced by the harness: engine specs, entry ids and anchors.
 PGN_PLAYER_OK = re.compile(
@@ -75,6 +73,8 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("modal-id", re.compile(r"[a-z0-9-]+--[a-z0-9-]+\.modal\.run")),
 ]
 HIGH_ENTROPY = re.compile(r"[A-Za-z0-9+/_=-]{40,}")
+# GitHub creates this public service identity for web merges.
+ALLOWED_EMAILS.add("@".join(("noreply", "github.com")))
 PGN_TAG = re.compile(r'^\[(White|Black)\s+"([^"]*)"\]')
 TOKEN_COARSE = re.compile(r"[A-Za-z0-9_.@'’\-]+")
 TOKEN_FINE = re.compile(r"[A-Za-z0-9]+")
