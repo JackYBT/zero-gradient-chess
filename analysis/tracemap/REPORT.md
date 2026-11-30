@@ -1,5 +1,7 @@
 # TRACEMAP Report: Program-to-Weights Provenance for Handwritten Chess Nets
 
+Links to maps, tensor-check JSON and position lists refer to generated files available after the reproduction commands in [README.md](README.md); those outputs are not distributed.
+
 Prepared 2026-11-29.
 
 Scope: the three final PURE NET hand-written chess networks in `the repository`:
@@ -19,7 +21,7 @@ No training or automated tuning was used.
 
 ## 2. Bit-Identical SHA-256 Verification (Step 2)
 
-Every instrumented copy was verified against BOTH (a) a fresh run of the unmodified generators in `tracemap/ref_build/` (replicating `provenance/reproduce.sh` without touching the release tree) and (b) the recorded per-tensor SHA-256 hashes in `the repository/provenance/REGENERATE.json` (plus the shipped `weights.npz` for Neon).
+Every instrumented copy was verified against BOTH (a) a fresh run of the unmodified generators in `tracemap/ref_build/` (replicating `provenance/reproduce.sh` without touching the release tree) and (b) the recorded per-tensor SHA-256 hashes in `provenance/REGENERATE.json` (plus the shipped `weights.npz` for Neon).
 
 ### 2.1 Neon (`neon-open-0029`) — 41 / 41 Tensors + Container `.npz` Bit-Identical
 
