@@ -278,7 +278,7 @@ units (\S\ref{sec:neurons}), pawn-only spatial planes with 512 pawn-structure un
 king-bucketed HalfKAv2-style block; (2) a sparse bilinear layer that combines piece inputs with ray
 units into 18 attack, check and king-ring planes, followed by a small concave mobility network;
 (3) two stages of 1$\times$1 convolution over the 64 squares, with sum pooling, into several dozen
-channels for threats, hanging pieces, outposts and similar patterns; (4) a 64-unit gated linear layer with tapered
+channels for threats, hanging pieces, outposts and similar patterns; (4) a gated linear layer (96 allocated, 76 active) with tapered
 middlegame and endgame outputs and a hand-set scale gate. Its search is an 8-thread Lazy SMP PVS
 engine with a 7-table correction history, ProbCut, singular extensions and threat-aware move ordering.
 The best entry, round 29, kept the weights of round 28 byte for byte and changed only search and an
