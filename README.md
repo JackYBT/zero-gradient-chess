@@ -103,6 +103,10 @@ Two Elo scales appear in the data and are never mixed (plus one self-calibrated 
 - **Lichess-anchored scale** (`scale = maia_anchored`): the same games pooled with Maia games, with
   maia-1100 and maia-1900 fixed at 1628 and 1816 (`results/leaderboard/anchored.json`).
 
+Contributions: [contributor guide](CONTRIBUTING.md).
+
+Reproduce the interpretability studies: [analysis tools and reports](analysis/README.md).
+
 ## License
 
 MIT — see `LICENSE`.
