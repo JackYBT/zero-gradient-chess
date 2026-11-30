@@ -1,0 +1,39 @@
+{
+  "neon": {
+    "W_lin": {
+      "min": -2126336,
+      "max": 2126336,
+      "bits": 32
+    },
+    "W1_ray": {
+      "min": -5,
+      "max": 1,
+      "bits": 8
+    },
+    "W1_psq": {
+      "min": -15,
+      "max": 2,
+      "bits": 8
+    },
+    "W1_pstruct": {
+      "min": -3136,
+      "max": 384,
+      "bits": 16
+    },
+    "W1_k": {
+      "min": -1152,
+      "max": 1449,
+      "bits": 16
+    },
+    "pstruct_int32_sum_bound": 925824,
+    "king_int32_sum_bound": 72704
+  },
+  "fable": {
+    "input_abs_bound": 627,
+    "arm_int16_product_bound": 1040,
+    "output_abs_sum_bound": 978496,
+    "l2_product_bound": 2880
+  },
+  "route_roundtrip": "PASS",
+  "nonlinearities": "Original thresholds, clip/ReLU, GLU, bilinear gates, phase blending and final output scaling unchanged"
+}

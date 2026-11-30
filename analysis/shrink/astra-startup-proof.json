@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "status": "PASS",
+    "tensors": 7,
+    "numbers": 13217,
+    "flags": "-O3 -march=native -std=c++17 -pthread"
+  },
+  "reduced": {
+    "status": "PASS",
+    "tensors": 7,
+    "numbers": 13217,
+    "flags": "-O3 -march=native -std=c++17 -pthread"
+  }
+}
