@@ -1,0 +1,55 @@
+net,block,description,mean_abs_delta_cp,median_abs_delta_cp,max_abs_delta_cp,changed_positions,total_positions,share_changed_pct
+neon-open-0029,L1A_psqt_mat,"Layer 1A: Material + MG/EG PSQT (W_lin[:,0:2])",132.522,66.0,1469.0,429,433,99.08
+neon-open-0029,L1A_phase_counts,"Layer 1A: Phase + piece/color/npm counts (W_lin[:,2:24], b_lin)",184.485,115.0,1828.0,433,433,100.0
+neon-open-0029,L1A_phase_only_sub,"  [sub] Layer 1A phase column only (W_lin[:,2] -> forces phase=0, 100% EG)",68.473,46.0,893.0,432,433,99.77
+neon-open-0029,L1A_counts_only_sub,"  [sub] Layer 1A counts only, phase kept (W_lin[:,3:24])",184.485,115.0,1828.0,433,433,100.0
+neon-open-0029,L1A_counts_no_scale_sub,  [sub] Layer 1A counts zeroed with scale-gate GLU disabled (isolates non-scale effect),43.709,20.0,437.0,420,433,97.0
+neon-open-0029,L1B_ray_clear,"Layer 1B: Exact Ray-Clear neurons (W1_ray, b1_ray)",49.065,29.0,506.0,428,433,98.85
+neon-open-0029,L1C_pawn_spatial,"Layer 1C-spatial: 16x64 pawn spatial planes (W1_psq, b1_psq)",46.312,33.0,240.0,429,433,99.08
+neon-open-0029,L1C_pawn_struct,"Layer 1C-struct: 512 pawn-structure neurons (W1_pstruct, b1_pstruct, W_pstruct_out)",26.829,13.0,209.0,400,433,92.38
+neon-open-0029,L1D_king_perspective,"Layer 1D: HalfKAv2_hm king perspective (W1_k, b1_k, W_k_out)",35.15,14.0,562.0,409,433,94.46
+neon-open-0029,L2_ray_edges,"Layer 2: 12,312 sparse bilinear attack/check/ring edges (l2_*)",66.658,43.0,774.0,427,433,98.61
+neon-open-0029,L2_mobility_mlp,"Layer 2: 3-segment concave mobility MLPs + safe filter (W_mob_*, W_safe)",23.395,20.0,129.0,428,433,98.85
+neon-open-0029,L3_derived_3a,"Layer 3A: 21 derived spatial OR-channels (W3a, b3a)",60.626,33.0,436.0,421,433,97.23
+neon-open-0029,L3_threats,"Layer 3B Group A+: 18 threat/hanging/pin channel pairs (W3b, b3b)",24.7,13.0,190.0,368,433,84.99
+neon-open-0029,L3_king_zone,"Layer 3B Group B: 12 king-zone attacker/safe-check pairs (W3b, b3b)",32.06,7.0,641.0,304,433,70.21
+neon-open-0029,L3_positional,Layer 3B Group C: 16 outpost/rook/passer/space pairs + Z_const,21.709,17.0,105.0,424,433,97.92
+neon-open-0029,L4_out_lin,Layer 4: Full linear skip W_out_lin + b_out_lin (incl. 8 unit pass-throughs),158.254,97.0,1708.0,433,433,100.0
+neon-open-0029,L4_out_lin_direct_sub,"  [sub] Layer 4 linear terms only (tempo, castling, g3 linear; pass-throughs kept)",32.933,26.0,156.0,429,433,99.08
+neon-open-0029,L4_king_safety_glu,"Layer 4 GLU: Quadratic king safety, safe checks, opp-castle, back-rank (12 units)",38.859,14.0,798.0,319,433,73.67
+neon-open-0029,L4_imbalances_glu,"Layer 4 GLU: Material imbalances, bishop pair, bad/good bishop, Q+N (30 units)",15.718,6.0,96.0,351,433,81.06
+neon-open-0029,L4_synergies_glu,"Layer 4 GLU: Space*pieces, outside passer, mop-up, STM hanging/fork, square rule (22 units)",11.346,5.0,83.0,357,433,82.45
+neon-open-0029,L4_scale_gate,"Layer 4 GLU: Endgame scaling & drawishness gate neurons (12 units, scale base=1.0 kept)",3.37,0.0,395.0,23,433,5.31
+neon-open-0029,unused_padding,"[control] Unused padding slots (Z_UNUSED_76, H4 units 76..95, b_lin)",0.0,0.0,0.0,0,433,0.0
+neon-open-0029,ALL_ZERO_CHECK,[audit] All 41 tensors zeroed,184.485,115.0,1828.0,433,433,100.0
+fable-open-1006,psqt_material,"Direct linear piece values + PSQT (psqMg, psqEg)",144.476,58.0,1702.0,431,433,99.54
+fable-open-1006,line_units,"Slider line units: orthogonal + diagonal reach/attack/blockade (2,912 units)",29.956,25.0,146.0,426,433,98.38
+fable-open-1006,knight_reach,Knight reach & attack units (672 units),17.702,17.0,78.0,342,433,78.98
+fable-open-1006,pawn_structure_passers,Passed pawns + free ahead + protected + king proximity (432 units),11.921,0.0,214.0,94,433,21.71
+fable-open-1006,pawn_structure_other,"Isolated, doubled, phalanx, supported, backward, pawn attacks (572 units)",22.145,14.0,141.0,418,433,96.54
+fable-open-1006,bishop_color_pawns,Own pawns on own bishop's square color (96 units),6.021,3.0,42.0,235,433,54.27
+fable-open-1006,bishop_pair,Bishop pair (2 units),7.296,0.0,46.0,106,433,24.48
+fable-open-1006,king_shelter,"King pawn shelter, storm & open king files (616 units)",26.794,15.0,253.0,395,433,91.22
+fable-open-1006,king_attack_l2,"King-ring attack units + queen presence + Layer-2 convex curve (1,366 units + l2*)",20.36,3.0,467.0,298,433,68.82
+fable-open-1006,rook_files,Rook semi-open & open file units (256 units),4.845,0.0,38.0,153,433,35.33
+fable-open-1006,outposts,Knight/bishop outpost units (48 units),2.157,0.0,32.0,55,433,12.7
+fable-open-1006,phase_and_tempo,Phase gate phaseW + side-to-move bias TEMPO=12,63.002,39.0,556.0,432,433,99.77
+fable-open-1006,phase_only_sub,  [sub] Phase gate phaseW only (forces 100% EG),62.813,38.0,544.0,424,433,97.92
+fable-open-1006,tempo_only_sub,  [sub] TEMPO bias only (-12 cp constant),12.0,12.0,12.0,433,433,100.0
+fable-open-1006,unused_block_padding,"[control] Unused SIMD-8 padding slots (3,160 empty slots)",0.0,0.0,0.0,0,433,0.0
+fable-open-1006,ALL_ZERO_EXCEPT_TEMPO,"[audit] All weight tensors zeroed, TEMPO=12 kept (returns 12 on 433/433)",183.436,90.0,1953.0,430,433,99.31
+fable-open-1006,ALL_ZERO_CHECK,[audit] All 14 tensors including TEMPO zeroed (returns 0 on 433/433),183.118,91.0,1965.0,432,433,99.77
+astra-open-0025,psqt_all,Entire literal linear residual PSQT (all 768 values),139.945,75.0,1425.0,424,433,97.92
+astra-open-0025,psqt_pawn,PSQT: White & Black Pawns (128 values),74.48,39.0,455.0,415,433,95.84
+astra-open-0025,psqt_knight,PSQT: White & Black Knights (128 values),134.503,40.0,695.0,344,433,79.45
+astra-open-0025,psqt_bishop,PSQT: White & Black Bishops (128 values),127.848,15.0,699.0,339,433,78.29
+astra-open-0025,psqt_rook,PSQT: White & Black Rooks (128 values),50.129,5.0,1014.0,248,433,57.27
+astra-open-0025,psqt_queen,PSQT: White & Black Queens (128 values),34.533,0.0,955.0,119,433,27.48
+astra-open-0025,psqt_king,PSQT: White & Black Kings (128 values),15.413,10.0,55.0,234,433,54.04
+astra-open-0025,proj_all,"Entire smooth trigonometric 16-8-1 neural branch (w1, b1, w2 active, w3 = 12,328 values)",3.778,2.0,43.0,349,433,80.6
+astra-open-0025,proj_group_0,"Smooth projection group 0: channels k=0,1 (u=0..3, j=0,1, out=±2.0)",0.443,0.0,14.0,69,433,15.94
+astra-open-0025,proj_group_1,"Smooth projection group 1: channels k=2,3 (u=4..7, j=2,3, out=±1.5)",2.042,1.0,15.0,319,433,73.67
+astra-open-0025,proj_group_2,"Smooth projection group 2: channels k=4,5 (u=8..11, j=4,5, out=±1.0)",0.226,0.0,5.0,66,433,15.24
+astra-open-0025,proj_group_3,"Smooth projection group 3: channels k=6,7 (u=12..15, j=6,7, out=±0.75)",1.418,1.0,8.0,291,433,67.21
+astra-open-0025,w2_b2_b3_untouched_zeros,[control] Untouched static-zero slots (112 w2 + 8 b2 + 1 b3 = 121 values),0.0,0.0,0.0,0,433,0.0
+astra-open-0025,ALL_ZERO_CHECK,[audit] All 7 tensors zeroed (returns 0 on 433/433),142.931,80.0,1468.0,427,433,98.61

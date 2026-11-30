@@ -1,0 +1,28 @@
+top_level_block,concept,units,weights,nonzero_weights,explicit_zero_weights,untouched_zero_weights,tensors,source_lines,functions
+proj_group_0,Layer-2 output head w3 group 0 (output[0]=±2),2,2,2,0,0,w3,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:18,32",initPure
+proj_group_0,"Smooth projection channel[0] (w={1.0,0.6,0.8,0.3,0.2,0.1}, bias=-2, cos(1*pi/2*x) + sin(1*pi/2*y), group 0 out=±2)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:8,17,20,26,27,28,30",initPure
+proj_group_0,"Smooth projection channel[1] (w={0.6,1.0,0.7,0.4,0.2,0.1}, bias=-1, cos(2*pi/2*x) + sin(1*pi/2*y), group 0 out=±2)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:9,17,20,26,27,28,30",initPure
+proj_group_1,Layer-2 output head w3 group 1 (output[1]=±1.5),2,2,2,0,0,w3,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:18,32",initPure
+proj_group_1,"Smooth projection channel[2] (w={0.8,0.5,1.0,0.5,0.3,0.1}, bias=0, cos(3*pi/2*x) + sin(1*pi/2*y), group 1 out=±1.5)",2,1540,1538,2,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:10,17,20,26,27,28,30",initPure
+proj_group_1,"Smooth projection channel[3] (w={0.5,0.8,0.6,1.0,0.4,0.1}, bias=1, cos(1*pi/2*x) + sin(2*pi/2*y), group 1 out=±1.5)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:11,17,20,26,27,28,30",initPure
+proj_group_2,Layer-2 output head w3 group 2 (output[2]=±1),2,2,2,0,0,w3,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:18,32",initPure
+proj_group_2,"Smooth projection channel[4] (w={1.0,0.5,0.7,0.4,0.5,0.2}, bias=-2, cos(2*pi/2*x) + sin(2*pi/2*y), group 2 out=±1)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:12,17,20,26,27,28,30",initPure
+proj_group_2,"Smooth projection channel[5] (w={0.7,0.8,0.5,0.6,0.3,0.2}, bias=-1, cos(3*pi/2*x) + sin(2*pi/2*y), group 2 out=±1)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:13,17,20,26,27,28,30",initPure
+proj_group_3,Layer-2 output head w3 group 3 (output[3]=±0.75),2,2,2,0,0,w3,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:18,32",initPure
+proj_group_3,"Smooth projection channel[6] (w={0.8,0.6,0.7,0.3,0.4,0.2}, bias=0, cos(1*pi/2*x) + sin(3*pi/2*y), group 3 out=±0.75)",2,1540,1538,2,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:14,17,20,26,27,28,30",initPure
+proj_group_3,"Smooth projection channel[7] (w={0.6,0.7,0.8,0.5,0.3,0.2}, bias=1, cos(2*pi/2*x) + sin(3*pi/2*y), group 3 out=±0.75)",2,1540,1540,0,0,b1;w1;w2,"authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:15,17,20,26,27,28,30",initPure
+psqt_bishop,"Linear residual PSQT: BISHOP (BLACK, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_bishop,"Linear residual PSQT: BISHOP (WHITE, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_king,"Linear residual PSQT: KING (BLACK, literal array; 18/64 match prior seed weights.npz)",1,64,60,4,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_king,"Linear residual PSQT: KING (WHITE, literal array; 18/64 match prior seed weights.npz)",1,64,60,4,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_knight,"Linear residual PSQT: KNIGHT (BLACK, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_knight,"Linear residual PSQT: KNIGHT (WHITE, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_pawn,"Linear residual PSQT: PAWN (BLACK, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_pawn,"Linear residual PSQT: PAWN (WHITE, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_queen,"Linear residual PSQT: QUEEN (BLACK, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_queen,"Linear residual PSQT: QUEEN (WHITE, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_rook,"Linear residual PSQT: ROOK (BLACK, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+psqt_rook,"Linear residual PSQT: ROOK (WHITE, literal array; 64/64 match prior seed weights.npz)",1,64,64,0,0,psqt,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:4,static_const (literal)
+w2_b2_b3_untouched_zeros,Untouched static-zero bias b2[8] (never assigned in initPure),0,8,0,0,8,b2,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:5,static_zero_init
+w2_b2_b3_untouched_zeros,Untouched static-zero bias b3[1] (never assigned in initPure),0,1,0,0,1,b3,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:5,static_zero_init
+w2_b2_b3_untouched_zeros,Untouched static-zero sparsity in w2[8][16] (evaluate() specializes the 16 ones),0,112,0,0,112,w2,authors/astra/astra-open-0025-a92ac82553b4/pure_network.h:5,static_zero_init

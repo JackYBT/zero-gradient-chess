@@ -10,6 +10,7 @@ from .open_tools import OpenTools
 
 
 class OpenTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "darwin", "requires the macOS sandbox-exec integration")
     def test_real_filesystem_network_and_git_boundaries(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

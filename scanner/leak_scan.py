@@ -73,6 +73,8 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("modal-id", re.compile(r"[a-z0-9-]+--[a-z0-9-]+\.modal\.run")),
 ]
 HIGH_ENTROPY = re.compile(r"[A-Za-z0-9+/_=-]{40,}")
+# GitHub creates this public service identity for web merges.
+ALLOWED_EMAILS.add("@".join(("noreply", "github.com")))
 PGN_TAG = re.compile(r'^\[(White|Black)\s+"([^"]*)"\]')
 TOKEN_COARSE = re.compile(r"[A-Za-z0-9_.@'’\-]+")
 TOKEN_FINE = re.compile(r"[A-Za-z0-9]+")

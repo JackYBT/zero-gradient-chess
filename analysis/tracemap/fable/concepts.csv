@@ -1,0 +1,48 @@
+top_level_block,concept,units,weights,nonzero_weights,spec_entries,occ_entries,w1_effective_nonzero,source_lines,functions
+bishop_color_pawns,own pawns on squares of the colour of an own bishop,96,3648,3456,3168,0,3168,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:481-483,build_units
+bishop_pair,bishop pair,2,138,134,128,0,128,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:489-490,build_units
+king_attack_l2,"Second hidden layer king-danger activation caps l2Cap={192,160,128,96}",0,4,4,0,0,0,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:224,static_const (layer2)
+king_attack_l2,"Second hidden layer king-danger output weights l2Out={3,15,12,15}",4,4,4,0,0,0,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:225,static_const (layer2)
+king_attack_l2,"Second hidden layer king-danger thresholds l2Bias={64,96,128,160}",0,4,4,0,0,0,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:223,static_const (layer2)
+king_attack_l2,king attack: knight on s attacks hostile king ring (outK opp=3),232,2916,2220,1756,0,1756,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,556-558",build_units
+king_attack_l2,king attack: pawn attacks hostile king ring (outK opp=3),56,732,564,452,0,452,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,565-567",build_units
+king_attack_l2,king attack: slider on s attacks hostile king ring (outK opp=3),1072,38424,35208,8680,2032,32264,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:527-528,530-531,541-544,546",build_units
+king_attack_l2,king attack: the owner has a queen (outK opp=8),2,138,130,128,0,128,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:571-573,build_units
+king_shelter,king shelter: hostile pawn three ranks in front,88,616,352,176,0,176,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:506-507,build_units
+king_shelter,king shelter: hostile pawn two ranks in front,88,616,352,176,0,176,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:504-505,build_units
+king_shelter,king shelter: no hostile pawn on this file (+outK own),132,1584,1188,924,0,924,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:513-516,build_units
+king_shelter,king shelter: no own pawn on this file (+outK own),132,1584,1188,924,0,924,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:509-512,build_units
+king_shelter,king shelter: own pawn directly in front,88,616,352,176,0,176,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:500-501,build_units
+king_shelter,king shelter: own pawn two ranks in front,88,616,352,176,0,176,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:502-503,build_units
+knight_reach,knight reach units (knight on s reaches t),672,7192,5848,3832,0,3832,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:397-400,build_units
+line_units,"line units: diagonal slider sees t (bishop full, queen 7/8)",1120,31836,29596,7420,1568,25872,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:379-382,384-385",build_units
+line_units,"line units: orthogonal slider sees t (rook full, queen 7/8)",1792,59136,55552,7168,3584,50176,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:376-377,384-385",build_units
+outposts,"outpost units (knight full, bishop half)",48,588,492,348,0,348,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:590-594,build_units
+pawn_structure_other,"backward pawn: no own pawn level/behind beside, advance sq guarded",64,776,648,456,0,456,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:460-464,build_units
+pawn_structure_other,doubled pawn (an own pawn behind on the file),80,720,560,320,0,320,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:445-447,build_units
+pawn_structure_other,isolated pawn,96,1584,1296,1104,0,1104,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:441-443,build_units
+pawn_structure_other,pawn attacks a hostile piece (N..Q),168,1680,1344,840,0,840,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:470-472,build_units
+pawn_structure_other,pawn guarded by a pawn (suppMg/suppEg),80,620,460,220,0,220,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:454-457,build_units
+pawn_structure_other,pawns side by side / phalanx (phalMg/phalEg),84,588,420,168,0,168,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:450-451,build_units
+pawn_structure_passers,passed pawn (passMg/passEg),96,1476,1172,996,0,996,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,425-426",build_units
+pawn_structure_passers,passed pawn guarded by an own pawn (protMg/protEg),80,1220,1060,820,0,820,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,430-433",build_units
+pawn_structure_passers,passed pawn with an empty square ahead (freeMg/freeEg),96,2628,2292,996,96,1988,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,427-428",build_units
+pawn_structure_passers,passed pawn: hostile king close to the square ahead (oppKingEg),80,4616,4376,4216,0,4216,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,434-436",build_units
+pawn_structure_passers,passed pawn: own king close to the square ahead (ownKingEg),80,4616,4376,4216,0,4216,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:421,423,437-439",build_units
+phase_and_tempo,"Phase gate weights phaseW={0,1,1,2,4,0} (tied across colors -> 12 params)",1,12,8,0,0,0,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:246,static_const (evaluate)
+phase_and_tempo,Side-to-move output bias TEMPO=12,1,1,1,0,0,0,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:198,static_const (evaluate)
+psqt_material,"Direct linear PSQT (psqEg: BISHOP, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,657,662-663",init_net
+psqt_material,"Direct linear PSQT (psqEg: KING, val+pst/formula)",2,128,120,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,316-324,660,662-663",init_net
+psqt_material,"Direct linear PSQT (psqEg: KNIGHT, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,656,662-663",init_net
+psqt_material,"Direct linear PSQT (psqEg: PAWN, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,262-270,655,662-663",init_net
+psqt_material,"Direct linear PSQT (psqEg: QUEEN, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,652,659,662-663",init_net
+psqt_material,"Direct linear PSQT (psqEg: ROOK, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:250,325,658,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: BISHOP, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,280-288,653,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: KING, val+pst/formula)",2,128,126,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,307-315,653,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: KNIGHT, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,271-279,653,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: PAWN, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,253-261,653,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: QUEEN, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,298-306,653,662-663",init_net
+psqt_material,"Direct linear PSQT (psqMg: ROOK, val+pst/formula)",2,128,128,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:249,289-297,653,662-663",init_net
+rook_files,rook file: no own pawn on the file (semi-open),128,1536,1152,896,0,896,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:579-581,build_units
+rook_files,rook file: no pawn at all on the file (open),128,2304,1920,1664,0,1664,authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:582-584,build_units
+unused_block_padding,Unused SIMD-8 block padding slot (Builder::fresh / lb[4]),0,0,0,0,0,0,"authors/fable/fable-open-1006-736d69c3f0a6/engine.cpp:334,338,368",Builder::new_block

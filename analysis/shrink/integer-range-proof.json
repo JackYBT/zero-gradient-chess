@@ -1,0 +1,30 @@
+{
+  "W1_psq": {
+    "lower": -15,
+    "upper": 2,
+    "accumulator_bits": 8,
+    "bound_dead_count": 420,
+    "within_signed_range": true
+  },
+  "W1_k": {
+    "lower": -1152,
+    "upper": 1449,
+    "accumulator_bits": 16,
+    "bound_dead_count": 436,
+    "within_signed_range": true
+  },
+  "W1_pstruct": {
+    "lower": -3136,
+    "upper": 384,
+    "accumulator_bits": 16,
+    "bound_dead_count": 0,
+    "within_signed_range": true
+  },
+  "W1_ray": {
+    "lower": -5,
+    "upper": 1,
+    "accumulator_bits": 8,
+    "bound_dead_count": 0,
+    "within_signed_range": true
+  }
+}
