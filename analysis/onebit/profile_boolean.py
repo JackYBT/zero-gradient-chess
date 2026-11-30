@@ -1,5 +1,6 @@
 from common import ROOT,write_json
 import subprocess,re,json
+write_json(ROOT/'neon-boolean-operations.json', dict(status='INCOMPLETE'))
 p=ROOT/'profiles/neon/counts.h';s=p.read_text().replace('edges=0;','edges=0,masks=0;').replace('ip=iv=fp=aa=edges=0;','ip=iv=fp=aa=edges=masks=0;');p.write_text(s)
 p=ROOT/'profiles/neon/purenet_v21.hpp';s=p.read_text()
 s=s.replace('{ w_by2 |= (w_any & m);','{ ++OB::masks;w_by2 |= (w_any & m);').replace('{ b_by2 |= (b_any & m);','{ ++OB::masks;b_by2 |= (b_any & m);')

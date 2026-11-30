@@ -40,7 +40,7 @@ python scanner/leak_scan.py .
 python provenance/check_rebuild.py
 ```
 
-The leak scanner checks publishable files and commit metadata. For a private list of additional terms, use `--extra-terms FILE`; never commit that list. CI runs scanner tests, the leak scan, existing harness tests, and a per-tensor SHA-256 rebuild comparison for all three published nets. Three tests are explicitly skipped because provider adapters are not shipped. Analysis reproduction commands and optional dependencies are in [analysis/](analysis/README.md).
+The leak scanner checks publishable files and commit metadata. For a private list of additional terms, use `--extra-terms FILE`; never commit that list. CI runs scanner tests, the leak scan, existing harness tests, and a per-tensor SHA-256 rebuild comparison for all three published nets. Three tests are explicitly skipped because provider adapters are not shipped. On Ubuntu, one additional integration test is skipped because it requires the macOS sandbox; the authoring sandbox is not available on Linux. Analysis reproduction commands and optional dependencies are in [analysis/](analysis/README.md).
 
 ## Quick self-run rating
 
